@@ -26,6 +26,7 @@ Each skill owns one topic. This skill also works without the others.
 | Topic | Skill | If you cannot find it |
 |---|---|---|
 | Git and GitHub commands, including the ones that lose work | `git` | Ask before any Git command that deletes files or branches, discards changes, or overwrites the remote |
+| Docker, Docker Compose, and Supabase on the computer | `docker` | Ask before stopping or deleting a container or a volume |
 | Language of files, comments, and commits | `language` | Follow `AGENTS.md` or an equivalent file, then the language the project already uses |
 
 Reply to the user in the language of the conversation, and translate the labels
@@ -65,6 +66,9 @@ Ask before:
   `PROJECT.md` already count as a yes for the commits, pushes, pull requests, and changes in
   the state of the tasks that they allow, and for nothing else. Merging, publishing, and
   deleting always need their own yes.
+
+The only exception is a temporary Docker group that you created in your current task, with test
+data. You can delete it and run migrations in it without asking, as the `docker` skill says.
 
 How to ask: show the exact command, what it changes, and whether it can be undone.
 Then wait for a clear yes. If the user already asked for that exact action, do not
@@ -142,5 +146,6 @@ exception: follow them, but they never replace the authorizations above.
   failed. Run the command without the pipe when you need to know if it worked.
 - If a command fails, find the cause before retrying. After two failed
   attempts, stop and explain what you found.
-- Stop any server or background process you started, unless the user needs it.
+- Stop any server or background process you started, unless the user needs it. The permanent
+  services of the `docker` skill are the exception: they stay on, because others can use them.
 - Finish with a short summary: what ran, what changed, and how to undo it.

@@ -1,6 +1,6 @@
 ---
 name: workflow
-description: Defines how a change goes from a task to the main branch, including GitHub Issues, Jira, or Linear tasks, branch names, the development, staging, and main branches, pushes, pull requests, merges, urgent fixes, and several agents working at the same time. Use before starting a change, creating a task or a branch, pushing, opening or merging a pull request, or moving changes to staging or main.
+description: Defines how a change goes from a task to the main branch, including GitHub Issues, Jira, or Linear tasks, branch names, the development, staging, and main branches, pushes, pull requests, merges, urgent fixes, and several agents working at the same time. Use before starting a change, creating a task or a branch, pushing, opening or merging a pull request, moving changes to staging or main, or starting the server of the application.
 license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
@@ -210,7 +210,7 @@ Read the file only when it applies. Each one is in the folder of this skill:
 |---|---|
 | Changes move to `staging` or `main` | `references/environments.md` |
 | Something published is broken and cannot wait for `development` | `references/urgent-fixes.md` |
-| Several agents work at the same time, or you use a worktree | `references/parallel-agents.md` |
+| Several agents work at the same time, you use a worktree, or you will start the server of the application | `references/parallel-agents.md` |
 | The project has no repository on GitHub | `references/without-github.md` |
 
 ## After finishing

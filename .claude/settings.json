@@ -42,6 +42,15 @@
       "Bash(gh api *--method DELETE*)",
       "Bash(gh api *-X DELETE*)",
       "Bash(git switch -C *)",
+      "Bash(docker * prune*)",
+      "Bash(docker volume rm *)",
+      "Bash(docker volume remove *)",
+      "Bash(docker compose down *-v*)",
+      "Bash(docker compose -f * down *-v*)",
+      "Bash(docker compose *--remove-orphans*)",
+      "Bash(*supabase stop *--all*)",
+      "Bash(*supabase stop *--no-backup*)",
+      "Bash(*supabase db reset*)",
       "PowerShell(git push *--force*)",
       "PowerShell(git push -f *)",
       "PowerShell(git push * -f*)",
@@ -68,7 +77,16 @@
       "PowerShell(gh pr merge *)",
       "PowerShell(gh repo edit *)",
       "PowerShell(gh api *--method DELETE*)",
-      "PowerShell(gh api *-X DELETE*)"
+      "PowerShell(gh api *-X DELETE*)",
+      "PowerShell(docker * prune*)",
+      "PowerShell(docker volume rm *)",
+      "PowerShell(docker volume remove *)",
+      "PowerShell(docker compose down *-v*)",
+      "PowerShell(docker compose -f * down *-v*)",
+      "PowerShell(docker compose *--remove-orphans*)",
+      "PowerShell(*supabase stop *--all*)",
+      "PowerShell(*supabase stop *--no-backup*)",
+      "PowerShell(*supabase db reset*)"
     ]
   }
 }

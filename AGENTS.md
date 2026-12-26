@@ -14,7 +14,8 @@ memory. Open its `references/` files only when that file says so.
 |---|---|
 | Running commands, installing tools, or creating scripts | `.agents/skills/terminal/SKILL.md` |
 | Using Git, making commits, or checking the Git setup | `.agents/skills/git/SKILL.md` |
-| Starting a change, or using tasks, branches, pushes, pull requests, or merges | `.agents/skills/workflow/SKILL.md` |
+| Starting a change, or using tasks, branches, pushes, pull requests, or merges. Also before starting the server of the application | `.agents/skills/workflow/SKILL.md` |
+| Using Docker, Docker Compose, or Supabase on the computer. Also before starting, changing, or removing a local service, such as a database | `.agents/skills/docker/SKILL.md` |
 | Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
 | Choosing or changing a technology, how people get access, or the roles. Also when the user says "update stack", in any language | `.agents/skills/stack/SKILL.md` |
 | Showing the summary of the project, the state of the setup, or how much it will cost | `.agents/skills/project-summary/SKILL.md` |

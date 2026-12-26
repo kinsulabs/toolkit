@@ -7,6 +7,9 @@ Ask questions 1 and 2 first, because the others depend on them.
 |---|---|---|
 | All | Docker | Everyone gets the same database and services with the same versions |
 
+Only the services run in Docker. The application runs directly, for example with Node.js. Save
+it as "Docker for the services, Node.js for the application".
+
 Tell a beginner that Supabase also uses Docker to run on the computer. Other options:
 install each service directly, or use only services in the cloud.
 

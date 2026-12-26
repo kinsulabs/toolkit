@@ -5,11 +5,22 @@ Work like a team where each person has their own task:
 - Use the worktree feature of your harness if it has one. If not, run
   `git worktree add .worktrees/<name> -b <branch> development`. The folder that holds the
   worktrees must be in `.gitignore`.
+- Every worktree shares the same local services, such as the database. Before you start, change,
+  or stop one, read the `docker` skill.
 - Install the dependencies in each new folder. Without them, the commit check does not
   run.
 - Tell each agent its goal, the files it can change, and how to check the result.
 - Have an agent that did not write the change review it before the user does.
 - Merge the pull requests one at a time, and update the others after each one.
+
+## One application server for the same code
+- Before you start the server of the application, check if there is one already running and which
+  folder it uses. If it shows the code you need, use it.
+- Start another one only to see the changes of a different worktree. Use another port, set only
+  in the command that starts it, and tell the user the address and the branch it shows.
+- Stop the servers you started when the task ends, unless the user is using them.
+- Before you remove a worktree, stop its server and delete the temporary services you created for
+  it.
 
 ## One copy of each configuration file
 The main folder of the project has the only real copy. `git worktree list` shows it in the
