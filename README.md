@@ -17,7 +17,7 @@ A free project template with AI skills and configurations for startup founders a
 
 AI coding agents are fast. Without clear rules, they also guess commands, install packages nobody approved and leave a history no one can read.
 
-This toolkit is a project template that gives your agent those rules from the first day. It has no framework, so you choose your own stack. It works with **Claude Code, Codex, OpenCode, Cursor and VS Code**.
+This toolkit is a project template that gives your agent those rules from the first day. It has no framework, so you choose your own stack, with recommendations for your experience. It works with **Claude Code, Codex, OpenCode, Cursor and VS Code**.
 
 ## Get started
 
@@ -28,10 +28,10 @@ You need a GitHub account, [Git](https://git-scm.com) and [Node.js](https://node
 3. Send it this message:
 
    ```text
-   Read ONBOARDING-PREREQUISITES.md and prepare this project with me.
+   Read ONBOARDING.md and prepare this project with me.
    ```
 
-Your agent first asks a few questions, such as which language to use, who approves changes and where you keep your tasks. Then it checks your computer and the project, shows you what is missing and asks before changing it.
+Your agent guides you through four parts: what you are building and how you work, the technologies, your computer and the project, and GitHub. It recommends options for a website or a web application, asks before installing or changing anything, and lets you leave any part for later. **[See how the onboarding works](./docs/onboarding.pdf)** (PDF).
 
 ## Skills
 
@@ -39,11 +39,13 @@ A skill is a set of instructions that your agent loads when a task calls for it.
 
 | Skill | What it does for you | When it applies | Document |
 | :--- | :--- | :--- | :--- |
-| **[git](./.agents/skills/git/SKILL.md)** | Checks your setup and keeps a history of atomic commits in the Conventional Commits format. Asks before deleting files, branches or unsaved work. | Connecting an account, staging, committing, or before a push, merge or pull request | [PDF](./docs/git.pdf) |
-| **[terminal](./.agents/skills/terminal/SKILL.md)** | Keeps you in control of what runs on your machine: verifies commands and packages, asks before installing or deleting, and keeps secrets out of the chat. | Running commands, installing tools or writing scripts | [PDF](./docs/terminal.pdf) |
-| **[workflow](./.agents/skills/workflow/SKILL.md)** | Takes each change from a task to the published version, with one branch and one pull request per task. Never merges without your approval. | Starting a change, creating branches or tasks, opening or merging pull requests | [PDF](./docs/workflow.pdf) |
-| **[language](./.agents/skills/language/SKILL.md)** | Keeps code, documentation and product text in the languages you choose. | Writing or translating code, commits, documents or product text | [PDF](./docs/language.pdf) |
-| **[project-setup](./.agents/skills/project-setup/SKILL.md)** | Asks the first questions and saves your answers in `PROJECT.md` for the whole team. | Once at the start, or when you ask to change an answer | [PDF](./docs/project-setup.pdf) |
+| **[git](./.agents/skills/git/SKILL.md)** | Checks your setup and keeps a history of atomic commits in the Conventional Commits format. Asks before deleting files, branches or unsaved work. | Connecting an account, staging, committing, or before a push, merge or pull request | [PDF](./docs/skills/git.pdf) |
+| **[terminal](./.agents/skills/terminal/SKILL.md)** | Keeps you in control of what runs on your machine: verifies commands and packages, asks before installing or deleting, and keeps secrets out of the chat. | Running commands, installing tools or writing scripts | [PDF](./docs/skills/terminal.pdf) |
+| **[workflow](./.agents/skills/workflow/SKILL.md)** | Takes each change from a task to the published version, with one branch and one pull request per task. Never merges without your approval. | Starting a change, creating branches or tasks, opening or merging pull requests | [PDF](./docs/skills/workflow.pdf) |
+| **[language](./.agents/skills/language/SKILL.md)** | Keeps code, documentation and product text in the languages you choose. | Writing or translating code, commits, documents or product text | [PDF](./docs/skills/language.pdf) |
+| **[project-setup](./.agents/skills/project-setup/SKILL.md)** | Asks what you are building, which languages you use and how you work, and saves the answers in `PROJECT.md` for the whole team. | Once at the start, or when you ask to change an answer | [PDF](./docs/skills/project-setup.pdf) |
+| **[stack](./.agents/skills/stack/SKILL.md)** | Recommends a technology for each part of your product, from the database to the backups, according to your experience. Also covers access, payments, roles and companies. It only saves your decisions and installs nothing. | At the start, or when you say "update stack" | [PDF](./docs/skills/stack.pdf) |
+| **[project-summary](./.agents/skills/project-summary/SKILL.md)** | Shows your whole project in one place: what is ready, your technologies by category, the estimated cost for 10 to 10,000 users and what comes next. | At the end of the setup, or when you say "project summary" | [PDF](./docs/skills/project-summary.pdf) |
 
 <details>
 <summary><strong>Where each tool finds the skills</strong></summary>
@@ -64,8 +66,8 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 
 | File | What it does |
 | :--- | :--- |
-| **[PROJECT.md](./PROJECT.md)** | Holds the decisions of your project in one place: languages, workflow and stack. Every agent reads it. |
-| **[ONBOARDING-PREREQUISITES.md](./ONBOARDING-PREREQUISITES.md)** | Guides your agent through the setup of your computer, the project and the stack you choose. The agent marks each item when its check passes. |
+| **[PROJECT.md](./PROJECT.md)** | Holds the decisions of your project in one place: product, languages, workflow and stack. Every agent reads it. |
+| **[ONBOARDING.md](./ONBOARDING.md)** | Guides your agent through the first setup, in four parts. It marks what is finished, so it can continue later where it stopped. |
 | **[setup/](./setup)** | Holds the steps for each part of that checklist, so your agent opens only the one it needs. |
 | **[AGENTS.md](./AGENTS.md)** | Tells your agent which skill to read before each kind of task. `CLAUDE.md` points Claude Code to it. |
 | **[.gitignore](./.gitignore)** | Keeps secrets, dependencies and logs out of Git. Your agent proposes the entries your stack needs. |
@@ -80,7 +82,7 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 
 - Replace this README with your own.
 - Change `my-project` in `package.json` to the name of your project.
-- Delete `docs/` if you do not need the technical documents.
+- Delete `docs/skills/` if you do not need the technical documents. Use `docs/` for the documents of your project.
 - Choose a license for your project. The files from this toolkit remain under the MIT License, so keep its notice with them, for example by moving `LICENSE` to `.agents/LICENSE`.
 
 ## Work with us
