@@ -1,0 +1,36 @@
+name: Task status
+
+on:
+  push:
+    branches: [development, main]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  update-tasks:
+    if: github.event.created == false
+    runs-on: ubuntu-latest
+    steps:
+      - name: Update the tasks of the new commits
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          BEFORE: ${{ github.event.before }}
+          AFTER: ${{ github.sha }}
+          BRANCH: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          messages=$(gh api --paginate "repos/$GH_REPO/compare/$BEFORE...$AFTER?per_page=100" --jq '.commits[].commit.message')
+          tasks=$(printf '%s\n' "$messages" | sed -nE 's/^Task: #([0-9]+)[[:space:]]*$/\1/p' | sort -un)
+          for task in $tasks; do
+            state=$(gh issue view "$task" --json state --jq .state) || { echo "Task $task not found"; continue; }
+            if [ "$state" != "OPEN" ]; then continue; fi
+            if [ "$BRANCH" = "main" ]; then
+              gh issue close "$task" --reason completed --comment "This change is in main."
+              gh issue edit "$task" --remove-label "in review" || true
+            else
+              gh issue edit "$task" --add-label "in review"
+            fi
+          done

@@ -1,0 +1,48 @@
+# Several agents at the same time
+Work like a team where each person has their own task:
+- One agent, one task, one branch, and one folder. Split the work so that two agents do
+  not edit the same files. If one task needs another, do them in order.
+- Use the worktree feature of your harness if it has one. If not, run
+  `git worktree add .worktrees/<name> -b <branch> development`. The folder that holds the
+  worktrees must be in `.gitignore`.
+- Install the dependencies in each new folder. Without them, the commit check does not
+  run.
+- Tell each agent its goal, the files it can change, and how to check the result.
+- Have an agent that did not write the change review it before the user does.
+- Merge the pull requests one at a time, and update the others after each one.
+
+## One copy of each configuration file
+The main folder of the project has the only real copy. `git worktree list` shows it in the
+first line.
+
+**`.gitignore`:** do nothing. It is in Git, so every worktree already has the same version.
+Never replace it with a link: Git does not follow it, and the secrets would stop being
+ignored.
+
+**`.env` files:** they are not in Git, so a new worktree does not have them. Link them to the
+real ones. Never copy them, and do not create a `.worktreeinclude` file for them, because it
+makes copies.
+1. In the main folder, list them without opening them, and skip the ones inside a worktree:
+   `git ls-files --others --ignored --exclude-standard -- .env ".env.*" "**/.env" "**/.env.*" ":!node_modules/**" ":!**/node_modules/**"`
+2. In the worktree, create one link for each file, in the same place:
+
+   | System | Command |
+   |---|---|
+   | macOS, Linux, and WSL | `ln -s "<main folder>/.env" .env` |
+   | Windows, from any terminal | `cmd /c mklink ".env" "<main folder>\.env"`. Do not use `ln -s` in Git Bash, because it can make a copy |
+
+3. Check that it is a link with `ls -l .env`, or `(Get-Item .env -Force).LinkType` in
+   PowerShell. Then check that `git status --short` does not show it.
+
+If Windows answers that you do not have enough privileges, ask the user to choose:
+- Turn on Developer Mode in Windows, and try again (recommended).
+- Use a hard link: `cmd /c mklink /H ".env" "<main folder>\.env"`. It needs no permission, but
+  some editors break it when they save, and then the two files are different.
+
+Remember:
+- A change in a linked `.env` changes it for every worktree. Ask before you edit it. If a
+  worktree needs a different value, such as another port, set it only in the command that
+  starts the program.
+- Remove a worktree with `git worktree remove <folder>`. It deletes the link, not the real
+  file. If a worktree has a real `.env` instead of a link, tell the user before removing it.
+- If the project has another skill for secrets, follow that one for the `.env` files.
