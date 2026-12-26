@@ -1,6 +1,6 @@
 # GitHub
 
-Follow the rules at the top of `ONBOARDING-PREREQUISITES.md`, and mark its checklist.
+Follow "Rules for the checklist" in `ONBOARDING.md`, and mark its items.
 
 This part prepares the repository for the `workflow` skill. It changes the user's account,
 so nothing here happens without their yes.
@@ -17,10 +17,11 @@ Official pages:
 ## Before you start
 1. Read the "Workflow" table in `PROJECT.md`. If an answer is missing, do not guess it and do
    not start the setup questions by yourself. Tell the user which ones are missing and that
-   they can ask for the project setup whenever they want. Then stop and leave this part
-   without marks.
+   they can ask for the project setup whenever they want. Then stop, and mark part 4 of the
+   onboarding with `Waiting for: the workflow answers.`
 2. If the project has no repository on GitHub, propose creating only the long-lived branches
-   on the computer, without pushing. Then stop and leave this part without marks. The work
+   on the computer, without pushing. Then stop, and mark part 4 of the onboarding with
+   `Waiting for: a repository on GitHub.` The work
    continues with `.agents/skills/workflow/references/without-github.md`. Do not create a
    repository on GitHub unless the user asks.
 3. Read the current state. These commands change nothing:
@@ -32,12 +33,13 @@ Official pages:
    ```
    `gh` replaces `{owner}` and `{repo}` by itself.
 4. If `viewerCanAdminister` is `false`, only the owner or an administrator can do this
-   part. Tell the user and stop.
+   part. Tell the user, stop, and mark part 4 of the onboarding with
+   `Waiting for: an administrator of the repository.`
 5. Show one list with everything you will change: the current value, the new one, and how
    to undo it. Then ask once.
 6. Follow the order below. The protections go last, because they block direct pushes. If the
    tasks are in GitHub Issues, read `setup/tasks.md` first, because its workflow file must be
-   in the setup commit.
+   in a setup commit, before the protections.
 
 ## Approvals
 Read "Who approves a change" in `PROJECT.md`. GitHub needs something different in

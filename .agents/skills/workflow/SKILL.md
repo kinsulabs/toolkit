@@ -155,13 +155,15 @@ In a conflict, understand both sides before you choose. If you cannot tell which
 right, stop and ask. Then run the project's checks again.
 
 ## 4. Push and pull request
+If the project has no repository on GitHub, do not follow this section. Follow
+`references/without-github.md`.
+
 1. Confirm the branch with `git branch --show-current`, and check that its name follows
    the format.
 2. Run the project's checks: tests, lint, types, and build, if it has them. Do not push
    work that fails, unless the user asks to share it unfinished.
 3. Read your complete change: `git diff origin/development...HEAD`.
-4. Push: `git push -u origin <branch>`. If the project has no repository on GitHub, do not
-   continue here. Follow `references/without-github.md`.
+4. Push: `git push -u origin <branch>`.
 5. Write the title in the commit format of the `git` skill, because it becomes the commit
    in `development`.
 6. Write the description. Use the project's template if there is one. If not, explain

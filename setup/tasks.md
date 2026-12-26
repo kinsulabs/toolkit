@@ -1,6 +1,6 @@
 # Task tool
 
-Follow the rules at the top of `ONBOARDING-PREREQUISITES.md`, and mark its checklist.
+Follow "Rules for the checklist" in `ONBOARDING.md`, and mark its items.
 
 A task is in review while its change is in `development` or `staging`, and it closes when the
 change reaches `main`. Each tool needs an automation for that:
@@ -20,7 +20,7 @@ An issue can only be open or closed, so a label shows that it is in review.
 1. If issues are off, propose `gh repo edit --enable-issues`.
 2. Create the label: `gh label create "in review" --description "In development, waiting for main"`.
 3. Create `.github/workflows/task-status.yml` from the template below. It must be in every
-   long-lived branch, so add it to the setup commit, before the protections:
+   long-lived branch, so add it in a setup commit, before the protections:
    Template: `setup/templates/task-status.yml`
    It reads the `Task: #12` lines of the new commits. In private repositories, it uses the
    GitHub Actions minutes of the plan.

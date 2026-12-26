@@ -1,6 +1,6 @@
 # Computer
 
-Follow the rules at the top of `ONBOARDING-PREREQUISITES.md`, and mark its checklist.
+Follow "Rules for the checklist" in `ONBOARDING.md`, and mark its items.
 
 This part changes things outside the project: installed programs, the global Git
 configuration, `~/.ssh`, and the user's GitHub account.
@@ -129,9 +129,11 @@ If the project's remote uses HTTPS (`git remote -v`), offer to change it:
 `git remote set-url origin git@github.com:OWNER/REPO.git`
 
 ## Node.js
-Check: `node --version` returns 22.12 or later.
+Check: `node --version` returns 22.12 or later. If `PROJECT.md` already has a stack, the version
+must also meet what its technologies need.
 
 commitlint and Husky need it to check the commit messages. It does not decide the stack of
-the project. If it is missing or older, propose installing the current LTS version, and
-follow the `terminal` skill to ask and install it. If the user already manages several
+the project. If the installed version meets the requirements, do not change it. If it is
+missing or does not meet them, propose the current LTS version, as long as it meets them. Follow
+the `terminal` skill to ask and install it. If the user already manages several
 versions with a tool, such as `nvm` or `fnm`, use that tool.

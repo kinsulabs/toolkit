@@ -49,7 +49,7 @@ else. The settings are for the project, not for the conversation.
    summary. If the project has no translation system, propose one before adding a second
    language.
 7. **Leave the instructions for AI agents in English:** `AGENTS.md`, `CLAUDE.md`,
-   `PROJECT.md`, `ONBOARDING-PREREQUISITES.md`, and the files inside `.agents/skills/` and `setup/`. Answers written in them can be in any language.
+   `PROJECT.md`, `ONBOARDING.md`, and the files inside `.agents/skills/` and `setup/`. Answers written in them can be in any language.
 
 <example>
 Settings: code in English, commits in English, documentation in Spanish, product text in

@@ -1,6 +1,6 @@
 # Project
 
-Follow the rules at the top of `ONBOARDING-PREREQUISITES.md`, and mark its checklist.
+Follow "Rules for the checklist" in `ONBOARDING.md`, and mark its items.
 
 This part is the same for every project, with any stack.
 

@@ -16,7 +16,7 @@ where every commit has one clear purpose.
 ## Order of work
 1. Run the quick check. It is short, so run it once per task in every folder you
    work in, including new clones and worktrees.
-2. Read the prerequisites file only if a check fails or it has items without a mark.
+2. Read the checklist only if a check fails or it has items without a mark.
 3. Write atomic commits in the Conventional Commits format.
 4. Hand off branches, pushes, merges, and pull requests to the `workflow` skill.
 
@@ -98,18 +98,23 @@ returns 1. If the project has no `package.json`, use `.gitattributes`.
 Read `setup/computer.md` also when a GitHub command fails because of a
 missing login or access, such as `Permission denied (publickey)`.
 
-### Prerequisites file
-`ONBOARDING-PREREQUISITES.md` holds one checklist with four parts: the computer, the
-project, GitHub, and the stack. The steps of each part are in the `setup/` folder, at the
+### Checklist of the project
+`ONBOARDING.md` holds one checklist with four groups: the computer, the
+project, GitHub, and the stack. The steps of each group are in the `setup/` folder, at the
 root of the project. Look for the checklist at the root of the project, then
 next to this file. Use the one you find, and do not create another.
 
-- Read it when a check fails or when its Computer or Project items are not all marked.
-  Read its GitHub part when the project is on GitHub, the "Workflow" table in `PROJECT.md` is filled,
-  and an item there has no mark.
-  Follow the rules at the top of the file.
+- Read it when a check fails or when its Computer or Project items are not all marked. If
+  part 3 of the onboarding says "Left for later", read it only when a check fails.
+- If part 3 says "Waiting for: commitlint", the user declined it. Do not propose it again.
+  Follow the message format by yourself, because Git does not check it.
+- Read its GitHub group when the project is on GitHub, the "Workflow" table in `PROJECT.md` is filled,
+  and an item there has no mark. If part 4 says
+  "Waiting for", offer it again only when that reason is gone. If it says "Left for later",
+  only when the user asks.
+- Follow "Rules for the checklist" in that file.
 - You mark the items, not the user. Never ask the user to edit the file.
-- The Stack part starts empty. Fill it only after the user chooses a stack.
+- The Stack part starts empty. Fill it only when the user asks to install the stack.
 - If the file is missing, say so, run only the quick check, and ask before changing
   anything.
 

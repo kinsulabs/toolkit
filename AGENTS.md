@@ -1,10 +1,10 @@
 # Project instructions
 
-- [ ] **Project setup.** If this box has an X, the setup is done: skip this line and never ask the setup questions again, unless the user requests it. If it is empty, read `.agents/skills/project-setup/SKILL.md` and follow it before you do anything else.
+- [ ] **Onboarding.** If this box has an X, the first setup is done: skip this line and never start it again, unless the user requests it. If it is empty, read `ONBOARDING.md` before you do anything else. It says which part is missing and how to continue.
 
 ## Project decisions
-Read `PROJECT.md` before a task. It has the languages, the workflow, and the stack of this
-project. Follow it, and do not repeat its answers in other files.
+Read `PROJECT.md` before a task. It has the product, the languages, the workflow, and the stack
+of this project. Follow it, and do not repeat its answers in other files.
 
 ## Skills
 Before a task, read the complete `SKILL.md` of each skill that applies. Do not work from
@@ -16,7 +16,9 @@ memory. Open its `references/` files only when that file says so.
 | Using Git, making commits, or checking the Git setup | `.agents/skills/git/SKILL.md` |
 | Starting a change, or using tasks, branches, pushes, pull requests, or merges | `.agents/skills/workflow/SKILL.md` |
 | Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
-| Changing the language or workflow settings, only when the user asks | `.agents/skills/project-setup/SKILL.md` |
+| Choosing or changing a technology, how people get access, or the roles. Also when the user says "update stack", in any language | `.agents/skills/stack/SKILL.md` |
+| Showing the summary of the project, the state of the setup, or how much it will cost | `.agents/skills/project-summary/SKILL.md` |
+| Changing the product, language, or workflow answers, only when the user asks | `.agents/skills/project-setup/SKILL.md` |
 
 ## General rules
 - Reply in the language the user is writing in.

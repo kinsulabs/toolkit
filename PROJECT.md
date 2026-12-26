@@ -1,11 +1,21 @@
 # Project
 
 The decisions of this project, in one place. Every AI agent reads this file, and it applies to
-everyone who works here. The `project-setup` skill fills the language and workflow answers.
-To change one, ask your agent.
+everyone who works here. The `project-setup` and `stack` skills fill it with the user's
+answers. To change one, ask your agent.
 
 An answer that nobody has filled yet is a pending decision. The agent never guesses it, and
 only fills it with what the user answers. Until then, each skill says what to do.
+
+## Product
+
+| Question | Answer |
+|---|---|
+| Type | [TO FILL] |
+| What we are building | [TO FILL] |
+| How people get access | [TO FILL] |
+| Several companies with separate data | [TO FILL] |
+| Roles | [TO FILL] |
 
 ## Language
 
@@ -27,8 +37,37 @@ only fills it with what the user answers. Until then, each skill says what to do
 | Pushes and pull requests by the AI | [TO FILL] |
 
 ## Stack
-Empty on purpose. When the user chooses a technology, the agent adds it here, as
-`setup/stack.md` explains.
+The `stack` skill fills this table. A technology in it is a decision, not something already
+installed. Read the status before you use one. To change a part, tell your agent "update
+stack".
+
+**Status:** [TO FILL]
 
 | Part | Technology | Why |
 |---|---|---|
+| Experience level | [TO FILL] | [TO FILL] |
+| Frontend | [TO FILL] | [TO FILL] |
+| UI library | [TO FILL] | [TO FILL] |
+| Backend | [TO FILL] | [TO FILL] |
+| Frontend cache | [TO FILL] | [TO FILL] |
+| Internationalization | [TO FILL] | [TO FILL] |
+| Database | [TO FILL] | [TO FILL] |
+| Data access | [TO FILL] | [TO FILL] |
+| Authentication | [TO FILL] | [TO FILL] |
+| File storage | [TO FILL] | [TO FILL] |
+| Backend cache | [TO FILL] | [TO FILL] |
+| CMS | [TO FILL] | [TO FILL] |
+| Local environment | [TO FILL] | [TO FILL] |
+| App hosting | [TO FILL] | [TO FILL] |
+| Database hosting | [TO FILL] | [TO FILL] |
+| Cache and queue hosting | [TO FILL] | [TO FILL] |
+| Reverse proxy and SSL | [TO FILL] | [TO FILL] |
+| Domain protection | [TO FILL] | [TO FILL] |
+| Email | [TO FILL] | [TO FILL] |
+| Payments | [TO FILL] | [TO FILL] |
+| Scheduled and background jobs | [TO FILL] | [TO FILL] |
+| Secrets | [TO FILL] | [TO FILL] |
+| Logs and monitoring | [TO FILL] | [TO FILL] |
+| Frontend error tracking | [TO FILL] | [TO FILL] |
+| Tests | [TO FILL] | [TO FILL] |
+| Backups | [TO FILL] | [TO FILL] |
