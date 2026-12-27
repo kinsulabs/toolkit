@@ -49,7 +49,6 @@ empty, ask it first, as `project-setup` explains.
    - Does something run at a certain time, or take long, such as processing a video?
    - Will the product be in more than one language?
    - Will someone who does not program change the content often?
-   - If they sell it: in which country is the business registered?
    - If they are advanced: do they expect few or many users at first? Does the team already
      work with AWS, or want its own server?
 2. Open blocks 2 to 6 without asking their questions. For each part, take the option that they

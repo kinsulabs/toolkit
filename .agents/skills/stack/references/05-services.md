@@ -17,7 +17,8 @@ Skip it if the product sends no email. Sign-in usually needs it.
 Read "How people get access" in `PROJECT.md`. Ask only if they sell a subscription or one
 payment. If not, save "Not used" with that reason.
 
-Ask in which country the business is registered, and check it on the official pages:
+Read in "Countries" of `PROJECT.md` where the business is registered. Ask it only if it is missing. Check it on
+the official pages:
 
 | Case | Recommend | Why |
 |---|---|---|
