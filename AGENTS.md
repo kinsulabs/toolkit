@@ -24,6 +24,8 @@ memory. Open its `references/` files only when that file says so.
 | Adding, changing, checking, or removing a password, key, token, or environment variable, or using a `.env` file. Also when a secret appears in the chat, the code, or Git | `.agents/skills/secrets/SKILL.md` |
 | Building, changing, reviewing, or fixing how people sign up, sign in, recover access, or close their account, only when the user asks. It includes social buttons, passkeys, the second factor, SSO, and sessions | `.agents/skills/authentication/SKILL.md` |
 | Planning or building something that shows what people write, receives data, reads or changes private data, adds an endpoint, uploads files, sends messages, uses AI in the product, or adds a dependency. Also when a vulnerability is found, or the user says "security audit", in any language | `.agents/skills/security/SKILL.md` |
+| Finishing a task: when its code is built and before the final message, when the user confirms it, and after its merge. Also when the user says "final audit" or "final cleanup", in any language | `.agents/skills/final-audit/SKILL.md` |
+| Writing, changing, or reviewing code, in any language. Also when naming something, cleaning code, or preparing the linter or the formatter | `.agents/skills/code-quality/SKILL.md` |
 | Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
 | Collecting, showing, sharing, tracking, keeping, or deleting data of people. Also before using their real data or publishing, when the user asks about a law or a certification, or needs a legal document | `.agents/skills/compliance/SKILL.md` |
 | Choosing or changing a technology, how people get access, or the roles. Also when the user says "update stack", in any language | `.agents/skills/stack/SKILL.md` |
@@ -44,6 +46,8 @@ memory. Open its `references/` files only when that file says so.
 - An action that needs authorization in any skill always needs it.
 - Do not write code until the user approves the plan of the task. `tracking` says which tasks do
   not need one.
+- Write the tests with the code, but do not run them until the user confirms that the work meets the
+  plan. Section 7 of `tracking` says when and how. It applies to every skill, agent, and subagent.
 - After the onboarding or the installation of the stack, the user decides what to build. Do not
   propose a module, such as authentication, and do not ask them to create accounts in external
   services until a task needs one.

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "2.1"
+  version: "2.2"
 ---
 
 # Terminal and scripting rules
@@ -69,8 +69,11 @@ Ask before:
   the state of the tasks that they allow, and for nothing else. Merging, publishing, and
   deleting always need their own yes.
 
-The only exception is a temporary Docker group that you created in your current task, with test
-data. You can delete it and run migrations in it without asking, as the `docker` skill says.
+There are only two exceptions:
+- A temporary Docker group that you created in your current task, with test data. You can delete it and run
+  migrations in it without asking, as the `docker` skill says.
+- The cleanup of `final-audit`: the servers, the temporary files, and the worktree that you created for your current
+  task, when its checks show that nothing can be lost. The branch always stays.
 
 How to ask: show the exact command, what it changes, and whether it can be undone.
 Then wait for a clear yes. If the user already asked for that exact action, do not
