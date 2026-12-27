@@ -71,4 +71,4 @@ Official pages:
 - https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
 - https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/User-agent_reduction
 - https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-63B-4.pdf
-- https://www.edpb.europa.eu/our-work-tools/our-documents/guidelines_en (Guidelines 2/2023)
+- https://www.edpb.europa.eu/system/files/2024-10/edpb_guidelines_202302_technical_scope_art_53_eprivacydirective_v2_en_0.pdf (Guidelines 2/2023)
