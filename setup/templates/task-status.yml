@@ -11,7 +11,8 @@ permissions:
 jobs:
   update-tasks:
     if: github.event.created == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
     steps:
       - name: Update the tasks of the new commits
         env:

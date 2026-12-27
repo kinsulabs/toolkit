@@ -1,0 +1,41 @@
+name: Cache
+
+# After a merge, saves what the next pull requests will read. It is not a required check.
+on:
+  push:
+    branches: [development]
+    paths-ignore: ["docs/**", "*.md"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cache
+  cancel-in-progress: true
+
+jobs:
+  save:
+    name: Save the cache
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22 # The same as in `checks.yml`
+          cache: npm
+
+      - name: Install the dependencies
+        run: npm ci
+
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .next/cache
+          key: next-${{ runner.os }}-${{ github.sha }}
+          restore-keys: next-${{ runner.os }}-
+
+      - name: Build
+        run: npm run build

@@ -165,4 +165,12 @@ protection by trying to delete a branch.
 **Undo:** `gh api --method DELETE "repos/{owner}/{repo}/rulesets/<id>"`, only if the user
 asks.
 
-When the project has automatic tests, propose adding them as required checks.
+### Automatic tests
+When the project has checks, such as lint, tests, or build, propose running them in the pull requests, and
+making them required. Read `.agents/skills/workflow/references/automatic-checks.md`. The pull request is opened
+after the user confirms the work, so the tests never run before.
+
+- Do not add `push` to `checks.yml`, because it would run the tests with unfinished work. A draft does not run
+  them until it is marked as ready.
+- Do not filter it by `paths`. If GitHub skips a complete workflow, its required check stays pending and
+  blocks the merge.

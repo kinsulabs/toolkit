@@ -1,8 +1,9 @@
 # Urgent fixes
 When something published is broken and cannot wait for `development`:
 1. Ask for plan mode and show the short plan of a bug, as `tracking` says. After the user's yes, create
-   the task and a `fix/` branch from `main`, with only the correction and its records. Correct first,
-   and then write the plan file and the records, before the pull request.
+   the task and a `fix/` branch from `main`, with only the correction and its records. Correct first.
+   If the project has tests, run them when the user confirms that it works. Then write the plan file and the
+   records, before the pull request.
 2. If the project uses versions, add the new number and its entry in this branch, as "An urgent fix" of the
    `versions` skill says. Send the pull request to `main` and merge it with `--squash` after the user's yes. The
    task closes there, without the review state. Then create the tag, as that skill says.

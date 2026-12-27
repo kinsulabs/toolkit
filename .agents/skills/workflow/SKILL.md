@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.5"
+  version: "2.6"
 ---
 
 # Workflow rules
@@ -47,6 +47,7 @@ but not merge. Show the change, ask, and wait for the answer.
 |---|---|---|
 | Plan mode, questions, text of the task, records, and the final message | `tracking` | Show a short plan and wait for a yes before writing code |
 | Number of the version, list of changes, tag, and GitHub Release | `versions` | Ask the user which number to use before moving changes to `main` |
+| Audit before the final message, and cleanup after the merge | `final-audit` | Read the complete change once, and remove the worktree only if it has no work |
 | Commits, authorization to delete, Git and GitHub setup | `git` | One purpose per commit, and ask before anything that loses work |
 | Running commands and installing tools | `terminal` | Ask before installing or changing anything |
 | Language of tasks, branches, commits, and pull requests | `language` | Follow the language of the recent ones |
@@ -157,18 +158,22 @@ If a task needs several branches, propose dividing it into smaller tasks, one fo
      the remote.
 
 In a conflict, understand both sides before you choose. If you cannot tell which one is
-right, stop and ask. Then run the project's checks again.
+right, stop and ask. Then run the project's checks again. If the user has not confirmed the work yet, leave
+out the tests, as `tracking` says.
 
 ## 4. Push and pull request
 If the project has no repository on GitHub, do not follow this section. Follow
 `references/without-github.md`.
 
-Before you start, finish the records of the task as `tracking` says, in this same branch.
+Before you start, finish section 7 of `tracking` up to the records, in this same branch. If the project has
+tests, that means that the user confirmed the work and the tests passed.
 
 1. Confirm the branch with `git branch --show-current`, and check that its name follows
    the format.
-2. Run the project's checks: tests, lint, types, and build, if it has them. Do not push
-   work that fails, unless the user asks to share it unfinished.
+2. Run lint, types, and build, if the project has them, when something changed since the last time. Do not
+   push work that fails, unless the user asks to share it unfinished. In that case, use `--draft` in step
+   7, and do not run the tests. GitHub Free and Pro do not have drafts in private repositories: there, push the
+   branch and leave the pull request for when the work is finished.
 3. Read your complete change: `git diff origin/development...HEAD`.
 4. Push: `git push -u origin <branch>`.
 5. Write the title in the commit format of the `git` skill, because it becomes the commit
@@ -183,10 +188,13 @@ Before you start, finish the records of the task as `tracking` says, in this sam
 8. If someone else must approve, ask for their review:
    `gh pr edit <number> --add-reviewer <username or organization/team>`. GitHub already asks
    the people in `CODEOWNERS`.
-9. Check the automatic tests with `gh pr checks`. If one fails, read its log and fix the
-   cause. Never disable a test to make it pass.
+9. Check the automatic tests with `gh pr checks`. If one fails, read its log and follow the table of
+   section 7 of `tracking`. Never disable a test to make it pass.
 10. Answer each review comment with a change or with a reason. If a comment asks for
    something outside the task, ask the user.
+
+If the project has lint, tests, or build, but no `.github/workflows/checks.yml`, read
+`references/automatic-checks.md`, and propose it once, as another task.
 
 ## 5. Merging and moving between environments
 Merge only when all of this is true:
@@ -206,6 +214,8 @@ Merge only when all of this is true:
 | `chore/sync-main`, after an urgent fix | `development` | `gh pr merge <number> --merge` | A squash would lose the connection with `main` and repeat the conflicts |
 
 - Never add `--delete-branch`.
+- After the merge of a work branch, remove its worktree, if it had one, as `references/cleanup.md` of `final-audit`
+  says. The branch stays.
 - Do not keep working on a branch that was squashed. Start a new one.
 - Move changes to the next environment only when the user asks. Read
   `references/environments.md` first.
@@ -219,7 +229,8 @@ Read the file only when it applies. Each one is in the folder of this skill:
 | Something published is broken and cannot wait for `development` | `references/urgent-fixes.md` |
 | Several agents work at the same time, you use a worktree, or you will start the server of the application | `references/parallel-agents.md` |
 | The project has no repository on GitHub | `references/without-github.md` |
+| You create or change the automatic checks of GitHub, or they are slow or expensive | `references/automatic-checks.md` |
 
 ## After finishing
-Send the final message of `tracking`. It includes the task, the branch, the link to the pull
-request, the result of the checks, and what is waiting for their decision.
+Send the closing of `tracking`, or its final message if the project has no tests. It includes the task, the
+branch, the link to the pull request, the result of the checks, and what is waiting for their decision.

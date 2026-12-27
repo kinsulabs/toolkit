@@ -10,7 +10,7 @@ Work like a team where each person has their own task:
 - Install the dependencies in each new folder. Without them, the commit check does not
   run.
 - Tell each agent its goal, the files it can change, and how to check the result.
-- Have an agent that did not write the change review it before the user does.
+- Have an agent that did not write the change review it before the user does, as `final-audit` says.
 - Merge the pull requests one at a time, and update the others after each one. If the files of
   `docs/` with the progress or the decisions collide, follow section 7 of `tracking`.
 
@@ -19,7 +19,8 @@ Work like a team where each person has their own task:
   folder it uses. If it shows the code you need, use it.
 - Start another one only to see the changes of a different worktree. Use another port, set only
   in the command that starts it, and tell the user the address and the branch it shows.
-- Stop the servers you started when the task ends, unless the user is using them.
+- Stop the servers you started when the user confirms the work and the tests pass, unless the user is using them. Follow
+  `references/cleanup.md` of `final-audit`.
 - Before you remove a worktree, stop its server and delete the temporary services you created for
   it.
 
@@ -56,5 +57,6 @@ Remember:
   script can add new variables without asking, but changing or deleting one needs a yes. If a
   worktree needs a different value that is not secret, such as another port, set it only in the
   command that starts the program.
-- Remove a worktree with `git worktree remove <folder>`. It deletes the link, not the real
-  file. If a worktree has a real `.env` instead of a link, tell the user before removing it.
+- Remove a worktree only after its merge, with the checks of `references/cleanup.md` of `final-audit`.
+  `git worktree remove <folder>` deletes the link, not the real file. But if the worktree has a real `.env`, Git deletes it
+  without a warning, so tell the user before.

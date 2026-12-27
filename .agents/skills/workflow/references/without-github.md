@@ -13,8 +13,8 @@ not run. Change the state with the connector, or ask the user to do it.
 ## From a work branch to `development`
 1. In the work branch, run `git merge development` if `development` has new commits, and
    solve any conflict there.
-2. Run the project's checks. Do not merge work that fails. Then finish the records of the task as
-   `tracking` says.
+2. Follow section 7 of `tracking`. If the project has tests, the user confirms the work first, and then you run
+   them. Finish the records at the end. Do not merge work that fails.
 3. Show the user the complete change with `git diff development...HEAD`, and explain it as
    you would in a pull request: what changes and why, how you checked it, what you did not
    test, and any risk.
@@ -30,7 +30,8 @@ not run. Change the state with the connector, or ask the user to do it.
    git merge --squash <branch>
    git commit -m "<type>(<scope>): <description>"
    ```
-7. Do not delete the work branch, and do not keep working on it.
+7. Do not delete the work branch, and do not keep working on it. If it had a worktree, remove it as
+   `references/cleanup.md` of `final-audit` says.
 
 ## From `development` to `staging` or `main`
 Prepare the version first, as `references/environments.md` says. The tag stays on the computer.
