@@ -77,7 +77,8 @@ CREATE INDEX ON enrollments (course_id);
 |---|---|---|
 | Date with time | `timestamptz`, saved in UTC | Text, or a date without time zone |
 | A day, such as a birthday | `date` | A date with time |
-| Money | `numeric`, or an integer in the smallest unit, and always its currency | `float` or `real`, because they lose cents |
+| A future appointment, at the hour of a place | Three fields, as `references/database.md` of `dates` says | Only the date in UTC, because countries change their clocks |
+| Money | `bigint` in the smallest unit, and always its currency, as `money` says | `float` or `real`, because they lose cents, and `integer`, because it is too small |
 | Yes or no | `boolean` | `"yes"`, 0 and 1 |
 | Files | Only their path. The file goes in the storage of `PROJECT.md` | The file inside the table |
 

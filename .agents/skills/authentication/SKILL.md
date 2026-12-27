@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent and stack. It has guides for Better Auth and Supabase Auth.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Authentication rules

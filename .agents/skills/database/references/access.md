@@ -35,7 +35,9 @@ Each action passes these questions, in order. If one fails, the answer is no.
 - **The scope** says how far it goes: `own`, `team` only if there are teams, or `company`.
 - **A module that is on is not a permission.** The module says what the company has, such as a paid
   plan. The permission says what the person can do inside it.
-- A subscription turns modules on or off through the server, when the payment is confirmed.
+- **If a module depends on a paid plan,** `company_modules` is only the barrier of the database. The process that hears the
+  payment provider writes it together with the signed copy of `payments`, and the application cannot change it. For question
+  2, the server also checks that signed copy, because someone could change this table by hand.
 - **Roles created by each company:** only if the user asks. Add `company_id` to `roles`.
 - **Platform admin,** for the people who run the product, is a separate table. Entering the data of a
   company is always recorded in the audit.

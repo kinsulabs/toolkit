@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language and any AI agent. The included configuration needs ESLint 9.35 or later, and Prettier 3.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Code quality rules
@@ -26,6 +26,8 @@ for what they cannot see: the rules below.
 ## Rules
 1. **One responsibility.** Each function, class, and file has one reason to change. If you need "and" to say
    what it does, divide it. Keep the screen, the business rules, and the access to data in different places.
+   If a result changes what the user can do or pays, the backend calculates it. If it only changes how it
+   looks, the frontend does it.
    The number of lines never decides: `references/principles.md` says when to create a function and when not to.
 2. **SOLID, when there is a real need.** Do not add a class, an interface, or a layer only to follow a
    principle. `references/principles.md` has the question that each principle asks.

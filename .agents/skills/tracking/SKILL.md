@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.0"
+  version: "2.1"
 ---
 
 # Tracking rules
@@ -61,7 +61,8 @@ because of it. There are two kinds:
 
 Before you start, search who uses what you will change. If something else must change, or you
 doubt, it is not minimal. The translations of a text, and the tests or documents that only repeat
-the value, do not count as something else: update them in the same change. If you discover it in the middle, stop, say it, and ask for plan mode.
+the value, do not count as something else: update them in the same change. What people pay, and what a plan includes,
+are never minimal, as `payments` says. If you discover it in the middle, stop, say it, and ask for plan mode.
 If the change goes against a decision in `docs/DECISIONS.md`, ask first.
 
 | Type | When | Template |

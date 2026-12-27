@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands. The current guides need Node.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Stack installation
@@ -63,6 +63,7 @@ Each one owns its topic. Do not repeat or change its rules here.
 | Task, branch, and starting the server of the application | `workflow` |
 | Plan file, progress, decisions, and the text of the issues | `tracking`, with its maintenance template |
 | Rules of the code, ESLint, and Prettier | `code-quality` |
+| Connecting the payment provider, when the user asks for it | `payments` |
 | Commits | `git` |
 | Changing a decision of the stack | `stack` |
 

@@ -4,7 +4,7 @@ description: Asks the user how people get access to the product, which roles it 
 license: MIT
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Stack

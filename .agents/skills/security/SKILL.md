@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any stack and any AI agent. Some examples use Next.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Security rules
@@ -34,6 +34,7 @@ wrote is never minimal the first time.
 | Keys, `.env`, and what to do after a leak | `secrets` | Never write a secret in the code or the chat |
 | Tables, roles, permissions, row security, audit records | `database` | Check the permission on the server in every request |
 | Sign in, second factor, sessions, recovery | `authentication` | Use the tool of the stack. Never build it by hand |
+| Charges, refunds, and the messages and limits of a paid plan | `payments` | Never trust the page after paying. Ask the provider |
 | Laws, notices, consent, how long data is kept | `compliance` | Ask the user, and do not turn on what needs it |
 
 There is no skill for APIs or for the interface yet. Until they exist, the limits of the API and the

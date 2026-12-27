@@ -50,7 +50,10 @@ can make it enter your private network.
 
 ## Webhooks
 - Check the signature with the library of the service, over the original body, before reading it.
-- Reject old messages, and save the ID of each one so the same event does not count twice.
+- Save the ID of each message, so the same event does not count twice.
+- Reject old messages with the margin of the library of the service. If the service repeats a message with its first date, do
+  not reject it for that: the ID and asking the service for the current state protect you.
+- For a payment provider, follow `references/provider-messages.md` of the `payments` skill.
 - Its secret follows the `secrets` skill.
 
 ## Redirects

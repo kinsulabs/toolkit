@@ -45,7 +45,7 @@ in more than one language, now or soon?" If the answer is no, save "Not used".
 
 | Frontend | Recommend | Why |
 |---|---|---|
-| Next.js | next-intl | It is made for Next.js: translated texts, dates, and an address for each language |
+| Next.js | next-intl | It is made for Next.js: translated texts, and an address for each language |
 | Another one | The maintained library that its official documentation recommends | Each framework has its own. Look for it, and show the page where you found it |
 
 - If they need it and "Product text" has only one language, say so, and ask which languages

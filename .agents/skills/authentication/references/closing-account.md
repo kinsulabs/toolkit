@@ -20,15 +20,18 @@ stores, and Google also asks for a web page to request it.
 3. Offer to download their data first, if the product has it.
 4. **Look for what stops it:**
    - They are the only owner of a company: they transfer it or close it first.
-   - They have a paid plan: say what happens with it, and cancel the next charge.
+   - They have a paid plan: say what happens with it, and that the next charge is cancelled, also if they only
+     deactivate the account.
 5. Ask who they are again.
 6. Do it, and confirm it by email. If it takes days, say how many.
 
 ## 3. The order on the server
-1. End all the sessions, and stop new ones.
-2. Remove the permission given to Google, Apple, or others, if you keep their tokens.
-3. Delete or keep the application data and files, as `database` and `compliance` say.
-4. Delete the account at the end. If something fails before, it can be tried again.
+1. If they have a paid plan, cancel it in the payment provider, as `payments` says. If the provider does not confirm, do
+   not continue.
+2. End all the sessions, and stop new ones.
+3. Remove the permission given to Google, Apple, or others, if you keep their tokens.
+4. Delete or keep the application data and files, as `database` and `compliance` say.
+5. Delete the account at the end. If something fails before, it can be tried again.
 
 - Accounts and data can be in two databases. One transaction does not cover both, so each step must be
   safe to repeat.

@@ -11,6 +11,9 @@
   must know what others see, and `compliance` applies to them.
 - Ask only for the data that a function needs today.
 - The profile uses the same ID as the account. The rest of the application points to `profiles`.
+- **The preferences go in their own table,** `user_preferences`, with `user_id`, `time_zone`, and `format_locale`, such as
+  `es-CO`. Only the person reads and changes them, because a time zone says where someone lives. `dates` and `money`
+  say how to use them.
 - Do not copy the email to the profile "just in case". If the application needs it, such as for an
   invoice, it goes in the private data.
 

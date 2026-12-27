@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. The search of local law needs access to the internet.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Compliance

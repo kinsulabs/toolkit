@@ -75,4 +75,6 @@ is the common technical reference: https://www.w3.org/WAI/standards-guidelines/w
 
 ## Selling to consumers
 Outside privacy, but it changes the product: total price with taxes, how to cancel, refunds, and the
-right to withdraw from an online purchase. Research the consumer authority of each country.
+right to withdraw from an online purchase. Research the consumer authority of each country. For
+subscriptions, also look for the notice before each renewal. The `payments` skill has the starting
+rules, and the law of the country wins.

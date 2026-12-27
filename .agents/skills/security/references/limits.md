@@ -18,6 +18,9 @@ of the project, never repeated in each endpoint.
 | Create, change, or delete | 60 per minute | Person |
 | Read | 300 per minute | Person, or IP address without a session |
 
+Messages from another service, such as a payment provider, are not counted by IP address: they arrive together, and their
+signature protects them. Count only the ones with a false signature. How much a paid plan allows is in `payments`.
+
 If an operation fits in two rows, use the stricter one. Offices, universities, and phones share an IP address:
 for the rows counted by IP address, use a higher number if real people are blocked, and never count only by it.
 

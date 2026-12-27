@@ -29,6 +29,8 @@ the official pages:
 - Polar is for digital products, such as software. For physical products or services, look for
   another one.
 - Both charge a fee for each sale. Say it, with the number from the official page.
+- Before the user chooses, read the table of `references/providers.md` in the `payments` skill, and say in simple words what
+  that option lacks, such as subscriptions, retries, or the exact amount before moving up.
 - The payments page belongs to the provider, so the product never keeps card numbers. The
   server confirms each payment before it gives access.
 - If the license comes from another system, that system charges. Save "Not used" with that

@@ -28,11 +28,12 @@ async function checkout(cart: Cart) {
 After, the business rule can be read and checked alone, and each detail lives in its own place:
 
 ```ts
-const TAX_RATE = 0.19;
+// Real amounts follow the `money` skill. Here, they are whole numbers in cents.
+const TAX_PERCENT = 19;
 
 export function calculateTotal(items: CartItem[]): number {
   const subtotal = items.reduce((sum, item) => sum + item.price * item.quantity, 0);
-  return subtotal * (1 + TAX_RATE);
+  return subtotal + Math.round((subtotal * TAX_PERCENT) / 100);
 }
 
 async function checkout(cart: Cart) {
