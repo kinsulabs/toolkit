@@ -50,13 +50,14 @@ A skill is a set of instructions that your agent loads when a task calls for it.
 | **[stack](./.agents/skills/stack/SKILL.md)** | Recommends a technology for each part of your product, from the database to the backups, according to your experience. Also covers access, payments, roles and companies. It only saves your decisions and installs nothing. | At the start, or when you say "update stack" | [PDF](./docs/skills/stack.pdf) |
 | **[stack-install](./.agents/skills/stack-install/SKILL.md)** | Installs the base of your project, one technology at a time, and explains each option before running it. Ends with one message: what changed, how to try it, and a list of the pending setup that it can turn into issues. Tested guides for Next.js and shadcn/ui, with more to come. | When you say "install stack" | [PDF](./docs/skills/stack-install.pdf) |
 | **[project-summary](./.agents/skills/project-summary/SKILL.md)** | Shows your whole project in one place: what is ready, your technologies by category, the estimated cost for 10 to 10,000 users and what comes next. | At the end of the setup, or when you say "project summary" | [PDF](./docs/skills/project-summary.pdf) |
+| **[toolkit-update](./.agents/skills/toolkit-update/SKILL.md)** | Brings the latest version of this toolkit to your project. A script replaces what you did not change and keeps your answers, your rules and your code. | When you say "update toolkit" | [PDF](./docs/skills/toolkit-update.pdf) |
 
 <details>
 <summary><strong>Where each tool finds the skills</strong></summary>
 
 <br>
 
-The full skills live in `.agents/skills/`. The other folders contain short files that point to them, so you edit each rule in one place. If you change the `name` or `description` of a skill, update its short files too.
+The full skills live in `.agents/skills/`. The other folders contain short files that point to them, so each rule lives in one place. If you create a skill of your own, add its short files too, with the same `name` and `description`.
 
 | Folder | Tools |
 | :--- | :--- |
@@ -71,6 +72,8 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 | File | What it does |
 | :--- | :--- |
 | **[PROJECT.md](./PROJECT.md)** | Holds the decisions of your project in one place: product, languages, workflow and stack. Every agent reads it. |
+| **[RULES.md](./RULES.md)** | Holds your own rules. They win over the skills, and no update changes them. |
+| **[TOOLKIT.md](./.agents/TOOLKIT.md)** | Says which version of the toolkit you have and what changed in each one. |
 | **[ONBOARDING.md](./ONBOARDING.md)** | Guides your agent through the first setup, in four parts. It marks what is finished, so it can continue later where it stopped. |
 | **[setup/](./setup)** | Holds the steps for each part of that checklist, so your agent opens only the one it needs. |
 | **[docs/](./docs)** | Holds the history of your project: a plan for each task in `plans/`, the last 10 tasks in `PROGRESS.md`, the older ones in `PROGRESS_ARCHIVE.md`, and the decisions in `DECISIONS.md`. |
@@ -83,10 +86,33 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 > [!NOTE]
 > The Claude Code permissions reduce accidents. They are not a complete security boundary, because the same action can be written as a different command.
 
+## Update
+
+New skills and corrections reach a project only when you ask for them. Say this to your agent:
+
+```text
+update toolkit
+```
+
+If your project is from before version 1.0.0, it does not have that skill yet. Send this message once:
+
+```text
+Update the KinsuLabs toolkit of this project.
+1. Run "git status --short". If there are changes without a commit, stop and tell me.
+2. Run: git fetch --no-tags https://github.com/kinsulabs/toolkit main
+3. Run: git worktree add --detach .worktrees/toolkit FETCH_HEAD
+4. Read .worktrees/toolkit/.agents/skills/toolkit-update/SKILL.md completely and follow it.
+   Steps 2 and 3 already downloaded the new version.
+Do not change any file of the project until I say yes.
+```
+
+Your agent shows you what will change and waits for your answer. It works in a separate branch.
+
 ## Make it yours
 
 - Replace this README with your own.
 - Change `my-project` in `package.json` to the name of your project.
+- Write your own rules in `RULES.md` instead of changing the skills, so you can update them without conflicts.
 - Delete `docs/skills/` if you do not need the technical documents. Use `docs/` for the documents of your project.
 - Choose a license for your project. The files from this toolkit remain under the MIT License, so keep its notice with them, for example by moving `LICENSE` to `.agents/LICENSE`.
 
