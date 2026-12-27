@@ -104,6 +104,6 @@ Steps: `setup/github.md`, and `setup/tasks.md` for the task tool
 - [ ] Task tool connected
 
 ### Stack
-Empty on purpose. The stack itself is in `PROJECT.md`. The agent adds the items here only
-when the user asks to install it, not when they choose it.
-Steps: `setup/stack.md`
+Empty on purpose. The stack itself is in `PROJECT.md`. The `stack-install` skill adds the items
+here only when the user asks to install it, not when they choose it.
+Steps: `.agents/skills/stack-install/SKILL.md`

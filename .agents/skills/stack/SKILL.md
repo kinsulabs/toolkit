@@ -13,8 +13,8 @@ Goal: ask the user about each part of the technology stack, recommend an option 
 their product and experience, and save the answers in `PROJECT.md`.
 
 **This skill only fills `PROJECT.md`.** Do not install, create, configure, or sign up for
-anything, and do not add items to the checklist in `ONBOARDING.md`. That is a later step, and
-it starts only when the user asks for it. See `setup/stack.md`.
+anything, and do not add items to the checklist in `ONBOARDING.md`. The `stack-install` skill
+does it later, and only when the user asks for it.
 
 ## When to run it
 Part 2 of `ONBOARDING.md` says if the first interview is finished.

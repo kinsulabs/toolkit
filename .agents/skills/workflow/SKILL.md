@@ -88,7 +88,7 @@ Name them `<type>/<task>-<short-description>`:
 
 ## 2. The task
 Do this before you create the branch. Questions, work that changes no files, and the setup
-of the project in `setup/` do not need a task.
+of the project in `setup/` do not need a task. Installing the stack does need one.
 
 1. **Ask first:** "Do you already have a task for this? If not, I can create it." If the
    user already gave you a number or a link, do not ask.

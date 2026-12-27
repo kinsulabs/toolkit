@@ -29,7 +29,8 @@ Run it once per task: `docker info --format "{{.MemTotal}}"` and
 ## Related skills
 | Topic | Skill | If you cannot find it |
 |---|---|---|
-| Running commands, installing tools, and secrets | `terminal` | Ask before installing anything, and never print a secret |
+| Running commands and installing tools | `terminal` | Ask before installing anything |
+| Passwords and `.env` files | `secrets` | Never print a secret, and let the user write it |
 | Worktrees, branches, and the server of the application | `workflow` | Reuse a server that already shows the same code |
 | Which technologies the project uses | `stack`, and the "Stack" table of `PROJECT.md` | Ask the user |
 
@@ -122,8 +123,9 @@ and check the image, the version, and the data folder on the official page of ea
 - **Images:** starting what is already in the `compose.yaml` of the main folder does not need a
   yes, even if Docker downloads it. A new image does. Use the one that the official page of the
   technology names, because an image runs code on the computer.
-- **Secrets:** only in `.env`. `docker compose config` and `docker inspect` can print their
-  values, so do not run them without a filter, such as `docker compose config --quiet`.
+- **Secrets:** the ones of these services go only in `.env`, as the `secrets` skill says.
+  `docker compose config` and `docker inspect` can print their values, so do not run them
+  without a filter, such as `docker compose config --quiet`.
 
 ## 4. Starting services
 1. See what is running, in this project and in the computer:
@@ -155,17 +157,24 @@ project, reuse it. If not, propose another port.
    ```yaml
    services:
      postgres:
+       environment:
+         POSTGRES_PASSWORD: temporary
        ports: !override
          - "127.0.0.1::5432"
    ```
 2. Start it, with the task in the name:
    `docker compose -p myapp-temp-payments -f compose.yaml -f compose.temp.yaml up -d --wait postgres`
 3. Ask for its port: `docker compose -p myapp-temp-payments port postgres 5432`. Set the new
-   address only in the command that starts your program, never in the shared `.env`.
+   address only in the command that starts your program, never in the shared `.env`. Its password
+   is `temporary`. It is not a secret, because it only opens test data on this computer, so you
+   can write it in that command. Never use it in a permanent service.
 4. When the task finishes or fails, delete it with its data. Check that the name has `-temp-`:
    `docker compose -p myapp-temp-payments down --volumes`
 
 - Start only the services the task needs, and never put real user data in them.
+- Compose also reads the variables of `compose.yaml`, so `POSTGRES_PASSWORD` must be filled in
+  `.env`, even if the temporary group does not use it. If the command says that it is missing,
+  follow the `secrets` skill.
 - Delete without asking only the ones you created for your current task. If you find another
   one, it can belong to an agent that is still working. Show it to the user and ask.
 

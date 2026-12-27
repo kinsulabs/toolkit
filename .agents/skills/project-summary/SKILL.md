@@ -85,7 +85,8 @@ The estimate of `references/costs.md`.
 ### 6. What comes next
 - What was left for later or is waiting, and what each thing needs.
 - The next step that you recommend, only one, with its reason.
-- The phrases they can use: "continue the onboarding", "update stack", and "project summary".
+- The phrases they can use: "continue the onboarding", "update stack", "install stack", and
+  "project summary".
 
 ## After you show it
 Offer once to save it in `docs/project-summary.md`, so the team can read it. If they accept,

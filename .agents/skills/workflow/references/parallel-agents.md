@@ -51,9 +51,9 @@ If Windows answers that you do not have enough privileges, ask the user to choos
   some editors break it when they save, and then the two files are different.
 
 Remember:
-- A change in a linked `.env` changes it for every worktree. Ask before you edit it. If a
-  worktree needs a different value, such as another port, set it only in the command that
-  starts the program.
+- A change in a linked `.env` changes it for every worktree. Follow the `secrets` skill: its
+  script can add new variables without asking, but changing or deleting one needs a yes. If a
+  worktree needs a different value that is not secret, such as another port, set it only in the
+  command that starts the program.
 - Remove a worktree with `git worktree remove <folder>`. It deletes the link, not the real
   file. If a worktree has a real `.env` instead of a link, tell the user before removing it.
-- If the project has another skill for secrets, follow that one for the `.env` files.
