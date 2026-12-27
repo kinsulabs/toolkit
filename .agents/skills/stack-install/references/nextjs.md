@@ -14,7 +14,7 @@ Windows with Node.js 24.
 | 1 | Where should the application live inside the project? | See "Location" | Moving it later means changing paths and the hosting |
 | 2 | What is the name of the project? | A short one, from "What we are building" | It goes in `package.json`, in lowercase, with hyphens. Skip it if it is not `my-project` anymore |
 | 3 | TypeScript or JavaScript? | TypeScript | It finds many mistakes before the application runs. It is hard to change later |
-| 4 | Which linter? ESLint, Biome, or none | ESLint | It warns about mistakes in the code. ESLint has all the rules of Next.js. Biome is faster and also formats |
+| 4 | Which linter? ESLint, Biome, or none | ESLint | It warns about mistakes in the code. ESLint has all the rules of Next.js, and the toolkit adds its own at the end of the installation. Biome is faster and also formats, but it does not use the rules of the toolkit |
 | 5 | Put the code inside a `src/` folder? | No | It is only a matter of order: with `src/`, the code is separate from the configuration |
 | 6 | Turn on Cache Components? | Yes | Pages show their fixed part at once, and the rest when it is ready. In exchange, Next.js asks you to say what to show while the data loads. It is the default, and the next major version will always have it |
 | 7 | Turn on React Compiler? | No | It avoids repeated work in the screen by itself, but the build is slower. It can be added later |

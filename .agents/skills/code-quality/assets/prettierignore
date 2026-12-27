@@ -1,0 +1,29 @@
+# Prettier formats the code. The documents and the files of the toolkit stay as they are.
+*.md
+.agents/
+.claude/
+.github/
+.husky/
+.worktrees/
+docs/
+setup/
+commitlint.config.mjs
+
+# Results of a build. Prettier only reads the .gitignore of the root, not the one of each application
+.next/
+build/
+coverage/
+dist/
+out/
+*.tsbuildinfo
+
+# Written by tools
+package-lock.json
+pnpm-lock.yaml
+yarn.lock
+next-env.d.ts
+eslint-suppressions.json
+**/drizzle/meta/
+
+# Copied from shadcn/ui. Its own style makes the updates easier to compare
+**/components/ui/

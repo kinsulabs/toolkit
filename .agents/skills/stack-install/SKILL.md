@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands. The current guides need Node.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Stack installation
@@ -25,7 +25,8 @@ external service.
 | Frontend, UI library, backend, frontend cache, internationalization | Base |
 | Local environment, with the local database, and data access | Base, if the project uses them |
 | Database client | Base, if the project uses one. If it is a program for the computer, ask before installing it |
-| Tests | Base: the tool and its configuration, without tests of features |
+| Linter and formatter. They have no row in `PROJECT.md` | Base, in projects with JavaScript or TypeScript |
+| Tests | Base: the tool and its configuration, without tests of features and without a Git hook that runs them. To check it, ask for its version. Leave the criterion of the tests out of the plan of this installation |
 | Authentication, file storage, backend cache, CMS | Pending |
 | Email, payments, scheduled and background jobs, secrets manager | Pending |
 | Logs and monitoring, frontend error tracking | Pending |
@@ -61,16 +62,19 @@ Each one owns its topic. Do not repeat or change its rules here.
 | Services in containers, such as a database | `docker`, and `setup/docker.md` the first time |
 | Task, branch, and starting the server of the application | `workflow` |
 | Plan file, progress, decisions, and the text of the issues | `tracking`, with its maintenance template |
+| Rules of the code, ESLint, and Prettier | `code-quality` |
 | Commits | `git` |
 | Changing a decision of the stack | `stack` |
 
 ## Guides
-Open only the guide of the item you are installing. They are in the `references/` folder.
+Open only the guide of the item you are installing. They are in the `references/` folder, except the
+last one.
 
 | Order | Part of `PROJECT.md` | Technology | Guide |
 |---|---|---|---|
 | 1 | Frontend | Next.js | `references/nextjs.md` |
 | 2 | UI library | shadcn/ui | `references/shadcn-ui.md` |
+| Last | None. For every project with JavaScript or TypeScript | ESLint and Prettier | `references/linter.md` of the `code-quality` skill |
 
 The order matters: each item can need the ones above it. For a technology without a guide:
 1. Tell the user that there is no tested guide for it yet, and ask if they want to continue with
@@ -211,6 +215,8 @@ The user receives it **only once**: when the last item is saved, or when they de
 3. Make the list of pending setup, only with parts that `PROJECT.md` really uses:
    - The pending parts of "What the installation covers", and the base items they left for later.
    - What is left for later or waiting in `ONBOARDING.md`, if it is not finished.
+   - The automatic checks of the pull requests, if the project is on GitHub and does not have them. Read
+     `references/automatic-checks.md` of `workflow`.
    - Leave out what already has a task.
 
 ### What it says
