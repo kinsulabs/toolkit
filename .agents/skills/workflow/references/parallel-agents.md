@@ -5,6 +5,8 @@ Work like a team where each person has their own task:
 - Use the worktree feature of your harness if it has one. If not, run
   `git worktree add .worktrees/<name> -b <branch> development`. The folder that holds the
   worktrees must be in `.gitignore`.
+- Check that the worktree starts from `development`, because some harnesses use another branch. If it does not, and it has no
+  work yet, create the branch again from `development`.
 - Every worktree shares the same local services, such as the database. Before you start, change,
   or stop one, read the `docker` skill.
 - Install the dependencies in each new folder. Without them, the commit check does not

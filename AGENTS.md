@@ -52,6 +52,8 @@ memory. Open its `references/` files only when that file says so.
   not need one.
 - Write the tests with the code, but do not run them until the user confirms that the work meets the
   plan. Section 7 of `tracking` says when and how. It applies to every skill, agent, and subagent.
+- Work from `development`, the common branch, also when the project has `staging`. `workflow` explains the
+  exceptions: an urgent fix, and the initial setup.
 - After the onboarding or the installation of the stack, the user decides what to build. Do not
   propose a module, such as authentication, and do not ask them to create accounts in external
   services until a task needs one.

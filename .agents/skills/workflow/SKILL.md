@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.6"
+  version: "2.7"
 ---
 
 # Workflow rules
@@ -61,6 +61,9 @@ but not merge. Show the change, ask, and wait for the answer.
 | `staging`, only if the project uses it | What will be published next, for the final tests | `development` |
 | `main` | What is published | `staging`, or `development` if there is no `staging` |
 
+- **Every work branch starts from `development`, also when the project uses `staging`,** and its pull request goes back to
+  `development`. `staging` and `main` only receive changes that already passed through it. The only exception is an
+  urgent fix, as explained in `references/urgent-fixes.md`.
 - Never commit or push directly to these branches. Changes enter only with a pull request.
   There are only two exceptions:
   - The initial setup. While `development` does not exist, the setup commits that the user
@@ -146,8 +149,9 @@ If a task needs several branches, propose dividing it into smaller tasks, one fo
 ## 3. Building the change
 1. Run `git status --short --branch`. If there is work that is not yours, do not move it,
    save it, or discard it. Tell the user and ask.
-2. Update the starting branch: `git switch development`, then `git pull --ff-only`. Skip
-   the pull if the project has no remote. If Git says that the branches diverged, stop and tell the user.
+2. Update the starting branch, which is `development` even if you are now in `staging` or `main`:
+   `git switch development`, then `git pull --ff-only`. Skip the pull if the project has no remote.
+   If Git says that the branches diverged, stop and tell the user.
 3. Create the branch: `git switch -c <name>`.
 4. Create the plan file as `tracking` says. Then work and commit with the `git` skill.
 5. Keep it small. About 100 changed lines are easy to review, and 1,000 are usually too
