@@ -5,7 +5,7 @@ This project starts as a template, so nothing is decided here. Never choose a st
 | The user wants to | Follow |
 |---|---|
 | Choose or change a technology | The `stack` skill, in `.agents/skills/stack/SKILL.md`. It installs nothing |
-| Install one that is already chosen | The `stack-install` skill, in `.agents/skills/stack-install/SKILL.md` |
+| Install the base of the stack, or one technology that is already chosen | The `stack-install` skill, in `.agents/skills/stack-install/SKILL.md` |
 
 Install only when the user asks for it. Choosing is not asking for that.
 

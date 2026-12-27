@@ -121,6 +121,8 @@ Next.js also adds a block about upgrades. It only shows a reminder when there is
 problem. Tell the user about each reminder, and never upgrade without a yes.
 
 ## The user tries it
+These steps go in the final message, not after this item.
+
 1. Run `npm run dev` in the folder of the project. In its own folder, `npm run dev -w web`.
 2. Open http://localhost:3000, or the address that the terminal shows if that port is taken.
 3. Change a text in `page.tsx` and save. The page changes by itself.

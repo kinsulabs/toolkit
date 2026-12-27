@@ -39,11 +39,12 @@ It runs once. The "Onboarding" box in `AGENTS.md` says if it is finished.
    too, so one commit includes everything. If part 3 was left for later, do not propose the
    commit, and say that the files are not saved in Git yet.
 7. **Mark the "Onboarding" box in `AGENTS.md`** when the four parts have a mark.
-8. **Close** with the summary of the project. Follow
+8. **Close, only once,** with the summary of the project. Follow
    `.agents/skills/project-summary/SKILL.md`. It shows what is ready, the stack, the estimated
    cost, and what was left for later or is waiting. If there is no commit yet, tell them
    that their team needs one with these files to receive the same setup.
-9. **Continue with the user's request.**
+9. **Continue with the user's request.** If they had none, stop here. Do not propose a module or
+   start the installation by yourself.
 
 | Situation | What to do |
 |---|---|
@@ -105,5 +106,6 @@ Steps: `setup/github.md`, and `setup/tasks.md` for the task tool
 
 ### Stack
 Empty on purpose. The stack itself is in `PROJECT.md`. The `stack-install` skill adds the items
-here only when the user asks to install it, not when they choose it.
+here only when the user asks to install it, not when they choose it. It adds the base, and
+another part only when the user asks for that one.
 Steps: `.agents/skills/stack-install/SKILL.md`

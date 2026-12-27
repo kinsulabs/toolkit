@@ -4,6 +4,10 @@ Read this when "Secrets" in `PROJECT.md` names Infisical, Doppler, or another ma
 secret goes is in section 3 of the `secrets` skill.
 
 ## Preparing it
+Do it only when the user asks for the manager, or when a task needs a key of an external service.
+Never during the installation of the base: its only secret can be the password of a local service,
+and that one goes in `.env`.
+
 The names of the commands change between versions. Check them with `--help` before you use them.
 
 | Step | Infisical | Doppler |

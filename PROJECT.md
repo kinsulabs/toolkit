@@ -39,7 +39,7 @@ only fills it with what the user answers. Until then, each skill says what to do
 ## Stack
 The `stack` skill fills this table. A technology in it is a decision, not something already
 installed. Read the status before you use one. To change a part, tell your agent "update
-stack". To install what you chose, say "install stack".
+stack". To install the base, say "install stack". The rest is installed when a task needs it.
 
 **Status:** [TO FILL]
 

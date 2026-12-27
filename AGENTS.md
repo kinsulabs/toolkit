@@ -31,3 +31,6 @@ memory. Open its `references/` files only when that file says so.
   until the user decides and the contradiction is fixed in the files. An exception that a file
   explains clearly is not a contradiction.
 - An action that needs authorization in any skill always needs it.
+- After the onboarding or the installation of the stack, the user decides what to build. Do not
+  propose a module, such as authentication, and do not ask them to create accounts in external
+  services until a task needs one.

@@ -18,7 +18,8 @@ answer is missing, show it as pending and do not ask for it here.
 ## When to run it
 | Situation | What to do |
 |---|---|
-| The four parts of `ONBOARDING.md` have a mark | Show it once, as the close of the onboarding |
+| The four parts of `ONBOARDING.md` have a mark | Show it once, as the close of the onboarding. Never repeat it by yourself |
+| The installation of the stack is running or has just finished | Do not show it. `stack-install` has its own final message |
 | The user asks for the summary, the state of the setup, or the cost | Show it, even if the onboarding is not finished. If they ask only for one section, show only that one |
 | You cannot talk with the user, such as in an automatic review or as a subagent | Do not run it |
 
@@ -84,7 +85,11 @@ The estimate of `references/costs.md`.
 
 ### 6. What comes next
 - What was left for later or is waiting, and what each thing needs.
-- The next step that you recommend, only one, with its reason.
+- The next step, only one. If the stack was left for later, it is saying "update stack". If it is
+  chosen but its base is not installed, it is saying "install stack". If the base is installed, say
+  that the project is ready and that the user decides what to build first.
+- Never propose a module, such as authentication, and never ask the user to create an account in a
+  service of the stack.
 - The phrases they can use: "continue the onboarding", "update stack", "install stack", and
   "project summary".
 

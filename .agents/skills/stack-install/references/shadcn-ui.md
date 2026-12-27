@@ -79,12 +79,13 @@ with `--yes`, and finishes without an error and without installing anything.
 | A temporary page `app/ui-check/page.tsx` that shows the button | It answers with code 200, and the button has its style |
 
 ## The user tries it
-1. With `npm run dev`, open http://localhost:3000/ui-check. There is a button with the chosen
-   style, and the text uses the new font.
-2. When the user confirms, delete `app/ui-check/`. It never goes in the commit. If they want a
-   button in a real page, that is a new task.
+You already saw the button in `app/ui-check/`. Delete that folder when its check passes, before the
+commit. If the user wants a button in a real page, that is a new task.
 
-Tell them about the dark mode: before, the page followed the setting of the computer. Now it is
+In the final message, add to the steps of Next.js: the sample page now uses the font of the chosen
+style, and the components are in `components/ui/`.
+
+In that message, also tell them about the dark mode: before, the page followed the setting of the computer. Now it is
 light, until someone adds a way to change it with the `dark` class.
 
 ## In the computer
