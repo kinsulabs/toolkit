@@ -29,8 +29,8 @@ page is about the ones that are **already** in the project.
 
 - **A security correction does not wait** the 7 days. Follow the exception in
   `references/installing.md` of `terminal`.
-- Never run `npm audit fix --force`: it can change to versions that break the project. Update one package, run the
-  tests, and make one commit.
+- Never run `npm audit fix --force`: it can change to versions that break the project. Update one package, check
+  the types and the build, and make one commit. The tests run at the end, as `tracking` says.
 - If the vulnerable package belongs to another one, update the one that brings it. Use `overrides` only if there is no
   other way, and write why.
 - Read what the vulnerability needs to happen. If it cannot happen in this project, explain why, and update it anyway

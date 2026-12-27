@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "2.0"
 ---
 
 # Tracking rules
@@ -14,8 +14,8 @@ Goal: understand the whole task before writing code, and leave a record that let
 what was done, how, and why.
 
 ```
-plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> build and check
-          -> records -> final message
+plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> build -> final audit
+          -> final message -> the user tries it and confirms -> tests -> cleanup -> records -> closing
 ```
 
 ## The files
@@ -72,8 +72,8 @@ If the change goes against a decision in `docs/DECISIONS.md`, ask first.
 | Maintenance | The person who uses the application notices no change: dependencies, configuration, cleaning code, installing a tool | `assets/maintenance.md` |
 
 If a request has two types or two purposes, propose two tasks.
-The problems of security that the review of `security` finds are the exception: they are corrected in the
-same task, each one in its own commit.
+What the review of `security` and `final-audit` find in the work of the task is the exception: it is corrected in
+the same task, in its own commits.
 
 ## 1. Plan mode
 Do not write code, and do not create the issue or the branch, until the user approves the plan.
@@ -125,7 +125,8 @@ Fill the opening part of the template, and show it in the chat.
 
 - **Criteria:** each one is something you or the user can check, with yes or no.
 - **Tests:** if "Tests" in `PROJECT.md` names a tool, always add this criterion: "The tests pass,
-  including the new ones of this task". If that tool is not installed yet, say so and ask.
+  including the new ones of this task". It is the last one that you check: see section 7. If that tool
+  is not installed yet, say so and ask.
 - **Security:** if the task touches something in section 2 of `security`, add the criteria of the references
   that apply.
 - **Model:** end with the model you recommend to build, the reason in one line, and how to change
@@ -203,16 +204,65 @@ later work. A detail that anyone can see in the code is not one. Write it in its
   onboarding, write here only why it changed and what is still missing, and name its row.
 
 ## 7. Finish the task
-A task is finished when it meets the criteria, the checks of the project pass, and it is ready for the
-user to review. Not before. If the task has criteria of security, first do the review of `security`, and
-correct everything it finds. Then, in the branch:
+A task is finished when it meets the criteria and its checks pass. If the project has tests, the user must
+also confirm the work, and then the tests must pass. Not before.
 
-1. **Update the branch** from its starting branch, as `workflow` says, so the records are the last thing you
-   write.
-2. **Fill the closing part** of the plan. Take the files from Git, not from memory. Mark only the criteria
+**The tests run only after the user confirms.** People often change something when they try it, and each
+change breaks tests that already ran. A test is what the test tool of the project runs, such as Vitest or
+Playwright. Opening the application, calling the server by hand with invented data, and applying a
+migration in a temporary database are not tests: do them while you build.
+
+### Before the user confirms
+1. **Write the tests** with the code, and do not run them.
+2. **Run the other checks:** types, lint, and build, if the project has them. If one command also runs the
+   tests, run its other parts one by one.
+3. **If the task has criteria of security,** do the review of `security`, and correct everything it finds.
+4. **Do the audit of `final-audit`,** if the task changed code, and correct what it finds. Only what needs the user
+   stays pending.
+5. **Send the final message** of section 8, and wait. If the user asks for a change, make it, update its tests
+   without running them, and ask them to try only that part.
+
+The user confirms when they say, after that message, that the work does what they wanted. The yes to the plan
+is not that confirmation. If they ask you to run the tests before, do it.
+
+- **If the project has no tests,** nothing has to wait: do "The records" before the final message, and ask in it
+  for the push or the merge.
+- **What has nothing new to try,** such as preparing a version, moving finished changes, or updating the toolkit,
+  does not need this confirmation. Its checks can include the tests.
+- **If you cannot talk with the user,** do not run them. Say that they are written and waiting.
+
+### After the user confirms
+Update the branch from its starting branch, as `workflow` says. Then run the new tests, and at the end all of them,
+once and without a mode that stays watching, such as `npx vitest run`. If one fails, find the cause:
+
+| Cause | What to do |
+|---|---|
+| The test expects something different from what the user confirmed | Correct the test |
+| The code is wrong, and correcting it does not change what the user tried | Correct the code, and say it in the closing |
+| The correction changes what the user tried, a criterion, the data, or the permissions | Stop the tests. Explain it, follow "If something changes", and ask them to try only that part. Run the tests after they confirm it |
+| It also fails in the starting branch, without your change | Say so, and propose a task for it |
+
+- Never delete, skip, or weaken a test to make it pass.
+- After two attempts with the same failure, stop and explain it.
+- If the code changes after the tests, for example because of a review comment, use the same table and run them again.
+- When they pass, follow sections 4 and 5 of `final-audit`: look at what changed in the tests, and close the servers
+  and the temporary files of this task. Without tests, do it when the user confirms.
+
+### Tests that run by themselves
+Look for them before you show the plan, and ask there if something must change:
+- **In a Git hook:** do not add them to one. If the project already has it, propose moving them to the pull request. Never
+  skip a hook with `--no-verify`.
+- **In GitHub:** they run in the pull request, which is opened after the confirmation, and not in each push.
+  `setup/github.md` says how.
+- **In the editor or the terminal:** do not leave a mode that stays watching.
+
+### The records
+When the tests pass, in the branch:
+
+1. **Fill the closing part** of the plan. Take the files from Git, not from memory. Mark only the criteria
    that you checked, and write next to the others who must check them.
-3. **Review the decisions** of the task and their state.
-4. **Add the entry** at the top of `docs/PROGRESS.md`:
+2. **Review the decisions** of the task and their state.
+3. **Add the entry** at the top of `docs/PROGRESS.md`:
 
    ```
    ## P-12 · Password reset · 2026-12-27 11:45
@@ -227,25 +277,26 @@ correct everything it finds. Then, in the branch:
 
    The ID is `P-` and the ID of the task. A minimal change says "none" in "Plan", and can use one line for
    "What", "How", and "Why".
-5. **Move the old ones.** If there are more than 10 entries, move the oldest to the top of
+4. **Move the old ones.** If there are more than 10 entries, move the oldest to the top of
    `docs/PROGRESS_ARCHIVE.md`, exactly as they are. Do not summarize them.
-6. **Check that nothing was lost.** Count the lines that start with `## P-` in both files, before and after:
+5. **Check that nothing was lost.** Count the lines that start with `## P-` in both files, before and after:
    the total must grow by one, `PROGRESS.md` must have 10 or less, and no ID can be twice.
-7. **Save the records** in their own commit, such as `docs: record task 12`. The plan can have its own
+6. **Save the records** in their own commit, such as `docs: record task 12`. The plan can have its own
    commit at the start. This is the exception to keeping the documentation in the commit of the
    change, because it records the complete task.
-8. Continue with the push and the pull request, as `workflow` says. Its description summarizes the plan,
+7. Continue with the push and the pull request, as `workflow` says. Its description summarizes the plan,
    and names its file.
+8. Send the closing of section 8.
 
 **If two branches collide** in these files, keep both entries, order them by date, and repeat
-steps 5 and 6. Never choose one side.
+steps 4 and 5. Never choose one side.
 
-**If the user tries it and something fails** before the merge, correct it in the same branch, and update
+**If something fails after the records** and before the merge, correct it in the same branch, and update
 the plan and the same progress entry. After the merge, it is a new bug.
 
 ## 8. The final message
-Send it only once, when the complete task is finished. During the work, write only short lines, or a
-question. Use the language of the user and simple words:
+Send it only once, when everything is built and only the confirmation and the tests are missing. During the
+work, write only short lines, or a question. Use the language of the user and simple words:
 
 <example>
 **Password reset is ready for your review.** People can change a forgotten password with a link in
@@ -266,14 +317,34 @@ works for one hour.
 3. **A limit:** write an email without an account. It should show the same message, so nobody can
    find out who has one.
 
-- **What I checked:** 14 tests, the types, and the build
+**Final audit:** 3 findings, 2 corrected and 1 waiting for you.
+
+| Level | Where | What happened | State |
+|---|---|---|---|
+| 🔴 Critical | `lib/auth/reset.ts:42` | The link worked again after it was used | Corrected |
+| 🟡 Warning | `app/reset/page.tsx:18` | It repeated the email validation | Corrected: it uses `lib/validation.ts` |
+| 🟡 Warning | `lib/email/send.ts:12` | I could not send a real email | **Waiting for you:** add the key `EMAIL_API_KEY` |
+
+- **What I checked:** the types and the build
+- **Tests:** 14 written. I will run them when you confirm
 - **Security:** I reviewed the access, the limits, and the injected scripts. I corrected one link that accepted
   any address. To review it again, open a new conversation and write "security audit"
 - **Not checked:** how the email looks in Outlook
 - **Decisions:** D-12-1, the link expires after one hour. Partial: the text of the email is missing
-- **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md` and P-12
+- **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md`
 
-Does it work for you? If it does, can I merge <link to the pull request> into `development`?
+Does it do what you wanted? If you would change something, tell me now. If it is right, I will run the tests and,
+if they pass, upload the branch and open the pull request.
+</example>
+
+**The closing.** After the tests, the records, and the pull request, send only two or three lines. Do not
+repeat the final message. Without tests, there is no closing:
+
+<example>
+**Password reset is finished.** The 14 new tests and the 112 that already existed pass. I corrected one, which
+expected the old text of the button. I closed the server of port 3000. It is saved in P-12.
+
+Can I merge <link to the pull request> into `development`?
 </example>
 
 - Include every scenario that changes for the user: the normal case, the errors, the limits, and each
@@ -283,12 +354,14 @@ Does it work for you? If it does, can I merge <link to the pull request> into `d
   table or field, what changed, and what it is for. Below it, say the file of the migration, in which
   databases it is already applied and in which it is missing, how many existing records changed, if there is
   a backup, and how to go back. If nothing changed in the database, leave this part out.
-- The last question follows `workflow` and `PROJECT.md`. If a push or a pull request needs a yes, ask for that one
-  first. If someone else approves, say who. Without GitHub, follow `references/without-github.md` of
-  `workflow`.
+- The questions follow `workflow` and `PROJECT.md`. If a push or a pull request needs a yes, the confirmation
+  covers it only when the final message asked for it. If someone else approves, say who when you ask for the
+  merge. Without GitHub, follow `references/without-github.md` of `workflow`.
 - The closing reports of `workflow`, `git`, `docker`, `secrets`, and `terminal` go inside this message. Do not send
   them apart.
 - `stack-install` has its own final message. Use that one, and add only the "Saved in" line.
+- The table of the final audit follows section 3 of `final-audit`. After the merge, say in one line that you removed the
+  worktree, or why it stays.
 - For a minimal change, two or three lines are enough.
 
 ## If the user asks what was done or why

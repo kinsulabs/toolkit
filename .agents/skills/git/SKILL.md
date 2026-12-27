@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. commitlint needs Node.js 22.12 or later. Works on Windows, macOS, Linux, and WSL.
 metadata:
   author: KinsuLabs
-  version: "2.4"
+  version: "2.5"
 ---
 
 # Git and GitHub rules
@@ -141,7 +141,8 @@ of a setup the user approved.
    should not be in Git, unstage it and add its type to `.gitignore`.
 4. Run `git diff --cached --check` to find trailing spaces and leftover conflict
    markers, and fix only the ones in lines you changed.
-5. Run the project's checks, if it has them.
+5. Run the project's checks, if it has them, such as types and lint. Leave out the tests: `tracking` says
+   when to run them.
 6. Commit, then confirm with `git log -1 --stat`.
 7. Repeat for the next purpose.
 

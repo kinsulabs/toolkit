@@ -23,8 +23,8 @@ database receives the same changes in the same order.
 1. Update your branch first. Two branches can create a migration at the same time.
 2. Create the file with the tool of the project, and **read the SQL that it wrote.** A renamed field can
    appear as one deleted and another new, and that loses the data.
-3. Test it twice in the temporary database: from empty, and over the previous version with data.
-4. Check the result: the tables, the number of records, and the access tests.
+3. Try it twice in the temporary database: from empty, and over the previous version with data.
+4. Check the result by hand: the tables, the number of records, and the access.
 
 | Tool | Create | Apply |
 |---|---|---|
@@ -88,7 +88,7 @@ without it, and the decision goes in `docs/DECISIONS.md`.
 **You do not connect to production to write, and you do not ask for its password.** An agent with that access
 already deleted the database of a company, with its copies, in seconds.
 
-1. Prepare the migration, and finish the tests of section 2.
+1. Prepare the migration, and finish the steps of section 2.
 2. Show the user: what changes, how many records, how long it can take, if something stops, the backup, and
    how to go back.
 3. If merging into `main` applies the migration, say it in the question of the merge. One yes covers both.

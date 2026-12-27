@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any stack and any AI agent. Some examples use Next.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Security rules
@@ -95,17 +95,19 @@ Read the complete change with `git diff`, as if another person had written it:
 1. **Follow the data.** For each value that comes from outside, find where it ends: a page, a query, a
    command, an address, a file, or a model. Is it safe there?
 2. **Follow the person.** For each function that the server offers, who can call it, and with which record?
-   Try it with two accounts, as `references/access.md` says.
+   Try it by hand with two accounts, as `references/access.md` says.
 3. **Search the dangerous words** listed in the references you read.
 4. **Check the failure.** What happens without a session, with an empty value, with a very long one, or when
    another service does not answer?
-5. **Check that the tests of security of this task exist and pass.**
+5. **Try by hand the list called "Tests"** of the references you read, and check that it is also written as
+   automatic tests, if the project has a tool. Those run after the user confirms, as `tracking` says.
 
 **Fix everything you find, in this same task,** and not only the serious problems. Then review again
 the part that you changed.
 - If the correction changes a criterion, the data, the permissions, or another module, follow "If
   something changes" in `tracking`.
 - If an old problem appears next to your change, fix it too, in its own commit.
+- `final-audit` comes after this review, and looks again at the complete task. It does not replace it.
 - If it cannot be fixed now, for example because there is no corrected version of a package, reduce the
   risk, tell the user, and leave a task.
 

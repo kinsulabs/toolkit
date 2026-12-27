@@ -169,8 +169,9 @@ ALTER TABLE invoices ADD FOREIGN KEY (company_id, customer_id) REFERENCES custom
 again for each company. If the user chose one database for each company, the four questions are the same.
 
 ## 6. Tests
-Connect as the user of the application, never as the owner, because the owner sees everything and the
-test would pass by mistake. Try to read, change, and delete:
+Try this by hand while you build, and write it as tests, which run when `tracking` says. Connect as the user of
+the application, never as the owner, because the owner sees everything and the test would pass by mistake. Try
+to read, change, and delete:
 
 | Who | Expected |
 |---|---|

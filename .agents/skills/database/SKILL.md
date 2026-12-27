@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. The SQL examples are for PostgreSQL 15 or later, also in Supabase. Other databases follow the same rules with their own tools.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Database rules
@@ -131,14 +131,17 @@ stock. If one fails, none is saved.
 
 ## Review before finishing
 - [ ] The migrations work in an empty database, and also over the previous version.
-- [ ] A test proves that person A cannot read, change, or delete the data of person B. With companies,
-      also that company A cannot reach company B.
-- [ ] A test proves that a person without the permission, or with the module off, is rejected.
+- [ ] Person A cannot read, change, or delete the data of person B. With companies, company A cannot
+      reach company B either. You tried it by hand, and its test is written.
+- [ ] A person without the permission, or with the module off, is rejected. You tried it by hand, and its
+      test is written.
 - [ ] Every new table has its access rules, and every index has a reason.
 - [ ] No real data, password, or address is in the code, the migrations, or the tests.
 - [ ] The temporary database was deleted, as `docker` says.
 
-If the project has no tests tool yet, do these checks by hand in the temporary database, and say so.
+Try them by hand in the temporary database before the final message, because the user cannot see these
+problems in the screen. The written tests run after the user confirms, as `tracking` says. If the project
+has no tests tool yet, say so.
 
 ## After finishing
 Do not send a separate report. The final message of `tracking` has a part for the database: what

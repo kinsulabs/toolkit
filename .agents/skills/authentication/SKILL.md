@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent and stack. It has guides for Better Auth and Supabase Auth.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Authentication rules
@@ -148,7 +148,8 @@ administrator permissions.
 the person to write to support. Read `references/closing-account.md` before building it.
 
 ## 8. Before you finish
-Add to the criteria of the plan the ones that apply, and test them with invented accounts:
+Add to the criteria of the plan the ones that apply. Try them by hand with invented accounts before the final
+message, and write their tests, which run when `tracking` says:
 
 - [ ] An existing email and an unknown one get the same answer in the three screens.
 - [ ] Someone with 2FA cannot reach any private page or API with only the first step, through any

@@ -40,8 +40,8 @@ Look for, in this order
 8. Files that run by themselves: .claude/, .vscode/, .husky/, .mcp.json, .npmrc, package.json scripts, and
    GitHub workflows.
 
-For each problem, prove it: follow the data from where it enters to where it does damage, or make a test that shows
-it. If you cannot prove it, put it apart as "to confirm". Do not fill the list with general advice.
+For each problem, prove it: follow the data from where it enters to where it does damage, or repeat it by hand on
+this computer. Do not run the tests of the project. If you cannot prove it, put it apart as "to confirm". Do not fill the list with general advice.
 
 Answer with
 - A table: number, how serious (critical, high, medium, low), file and line, what someone could do, and how to correct it.
@@ -53,7 +53,8 @@ Answer with
 ## After the audit
 1. When the user says yes, correct **all** the confirmed problems, not only the serious ones. They are one task of type
    bug in `tracking`, with its plan. The table is the plan, and the yes covers it.
-2. One commit for each problem, starting with the most serious, each with a test that fails without the correction.
+2. One commit for each problem, starting with the most serious, each with a test that fails without the correction. The
+   tests run at the end, when the user confirms that the product still works, as `tracking` says.
 3. Confirm the ones "to confirm" before you change anything.
 4. Repeat the audit only on what changed. Finish when it finds nothing new, or after three rounds. If there are still
    problems, tell the user.

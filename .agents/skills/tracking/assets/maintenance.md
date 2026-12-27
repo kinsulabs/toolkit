@@ -30,7 +30,7 @@ the issue. Remove the comments and the instructions in brackets. -->
 
 ## How do we check that everything still works?
 - [ ] [Something that can be checked with yes or no]
-- [ ] The tests pass, including the new ones of this task [only if the project has tests]
+- [ ] The tests pass, including the new ones of this task [only if the project has tests. They run last, after the user confirms the rest]
 - [ ] The person who uses the application notices no change
 
 <!-- CLOSING: when the task is finished -->
@@ -45,6 +45,9 @@ the issue. Remove the comments and the instructions in brackets. -->
 
 ## Which decisions did we make?
 [The IDs of `docs/DECISIONS.md`, with one line each, or "none"]
+
+## What did the final audit find?
+[How many findings it corrected, and what stays pending and why, or "nothing"]
 
 ## What is the ID of the progress?
 [P-12]

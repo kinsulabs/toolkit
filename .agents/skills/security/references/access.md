@@ -61,8 +61,9 @@ different ones:
 | Do it without a session | 401, or the sign in page |
 | Do an action of another role | 403 |
 
-Call the server directly, not only the page. If "Tests" in `PROJECT.md` names a tool, these are automatic
-tests. If not, do them by hand and say so.
+Call the server directly, not only the page. Do it by hand before the final message, because the user cannot see
+this problem in the screen. If "Tests" in `PROJECT.md` names a tool, write them also as automatic tests, which run
+when `tracking` says.
 
 ## Criteria for the plan
 - [ ] Each new entrance checks the session and the permission on the server

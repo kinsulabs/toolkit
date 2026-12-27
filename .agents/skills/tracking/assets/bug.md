@@ -46,7 +46,7 @@ Low: it is only visual or a small discomfort. -->
 ## When is it finished?
 - [ ] The steps that caused it now give the correct result
 - [ ] [Something else that can be checked with yes or no]
-- [ ] The tests pass, including a new one that fails if the bug comes back [only if the project has tests]
+- [ ] The tests pass, including a new one that fails if the bug comes back [only if the project has tests. They run last, after the user confirms the rest]
 
 <!-- CLOSING: when the task is finished -->
 
@@ -63,6 +63,9 @@ Low: it is only visual or a small discomfort. -->
 
 ## Which decisions did we make?
 [The IDs of `docs/DECISIONS.md`, with one line each, or "none"]
+
+## What did the final audit find?
+[How many findings it corrected, and what stays pending and why, or "nothing"]
 
 ## What is the ID of the progress?
 [P-12]

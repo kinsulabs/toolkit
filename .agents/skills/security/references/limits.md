@@ -96,7 +96,7 @@ each person, and the key only on the server. If the provider has no maximum, use
 ## Criteria for the plan
 - [ ] Each new entrance has its category, and its limit is shared between servers
 - [ ] [If it sends messages] Number, account, IP address, series, country, and total cost have a limit
-- [ ] The tests of this page pass
+- [ ] The list of "Tests" of this page gives the expected result
 
 Official pages:
 - https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption/
