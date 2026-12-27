@@ -14,7 +14,8 @@ The numbers of days are the starting values of KinsuLabs. Keep them in one file 
 | Changes their mind before that date | Now | Nothing. The change is removed |
 
 - **One subscription for each company,** or for each person if there are no companies. Before opening the
-  payment page, check that there is no active one. The second is a change of plan, never a second purchase.
+  payment page, ask the provider if there is an active one or an open chargeback, and close the page that they left open, as
+  section 1 of `provider-messages.md` says. The second is a change of plan, never a second purchase.
 - Only the role that the user chose can do this. Check it on the server.
 - With a payment that failed and is still pending, the customer pays it before moving up.
 

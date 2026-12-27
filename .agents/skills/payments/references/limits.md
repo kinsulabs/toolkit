@@ -19,9 +19,18 @@ export const plans = {
   free: { modules: ['projects'], projects: 3, members: 1, reportsPerMonth: 10 },
   pro: { modules: ['projects', 'invoices'], projects: 50, members: 10, reportsPerMonth: null },
 };
+
+// The only place that reads a limit. Missing, or not a whole number, is 0. Only a written null is "without limit".
+export const limitOf = (limits, name) => {
+  const limit = limits?.[name];
+  return limit === null || (Number.isInteger(limit) && limit >= 0) ? limit : 0;
+};
 ```
 
 - `null` is "without limit". **A limit that is missing is 0,** not "without limit".
+- **Never read a limit without `limitOf`,** in a comparison, a query, or what the frontend receives. A library of the
+  database sends `undefined` as `NULL`, and `used >= undefined` is false, so a missing limit would allow everything.
+- The process that signs the copy also passes each number through it: JSON changes `NaN` and `Infinity` into `null`.
 - It is in the code, so each change has a review and a history. The provider keeps the prices, and this file
   has the ID of each price by environment.
 - The code asks for the limit, such as `projects`. It never asks "is it the Pro plan?", so a new plan does not
@@ -34,13 +43,14 @@ export const plans = {
 ## 3. The backend
 **To answer "can this company create one more?":**
 1. Permission of the person, as `database` says.
-2. Is the copy trusted? If not, follow "If the seal is broken" in `provider-messages.md`.
-3. `access`: with `read_only`, the answer is no.
+2. Is the copy trusted? If not, follow "If the seal is broken or expired" in `provider-messages.md`, and use the modules
+   and limits of the free plan from the file, not the ones of the copy.
+3. `access`: only `full` and `free` can create. With `read_only`, `disputed`, or any other value, the answer is no.
 4. The module: is it in the plan?
-5. The use against the limit.
+5. The use against `limitOf(limits, 'projects')`.
 
 One place in the code does it, and every action uses it. If the answer is no, return `403` with a code that the
-frontend can translate, such as `plan_limit`, `plan_module`, or `read_only`.
+frontend can translate, such as `plan_limit`, `plan_module`, `read_only`, or `disputed`.
 
 **What it sends to the frontend,** ready to show:
 
@@ -48,10 +58,15 @@ frontend can translate, such as `plan_limit`, `plan_module`, or `read_only`.
 {
   "plan": "pro",
   "access": "full",
+  "canPay": true,
   "notice": null,
   "projects": { "used": 50, "limit": 50, "over": 0, "canCreate": false, "reason": "plan_limit" }
 }
 ```
+
+- `access` can be `full`, `free`, `read_only`, or `disputed`. Section 3 of `provider-messages.md` says what each one allows.
+- `canPay` is false with `disputed`. Then the screen says "Your bank is reviewing a payment", without a button to pay.
+  The server also rejects the payment, because hiding the button is not enough.
 
 If the access is saved in a cache, delete it when the copy changes, and keep it one minute at most.
 
@@ -68,6 +83,11 @@ LANGUAGE plpgsql SECURITY DEFINER SET search_path = '' AS $$
 DECLARE
   allowed jsonb;
 BEGIN
+  -- Here the count would use an old photo of the data, and pass the limit.
+  IF current_setting('transaction_isolation') = 'repeatable read' THEN
+    RAISE EXCEPTION 'plan_limit_isolation' USING ERRCODE = '0A000', HINT = 'Use READ COMMITTED.';
+  END IF;
+
   -- One at a time for each company. The others wait here.
   PERFORM 1 FROM public.companies WHERE id = NEW.company_id FOR NO KEY UPDATE;
 
@@ -98,6 +118,10 @@ CREATE TRIGGER project_limit_on_return BEFORE UPDATE OF deleted_at, company_id O
   EXECUTE FUNCTION private.check_project_limit();
 ```
 
+- **Use `READ COMMITTED`,** the default of PostgreSQL: after waiting for the lock, the count sees what the others saved. With
+  `REPEATABLE READ`, it uses the photo from the start of the transaction. In a test of KinsuLabs with two connections and a
+  limit of 5, it let 6 enter, so the function rejects it. `SERIALIZABLE` stops the second one with the error `40001`: repeat
+  that whole transaction.
 - `FOR NO KEY UPDATE` makes only the other creations wait. `FOR UPDATE` also stops the work on any table that points
   to the company, and two people can block each other.
 - `SECURITY DEFINER` is needed with row security: without it, a person whose scope is `own` counts only their own
@@ -110,6 +134,7 @@ CREATE TRIGGER project_limit_on_return BEFORE UPDATE OF deleted_at, company_id O
 **Things that are spent,** such as reports of a month. Add one in a single operation, never read and then save:
 
 ```sql
+-- $4 is limitOf(limits, 'reportsPerMonth'), never the value of the plan. NULL is "without limit".
 INSERT INTO plan_usage AS u (company_id, resource, period_start, used)
 SELECT $1, $2, $3, 1 WHERE $4::integer IS NULL OR $4::integer > 0
 ON CONFLICT (company_id, resource, period_start)
@@ -120,13 +145,16 @@ RETURNING used;
 
 - Do it in the same transaction as the work. If the work fails, the `ROLLBACK` returns the use. If the work is in
   another service, such as an AI model, add it before calling, and return it if the call fails.
+- With `REPEATABLE READ` or `SERIALIZABLE`, two together give the error `40001`. It does not pass the limit: repeat the whole
+  transaction.
 - `period_start` is a `date`, the first day of the period. A limit of the company starts again in the time zone of the
   company, as `dates` says.
 
-**Things that are added,** such as the size of the files: lock the company in the same way, and add the size.
+**Things that are added,** such as the size of the files: lock the company in the same way, with
+`READ COMMITTED`, and add the size. The limit has the same rule: missing is 0.
 
 **Without PostgreSQL,** the rule is the same: one operation that checks and saves together, or a lock for each
-company. If the database has neither, tell the user.
+company. If the database has neither, tell the user. Check its isolation level too: MySQL uses `REPEATABLE READ` by default.
 
 ## 5. When the customer is over the limit
 It happens when they move down. Nothing is deleted.
@@ -166,13 +194,16 @@ need to delete 8 or move up". The numbers come from the backend. Warn at 80%, be
 | Call the server directly, without the page | Rejected |
 | With 12 of 5: see, edit, export, and delete | All work |
 | With 12 of 5: create, recover, duplicate, and import | All rejected |
-| A limit that is missing, `0`, and `null` | Rejected, rejected, and allowed |
+| Things that stay: a limit that is missing, `0`, and `null` | Rejected, rejected, and allowed |
+| Things that are spent: a limit that is missing, `undefined`, `NaN`, `0`, and `null` | Only `null` is allowed |
+| Two connections with `REPEATABLE READ`, 4 of 5, and both create | Never 6 |
 | Move down with more members than the limit | The newest cannot enter, and the owner can |
 | 20 reports together with a limit of 10 | 10 |
 | The first report of the next month | Allowed |
 
 Official pages:
 - https://www.postgresql.org/docs/18/explicit-locking.html
+- https://www.postgresql.org/docs/current/transaction-iso.html
 - https://www.cybertec-postgresql.com/en/?p=34151
 - https://docs.stripe.com/billing/entitlements
 - https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html

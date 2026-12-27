@@ -76,6 +76,14 @@ export function formatMoneyShort(
   }
   // In Spanish, the short "B" means a million millions, and people read it as the "B" of English.
   const millions = toDecimalText(money.amount, decimals + ONE_MILLION_DECIMALS);
-  const unit = size === oneMillion ? "millón" : "millones";
-  return `${new Intl.NumberFormat(locale, options).format(millions)} ${unit}`;
+  const parts = new Intl.NumberFormat(locale, options).formatToParts(millions);
+  const isDigits = ({ type }: Intl.NumberFormatPart) =>
+    type === "integer" || type === "fraction";
+  const join = (some: Intl.NumberFormatPart[]) =>
+    some.map(({ value }) => value).join("");
+  // The word follows the rounded number that people see: 1.000.001 is shown as "1 millón".
+  const unit = join(parts.filter(isDigits)) === "1" ? "millón" : "millones";
+  // The word goes after the number, also where the symbol is last: "1 millón €".
+  const end = parts.map(isDigits).lastIndexOf(true) + 1;
+  return `${join(parts.slice(0, end))} ${unit}${join(parts.slice(end))}`;
 }

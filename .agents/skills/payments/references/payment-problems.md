@@ -19,8 +19,8 @@ Most failures are not on purpose: an expired card, or no money that day.
 - Set the panel of the provider so that its retries match these 14 days. See `providers.md`.
 - Inside the product, show the notice only to who can pay. The other members do not need to know.
 - If it is paid after day 15, open the paid plan again. Nothing was deleted.
-- "See, export, and pay" is for each person with what their role already allowed. Closing the account also
-  works.
+- "See, export, and pay" is `read_only` in the copy. It is for each person with what their role already
+  allowed. Closing the account also works.
 
 ## 2. Refunds
 | When they ask | What to do |
@@ -46,16 +46,17 @@ decision can take months.
 
 | Moment | What to do |
 |---|---|
-| It opens | Stop the new charges, alert the team, write to the customer, and leave only **see and export** |
+| It opens | Stop the new charges, alert the team, write to the customer, and leave only **see and export,** which is `disputed` in the copy |
 | It is open | The team answers in the panel of the provider before the date. Do not refund |
 | It is won, or the customer withdraws it | Open the plan again, and start the charges again |
-| It is lost | End the subscription. The customer goes to the free plan, or stays in see and export |
+| It is lost | End the subscription. The customer goes to the free plan, or to see, export, and pay |
 
 - **Stop the charges without cancelling,** if the provider allows it: a cancelled subscription cannot
   always be opened again. If it only allows cancelling, a chargeback that is won needs a new subscription, with the
   yes of the customer.
-- The provider can still say "active" while the chargeback is open. Save the chargeback in the copy, and
-  let it win over the state of the subscription. See section 3 of `provider-messages.md`.
+- The provider can still say "active" while the chargeback is open. Save it in the copy as `disputed`, which wins over the
+  state of the subscription. It is not `read_only`, because with a chargeback open they cannot pay. See section 3 of
+  `provider-messages.md`.
 - **The alert has the date to answer.** After it, the money is lost without a review.
 - Save what helps to answer: the date they accepted the terms, the notices sent, and the last use. Do not
   collect more data for this, as `compliance` says.
@@ -74,7 +75,8 @@ No official source defines the access during a chargeback. This is the criterion
 | Ask for the same refund twice | One refund |
 | Ask for the refund of the payment of another company | The same answer as if it did not exist |
 | A refund that fails | The team is told, and the screen does not say "returned" |
-| Open a chargeback, and then win it | See and export, and then the paid plan |
+| Open a chargeback, and then win it | See and export, without paying, and then the paid plan |
+| Open a chargeback, and then lose it | See and export, and then the free plan, or see, export, and pay |
 
 Official pages:
 - https://docs.stripe.com/billing/revenue-recovery/smart-retries

@@ -112,6 +112,7 @@ result: "They pay only the difference for the days that are left".
 Add these criteria if the task touches them:
 - [ ] The amount on the screen before the yes is the one that was charged.
 - [ ] The same attempt sent twice creates one charge.
+- [ ] Leaving the payment page and choosing another plan leaves only one payment open.
 - [ ] The same message received twice changes nothing the second time.
 - [ ] Opening the "payment completed" page by hand does not give access.
 - [ ] A plan changed by hand in the database closes the paid access.

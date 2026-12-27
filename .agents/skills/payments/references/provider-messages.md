@@ -6,26 +6,77 @@ answers, and saving a copy that nobody can change by hand.
 ## 1. Asking for a charge or a refund, without repeating it
 A request can fail after the money moved. If the product tries again without a key, the customer pays twice.
 
-1. **Save the attempt first,** in `payment_attempts`: `id` (a UUID), `company_id`, `action`, the exact data
-   that will be sent, `status`, and the dates. Then `COMMIT`.
+1. **Save the attempt first,** in `payment_attempts`, with the exact data that will be sent. Then `COMMIT`.
 2. Call the provider, outside the transaction, and send the `id` as the **idempotency key.**
-3. Save the answer: `succeeded`, `failed`, or `unknown` if there was no answer.
+3. Save the ID that the provider gave to the page or the payment, and the answer: `succeeded`, `failed`, or `unknown`
+   if there was no answer. While the payment page is open, it stays `pending`, also if a card was rejected
+   there.
 
 | Case | Key |
 |---|---|
 | No answer, a network error, or an error of the provider (5xx) | **The same key, with the same data** |
 | The person pressed the button twice | The same attempt: return the one that is open |
 | The card was rejected, and they try with another one | A new attempt, with a new key |
-| Another plan or another amount | A new attempt, with a new key |
+| Another plan or another amount | Close the open one first, as below. Then, a new attempt with a new key |
 | `unknown` for more than one day | Ask the provider what happened, before anything else. It can forget the key |
 
-- Allow one open attempt for each company, with a rule of the database. Hiding the button is not enough:
+**One open charge for each company, and one open refund for each payment,** with a rule of the database. Hiding the
+button is not enough. A refund never blocks a purchase:
 
-  ```sql
-  CREATE UNIQUE INDEX one_open_attempt ON payment_attempts (company_id)
-    WHERE status IN ('pending', 'unknown');
-  ```
+```sql
+CREATE TABLE payment_attempts (
+  id uuid PRIMARY KEY,
+  company_id uuid NOT NULL REFERENCES companies (id),
+  action text NOT NULL CHECK (action IN ('charge', 'refund')),
+  payment_id text, -- In a refund, the payment that is returned.
+  request jsonb NOT NULL,
+  provider_id text,
+  status text NOT NULL DEFAULT 'pending'
+    CHECK (status IN ('pending', 'unknown', 'succeeded', 'failed', 'canceled')),
+  created_at timestamptz NOT NULL DEFAULT now(),
+  updated_at timestamptz NOT NULL DEFAULT now(),
+  CHECK (action <> 'refund' OR payment_id IS NOT NULL)
+);
 
+CREATE UNIQUE INDEX one_open_charge ON payment_attempts (company_id)
+  WHERE action = 'charge' AND status IN ('pending', 'unknown');
+CREATE UNIQUE INDEX one_open_refund ON payment_attempts (payment_id)
+  WHERE action = 'refund' AND status IN ('pending', 'unknown');
+```
+
+Everything that takes money is a `charge`: a first purchase, a trial with a card, moving up, or a renewal that the product
+creates.
+
+**If they leave the payment page, and come back:**
+- The same plan and the same amount, with the page still open: send them to the same page.
+- Another plan or another amount: the first page can still be paid in another window. In this order:
+  1. If the attempt is `unknown`, or has no `provider_id`, repeat the request with the same key, to know what to close.
+  2. **Close the previous payment in the provider.** `providers.md` says how.
+  3. **Ask the provider, and confirm that it was not paid** and is not being processed.
+  4. Mark that attempt as `canceled`, and create the new one, in one operation:
+
+     ```sql
+     WITH closed AS (
+       UPDATE payment_attempts SET status = 'canceled', updated_at = now()
+       WHERE id = $1 AND company_id = $2 AND action = 'charge' AND status IN ('pending', 'unknown')
+       RETURNING company_id
+     )
+     INSERT INTO payment_attempts (id, company_id, action, request)
+     SELECT $3, company_id, 'charge', $4 FROM closed
+     RETURNING id;
+     -- No row, or an error of one_open_charge, means that another window was first. Read the open attempt again.
+     ```
+
+- **If it was paid,** mark it as `succeeded`, save the copy, and do not create another one. The other plan is now a change
+  of plan, with its own yes.
+- **If the provider does not close it, or does not answer,** do not create another one. Say "Your previous payment is still
+  open", with the button to continue it, and until when.
+- Create each page with a short end date, if the provider allows it. The daily check asks about the attempts that are still
+  open, and marks as `canceled` the ones whose page ended without a payment.
+- If a payment arrives for a `canceled` attempt, do not ignore it. Alert the team, and a person decides: give that plan, or
+  return the money.
+
+**In all of them:**
 - Wait longer between each retry, and stop after 5. Never retry in a loop.
 - Never put an email, a name, or a card in the key.
 - Send the `company_id` in the metadata of the customer and of the subscription. Section 4 needs it.
@@ -58,11 +109,15 @@ ON CONFLICT DO NOTHING RETURNING event_id;
 
 **After answering,** in a background job:
 1. Take a `pending` message. Use its ID only to know **which subscription** to look at.
-2. **Ask the provider how that subscription is now.** Do not use the state that came in the message: they can
-   arrive twice, late, and in another order.
+2. **Ask the provider how that subscription is now, and if there is an open chargeback.** Do not use the state that came in
+   the message: they can arrive twice, late, and in another order.
 3. Save the copy of section 3, and mark the message as `done`.
 4. If it fails, leave it `pending`, and try later. After 5 times, mark it `failed`, and alert the team.
 
+- **One function asks the provider,** and three places use it: these messages, the daily check, and a broken seal. It always
+  asks for the subscription and for the open chargebacks. Without them, any message of a subscription that says "active"
+  would open the access in the middle of a chargeback. If one of the two does not answer, do not change the copy.
+- A message about a chargeback has the ID of a payment. Look for its customer and its subscription in the provider.
 - Work on the messages of one company **one at a time.** Two together can save the older answer last.
 - Saving the ID does not mean that the work is done. That is why each message has a `status`.
 - Do not count this endpoint in the limits by IP address of `security`: the provider sends many together.
@@ -80,7 +135,7 @@ The product cannot ask the provider in each request, so it reads one row for eac
 | `subscription_id` | The ID in the provider |
 | `plan` | The name in the file of plans |
 | `status` | What the provider says |
-| `access` | `full`, `free`, or `read_only`. The backend uses only this |
+| `access` | `full`, `free`, `read_only`, or `disputed`. The backend uses only this |
 | `limits` | The modules and numbers of that plan, copied from the file of plans |
 | `valid_until` | Until when the copy can be trusted |
 | `key_id`, `seal` | Section 4 |
@@ -89,14 +144,25 @@ How to choose `access`, from the first row that applies:
 
 | What the provider says | `access` |
 |---|---|
-| A chargeback is open | `read_only` |
+| A chargeback is open | `disputed` |
 | Trial, or active | `full` |
 | A renewal failed less than 14 days ago | `full` |
 | A renewal failed before that, unpaid, ended, or paused | `free`, or `read_only` without a free plan |
 | The first payment is not complete | What they had before |
 | Something else, or it does not answer | Do not change the copy. Alert the team |
 
-- `read_only` is "see, export, and pay". During a chargeback, it is only see and export.
+What each one allows:
+
+| `access` | See and export | Create and edit | Pay |
+|---|---|---|---|
+| `full` | Yes | What the plan includes | Yes |
+| `free` | Yes | What the free plan includes | Yes |
+| `read_only`, without a payment | Yes | No | Yes |
+| `disputed`, with an open chargeback | Yes | No | **No,** until it is solved |
+| Any other value | Yes | No | No |
+
+- Closing the account works with all of them.
+- The seal covers `access`, so nobody can change `disputed` to `read_only` by hand to pay again.
 - A company that never paid needs a row only if there is a free plan, because the database reads its limits there. That row
   gives nothing paid, so the process signs it, and the daily check renews it, without asking the provider.
 - If the project has `company_modules`, write it in the same transaction as the copy, as `database` says.
@@ -106,8 +172,7 @@ How to choose `access`, from the first row that applies:
 of a cancelled period, use that date. When it arrives, the product asks the provider again.
 
 **The daily check** corrects the messages that never arrived:
-1. For each company with a subscription, ask the provider for it and for its open chargebacks, and save the copy again.
-   Without the chargebacks, a subscription that says "active" would open the access.
+1. For each company with a `subscription_id`, also if it ended, use the function of section 2, and save the copy again.
 2. Look in the provider for active subscriptions without a row, or two for the same company. Alert the team.
 3. Alert if there was a difference, if the seal was broken, or if the check did not finish. With 3 days of
    validity, the team has time to correct it before a customer loses access.
@@ -155,6 +220,13 @@ export function isTrusted(copy, companyId, publicKeys, now = new Date()) {
     return false;
   }
 }
+
+// What the company can do now. A copy that is not trusted can close the access, but never open it.
+// withoutPayment is 'free', or 'read_only' if there is no free plan.
+export function accessNow(copy, trusted, withoutPayment) {
+  if (trusted) return copy.access;
+  return copy?.access === 'disputed' ? 'disputed' : withoutPayment;
+}
 ```
 
 **The process that signs believes only the provider and the code,** never the database:
@@ -164,8 +236,9 @@ export function isTrusted(copy, companyId, publicKeys, now = new Date()) {
   the table and receive a good seal.
 
 **If the seal is broken or expired:**
-1. Close the paid access at once: `free`, or `read_only` without a free plan.
-2. Ask the provider in that moment, and save the copy again. If the customer paid, it opens by itself.
+1. Close the paid access at once, with `accessNow`: `free`, or `read_only` without a free plan. A copy that says `disputed`
+   stays in `disputed`. If not, a chargeback would open the free plan or the payment only because the copy expired.
+2. Ask the provider in that moment, with the function of section 2, and save the copy again. If the customer paid, it opens by itself.
 3. If it was broken, and not only expired, alert the team, and write it in the audit. Never delete the evidence.
 4. If the provider does not answer, try again every few minutes. Show "We are checking your plan".
 
@@ -196,12 +269,19 @@ export function isTrusted(copy, companyId, publicKeys, now = new Date()) {
 |---|---|
 | The same attempt 20 times together | One charge |
 | Cut the connection after the charge, and retry | The same charge |
+| Leave the payment page, and choose another plan | The first page cannot be paid. One open attempt |
+| The same in 20 windows together | One open attempt |
+| Pay the first page, and then choose another plan | No second charge. The first plan opens |
+| Buy with a refund in process, and ask twice for that refund | The purchase works. One refund |
 | The same message 20 times | One row, and one change |
 | "Cancelled" arrives before "active", with the subscription cancelled | Cancelled |
 | A message with a false signature, or with the body changed | 400, and nothing saved |
 | The job fails in the middle | The message is worked on again |
 | Open the page after paying by hand | No access |
 | Change by hand the plan, a limit, the access, or the date in the database | Paid access closed, and an alert |
+| With an open chargeback: a message of the subscription, the daily check, and an expired copy | `disputed` in the three |
+| Change `disputed` to `read_only` by hand | Not trusted, and the provider is asked |
+| Pay with `read_only`, and with `disputed` | Allowed, and rejected by the server |
 | Copy the row of another company | Closed |
 | Write the subscription ID of another company, and run the daily check | It is not signed, and there is an alert |
 | Turn off the messages, change the plan in the provider, and run the check | The copy is correct |
