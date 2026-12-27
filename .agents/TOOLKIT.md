@@ -3,6 +3,22 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.3.0 - 2026-12-27
+Three new skills, for what costs the most when it fails: charging, dates, and money.
+- **New:** the `payments` skill, to charge without repeating or surprising. It covers trials, moving up or down a plan, failed
+  payments, refunds, chargebacks, and the limits of each plan.
+- **New:** the `dates` skill, so each person sees the correct day and hour, and can choose their time zone.
+- **New:** the `money` skill, with a ready module to show, read, and calculate amounts, in the currencies of Latin America.
+- **Changed:** the `database` skill saves money as a whole number in the smallest unit, no longer as `numeric`.
+- **Changed:** `security` no longer rejects a repeated message of a service only because its date is old.
+- **Changed:** when a person closes their account, their plan is cancelled in the payment provider before any data is deleted.
+- **Changed:** a change of what people pay, or of what a plan includes, always needs a plan.
+- **After updating:**
+  - If the project already saves amounts or dates in another way, do not change them. Say what is different, and propose a
+    separate task. Never change the type of a column with real data during the update.
+  - If the project already charges, do not change it. Compare it with `payments`, and show the user what is different, starting
+    with what can charge twice or give access without a payment.
+
 ## 1.2.0 - 2026-12-27
 Two new skills, to write better code and to review it, tests that wait for your yes, and fast checks in GitHub.
 - **New:** the `code-quality` skill, with good practices for writing code, and a ready configuration of ESLint and Prettier.
