@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language, database, and AI agent. The included files are for JavaScript and TypeScript with Temporal, and the SQL examples are for PostgreSQL.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Date and time rules
@@ -98,6 +98,7 @@ Before the person signs in, use the zone of the browser, only to show.
 |---|---|
 | Creating the fields, and the table `user_preferences` | `database` |
 | Amounts, taxes, and rounding | `money` |
+| From which day a setting changes, and the records that used it | `effective-dates` |
 | Free trials, renewals, and the limits of each plan | `payments` |
 | How long data is kept, and minors | `compliance` |
 | When the tests run | `tracking` |

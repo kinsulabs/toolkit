@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language and any AI agent. The included module is TypeScript, for Node.js 20 or later and current browsers. The SQL examples are for PostgreSQL.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Money rules
@@ -39,7 +39,8 @@ Run it once per task:
 7. **Round once, at the end of each line.** Half goes up, unless the invoice rules of the country say another thing.
 8. **The parts always add up to the total.** Divide only with `splitMoney`.
 9. **Never join two currencies.** Convert first, and save the original amount, the rate, and its date.
-10. **What was saved does not change.** A new price, tax, or main currency applies only to new records. A refund uses
+10. **A closed record does not change,** such as a paid sale. A new price or tax applies to new records, and to the open
+    ones only as `effective-dates` says. A new main currency applies only to new records. A refund uses
     the amounts of the original sale.
 11. **If what a person typed is not clear, reject it.** Never guess if `1.250` is one thousand or one.
 
@@ -62,6 +63,7 @@ Each one owns its topic. Do not repeat or change its rules here.
 | Plan, questions, decisions, and when the tests run | `tracking` | Show a short plan and wait for a yes |
 | Charging, subscriptions, and what the person sees before paying | `payments` | Show the exact amount before the yes |
 | The first and the last day of a rate, and the day of a report | `dates` | Ask whose day it is |
+| A price or a rate that changes, and the records that used it | `effective-dates` | The closed ones never change |
 | Linter, and where each responsibility goes | `code-quality` | Follow the project |
 
 ## What to ask, in simple words

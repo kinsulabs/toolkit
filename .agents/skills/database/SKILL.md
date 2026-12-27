@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. The SQL examples are for PostgreSQL 15 or later, also in Supabase. Other databases follow the same rules with their own tools.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Database rules
@@ -56,6 +56,7 @@ Each one owns its topic. Do not repeat or change its rules here.
 | SQL injection, validation in each level, checking every request | `security` | Never join a value to the text of a query. The server checks the permission in every request |
 | Sign-in, sessions, two factors, and closing an account | `authentication` | Use the tool of `PROJECT.md`, and build nothing by hand |
 | Moments, days, appointments, and time zones | `dates` | Save the moments in UTC, and ask whose day it is |
+| A setting that changes with time, and what happens to the records that used it | `effective-dates` | Save the value used in each record, and never recalculate a closed one |
 | Which law applies, and how long each data is kept | `compliance` | Ask the user. Do not invent a period |
 
 ## Rules that always apply

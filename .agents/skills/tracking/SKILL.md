@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.1"
+  version: "2.2"
 ---
 
 # Tracking rules
@@ -51,7 +51,8 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
 because of it. There are two kinds:
 - **Only what the user sees:** any change of the interface that does not touch the backend, the
   state of the application, the data, the permissions, or how other parts work.
-- **One value of a rule that already exists,** when it is written in only one place.
+- **One value of a rule that already exists,** when it is written in only one place, and no saved record was calculated with it.
+  If one was, follow `effective-dates`.
 
 | Minimal | Not minimal |
 |---|---|

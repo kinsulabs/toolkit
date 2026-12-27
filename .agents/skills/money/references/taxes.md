@@ -51,7 +51,7 @@ CREATE TABLE invoice_line_taxes (
 CREATE INDEX ON invoice_line_taxes (tax_rate_id);
 ```
 - **The percentages live in the table,** never in the code. When one changes, close it with `valid_to`, and add another.
-  `valid_to` is the first day that it no longer applies.
+  `valid_to` is the first day that it no longer applies. `effective-dates` says what happens to the records that already exist.
 - **The line copies the name, the kind, and the percentage.** An old invoice never changes, even if the table does.
 - **Zero is not always the same.** In Colombia, an exempt product has a rate of 0%, and an excluded one is outside the tax. Both
   charge zero, but they are reported in different ways. Save which one it is, and keep only the kinds that the country uses.

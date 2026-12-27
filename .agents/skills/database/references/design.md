@@ -70,7 +70,7 @@ CREATE INDEX ON enrollments (course_id);
 - Do not create a table only in case it is needed. One value today is a field, and it can become a
   table with a migration.
 - **Copy a value on purpose when it must not change.** An order keeps the price of that day, even if
-  the product costs more later.
+  the product costs more later. If the value changes with time, `effective-dates` says how to save its versions.
 
 ## 3. Fields
 | Data | Type | Not |

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any payment provider, stack, and AI agent. The examples use Node.js 22 or later and PostgreSQL 15 or later.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Payment rules
@@ -62,6 +62,7 @@ Each one owns its topic. Do not repeat or change its rules here.
 | Amounts, rounding, discounts, taxes, the unit that each provider expects, and how they are shown | `money` | Save whole numbers in the smallest unit, with the currency. Show the amount of the provider, and never calculate it again |
 | The day of each charge, short months, time zones, and when a daily or monthly limit starts again | `dates` | Save moments in UTC. The date of the provider is the correct one |
 | Tables, roles, modules, transactions, and row security | `database` | The database rejects what is not allowed |
+| Settings that are not a plan or its price, and the records that used them | `effective-dates` | The closed ones never change |
 | Keys of the provider and of the seal | `secrets` | Never write one in the code or the chat |
 | Webhooks, attempts per hour, and access to each record | `security` | Check the signature, and check the permission in every request |
 | Invoices, consumer laws, and how long data is kept | `compliance` | Ask the user. Do not invent a period |
