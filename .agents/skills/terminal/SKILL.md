@@ -46,7 +46,8 @@ identifiers.
   unsure a flag exists, or the command changes or deletes data. If it is still
   unclear, read the official documentation. Never guess flags.
 - For a script from the project, read its code before you run it, even with
-  `--help`. A script that does not support `--help` ignores it and does its work.
+  `--help`. A script that does not support `--help` ignores it and does its work. The scripts inside
+  the skills of the toolkit are the exception: follow what their skill says.
 - Use what the project already has: its scripts (`package.json`, `Makefile`)
   and its package manager, identified by the lockfile. Do not mix managers.
 

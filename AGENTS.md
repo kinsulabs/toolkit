@@ -4,7 +4,8 @@
 
 ## Project decisions
 Read `PROJECT.md` before a task. It has the product, the languages, the workflow, and the stack
-of this project. Follow it, and do not repeat its answers in other files. `docs/DECISIONS.md` has
+of this project. Follow it, and do not repeat its answers in other files. Read `RULES.md` too: it has
+the user's own rules, which win over the skills. `docs/DECISIONS.md` has
 what was decided while building, and why. `docs/PROGRESS.md` has the last finished tasks.
 
 ## Skills
@@ -24,14 +25,17 @@ memory. Open its `references/` files only when that file says so.
 | Installing a technology of the stack, or continuing an installation. Also when the user says "install stack", in any language | `.agents/skills/stack-install/SKILL.md` |
 | Showing the summary of the project, the state of the setup, or how much it will cost | `.agents/skills/project-summary/SKILL.md` |
 | Changing the product, language, or workflow answers, only when the user asks | `.agents/skills/project-setup/SKILL.md` |
+| Updating the toolkit, only when the user asks. Also when the user says "update toolkit", in any language | `.agents/skills/toolkit-update/SKILL.md` |
 
 ## General rules
 - Reply in the language the user is writing in.
 - What the user says in the conversation wins over these files.
 - When two skills disagree, stop and tell the user immediately. Show what each one says and
   in which file, and propose how to fix it. Do not choose one yourself, and do not continue
-  until the user decides and the contradiction is fixed in the files. An exception that a file
-  explains clearly is not a contradiction.
+  until the user decides and that decision is written in `RULES.md`. An exception that a file
+  explains clearly is not a contradiction, and neither is a rule of `RULES.md`.
+- When the user wants to change a rule of a skill, write it in `RULES.md`, not in the skill. The
+  toolkit updates the skills.
 - An action that needs authorization in any skill always needs it.
 - Do not write code until the user approves the plan of the task. `tracking` says which tasks do
   not need one.

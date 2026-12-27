@@ -303,7 +303,9 @@ The next conversation does not know what the user answered. Look before you ask:
 - **One closing.** One line after each item, and one final message for the whole installation.
 
 ## Adding a guide
-Create `references/<technology>.md` with these sections, and add its row to "Guides":
+Only for the maintainers of the toolkit. In a project, do not add guides here, because the toolkit
+updates this skill. Create `references/<technology>.md` with these sections, and add its row to
+"Guides":
 **Needs**, **Questions**, **Already decided**, **Install**, **Adjust**, **Check**,
 **The user tries it**, **In the computer**, **Variables** if it uses any, and **Official pages**.
 Write the date and the version it was tested with. Do not repeat the cycle in it.

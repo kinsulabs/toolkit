@@ -89,7 +89,8 @@ Name them `<type>/<task>-<short-description>`:
 
 ## 2. The task
 Do this before you create the branch. Questions, work that changes no files, and the setup
-of the project in `setup/` do not need a task. Installing the stack does need one.
+of the project in `setup/` do not need a task. Neither does updating the toolkit. Installing the
+stack does need one.
 
 First, `tracking` prepares the plan with the user. Ask the question of step 1 there, with the
 others, and create the task only after their yes.

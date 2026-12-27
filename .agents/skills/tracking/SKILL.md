@@ -40,6 +40,7 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
 | Urgent fix | Yes, with a short plan | Yes, written after the correction | Yes |
 | Minimal change | No | No | Yes |
 | Installing a technology with `stack-install` | No. That skill shows its own plan and waits for a yes | Yes, as maintenance | Yes |
+| Updating the toolkit with `toolkit-update` | No. That skill shows its own list and waits for a yes | No | Yes |
 | The onboarding, questions, and work that changes no files | No | No | No |
 | Changing an answer of `PROJECT.md` with `stack` or `project-setup`, or saving the project summary | No. Those skills ask and show the change | No | No. If an answer changed, write the decision |
 | Moving finished changes between branches, such as `development` to `main`, or `chore/sync-main` | No. It needs the yes of `workflow` | No | No. The tasks are already recorded |
@@ -189,8 +190,9 @@ later work. A detail that anyone can see in the code is not one. Write it in its
 - **Never delete or rewrite a decision.** Change only "Applied", "Files", and "Skills changed". If
   the decision changes, add a new one that says what it replaces, and mark the old one.
 - **When a task completes an earlier decision,** update its state, and name that task.
-- **If a decision contradicts a skill,** show both to the user, and propose the change in the
-  skill. Change it only with a yes, and write its file in "Skills changed".
+- **If a decision contradicts a skill,** show both to the user, and propose a rule in `RULES.md`, which
+  wins over the skills. Do not change a skill of the toolkit, because its updates would collide. Write the
+  rule only with a yes, and write `RULES.md` and the name of the skill in "Skills changed".
 - **`PROJECT.md` has the current answers.** Do not copy the first ones here. When one changes after the
   onboarding, write here only why it changed and what is still missing, and name its row.
 

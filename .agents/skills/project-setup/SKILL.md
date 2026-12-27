@@ -141,5 +141,6 @@ follow "How to follow it" in `ONBOARDING.md`. Each skill knows how to work witho
 5. If they changed the approvals, the environments, or the task tool, remove the marks of the GitHub items in
    `ONBOARDING.md`, and offer to prepare it again.
 
-To add a new setting, add its row to `PROJECT.md`, and its question and its row here. The language,
-workflow, and first product questions stay in this file, and the others in the `stack` skill.
+If the user wants a new setting, add its row to `PROJECT.md`, and write in `RULES.md` when to use it.
+Only the maintainers of the toolkit add questions to the skills: the language, workflow, and first
+product questions go in this file, and the others in the `stack` skill.
