@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later, Node.js 22.12 or later, and internet access to GitHub. Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Toolkit update
@@ -63,8 +63,8 @@ first. It changes nothing.
 - **If there is something new,** send one short message in the user's language, and wait for a clear yes:
 
 <example>
-**There is a new version of the toolkit: 1.2.0. You have 1.1.0.**
-- **What is new:** a skill for tests, and shorter final messages.
+**There is a new version of the toolkit: 3.4.0. You have 3.3.0.**
+- **What is new:** a skill for invoices, and shorter final messages.
 - **Your files:** I will replace 14 files that you did not change, and add 6.
 - **I will combine 2,** because you changed them: `AGENTS.md` and `package.json`. Your changes stay.
 - **I need a decision in 1:** you and the toolkit changed the same rule of `workflow`. I will show you both.
@@ -123,8 +123,8 @@ still has everything as it was.
 4. Send one message, and continue as `workflow` says for the push, the pull request, or the merge:
 
 <example>
-**The toolkit is in version 1.2.0,** in the branch `chore/update-toolkit-1.2.0`. Your project works the same as before.
-- **New for you:** say "prepare the tests" to use the new skill.
+**The toolkit is in version 3.4.0,** in the branch `chore/update-toolkit-3.4.0`. Your project works the same as before.
+- **New for you:** say "prepare an invoice" to use the new skill.
 - **Changed:** 14 files replaced, 6 new, 2 combined, and 1 deleted.
 - **You decided:** to keep your rule of 2 approvals in `workflow`. It is now in `RULES.md`.
 - **What I checked:** your answers are the same, the commit check works, and the build passes.
