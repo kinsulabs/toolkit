@@ -3,6 +3,17 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.4.0 - 2026-12-27
+One new skill, for the changes that can rewrite the past.
+- **New:** the `effective-dates` skill, for what happens to the existing records when a price, a rate, or a policy changes. You
+  see how many records change, and the result before and after, before you say yes.
+- **Changed:** in `money`, a new price or tax can also reach the open records, such as a draft. The closed ones never change.
+- **Changed:** changing a value that saved records already used always needs a plan.
+- **Changed:** `workflow` now says it clearly: every task starts from `development`, also when the project uses `staging`.
+- **After updating:**
+  - If the project already changes settings that other records use, do not change it. Tell the user if old records read the
+    value of today, and propose a separate task.
+
 ## 1.3.0 - 2026-12-27
 Three new skills, for what costs the most when it fails: charging, dates, and money.
 - **New:** the `payments` skill, to charge without repeating or surprising. It covers trials, moving up or down a plan, failed
