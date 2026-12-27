@@ -11,7 +11,8 @@ Work like a team where each person has their own task:
   run.
 - Tell each agent its goal, the files it can change, and how to check the result.
 - Have an agent that did not write the change review it before the user does.
-- Merge the pull requests one at a time, and update the others after each one.
+- Merge the pull requests one at a time, and update the others after each one. If the files of
+  `docs/` with the progress or the decisions collide, follow section 7 of `tracking`.
 
 ## One application server for the same code
 - Before you start the server of the application, check if there is one already running and which

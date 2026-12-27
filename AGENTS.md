@@ -4,7 +4,8 @@
 
 ## Project decisions
 Read `PROJECT.md` before a task. It has the product, the languages, the workflow, and the stack
-of this project. Follow it, and do not repeat its answers in other files.
+of this project. Follow it, and do not repeat its answers in other files. `docs/DECISIONS.md` has
+what was decided while building, and why. `docs/PROGRESS.md` has the last finished tasks.
 
 ## Skills
 Before a task, read the complete `SKILL.md` of each skill that applies. Do not work from
@@ -14,6 +15,7 @@ memory. Open its `references/` files only when that file says so.
 |---|---|
 | Running commands, installing tools, or creating scripts | `.agents/skills/terminal/SKILL.md` |
 | Using Git, making commits, or checking the Git setup | `.agents/skills/git/SKILL.md` |
+| Starting any task that changes files, before writing code. Also when a decision is made or changed, when a task is finished, or when the user asks what was done or why | `.agents/skills/tracking/SKILL.md` |
 | Starting a change, or using tasks, branches, pushes, pull requests, or merges. Also before starting the server of the application | `.agents/skills/workflow/SKILL.md` |
 | Using Docker, Docker Compose, or Supabase on the computer. Also before starting, changing, or removing a local service, such as a database | `.agents/skills/docker/SKILL.md` |
 | Adding, changing, checking, or removing a password, key, token, or environment variable, or using a `.env` file. Also when a secret appears in the chat, the code, or Git | `.agents/skills/secrets/SKILL.md` |
@@ -31,6 +33,8 @@ memory. Open its `references/` files only when that file says so.
   until the user decides and the contradiction is fixed in the files. An exception that a file
   explains clearly is not a contradiction.
 - An action that needs authorization in any skill always needs it.
+- Do not write code until the user approves the plan of the task. `tracking` says which tasks do
+  not need one.
 - After the onboarding or the installation of the stack, the user decides what to build. Do not
   propose a module, such as authentication, and do not ask them to create accounts in external
   services until a task needs one.

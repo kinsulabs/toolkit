@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.3"
+  version: "2.4"
 ---
 
 # Workflow rules
@@ -45,6 +45,7 @@ but not merge. Show the change, ask, and wait for the answer.
 ## Related skills
 | Topic | Skill | If you cannot find it |
 |---|---|---|
+| Plan mode, questions, text of the task, records, and the final message | `tracking` | Show a short plan and wait for a yes before writing code |
 | Commits, authorization to delete, Git and GitHub setup | `git` | One purpose per commit, and ask before anything that loses work |
 | Running commands and installing tools | `terminal` | Ask before installing or changing anything |
 | Language of tasks, branches, commits, and pull requests | `language` | Follow the language of the recent ones |
@@ -90,14 +91,16 @@ Name them `<type>/<task>-<short-description>`:
 Do this before you create the branch. Questions, work that changes no files, and the setup
 of the project in `setup/` do not need a task. Installing the stack does need one.
 
+First, `tracking` prepares the plan with the user. Ask the question of step 1 there, with the
+others, and create the task only after their yes.
+
 1. **Ask first:** "Do you already have a task for this? If not, I can create it." If the
    user already gave you a number or a link, do not ask.
 2. **If there is a task,** read it and tell the user if it does not match the request.
 3. **If there is none,** look for an open task about the same thing, so you do not create
-   it twice. Then create it with:
-   - A title that says the result, not the steps.
-   - Why it is needed.
-   - How you will both know it is finished, as a short list.
+   it twice. Then create it with a title that says the result, not the steps, and the opening part
+   of the plan as its text. If `tracking` says that it has no plan, such as a minimal change, write why it is needed, and how you will both
+   know it is finished.
 4. **Give the user the link,** and use its number or key in the branch.
 
 | Tasks in | How to read and create them | If you cannot |
@@ -143,7 +146,7 @@ If a task needs several branches, propose dividing it into smaller tasks, one fo
 2. Update the starting branch: `git switch development`, then `git pull --ff-only`. Skip
    the pull if the project has no remote. If Git says that the branches diverged, stop and tell the user.
 3. Create the branch: `git switch -c <name>`.
-4. Work and commit with the `git` skill.
+4. Create the plan file as `tracking` says. Then work and commit with the `git` skill.
 5. Keep it small. About 100 changed lines are easy to review, and 1,000 are usually too
    many. If it grows, propose splitting the task. Put a large refactor in its own branch.
 6. Finish soon, ideally within a day. To update a long branch, run `git fetch`, then:
@@ -157,6 +160,8 @@ right, stop and ask. Then run the project's checks again.
 ## 4. Push and pull request
 If the project has no repository on GitHub, do not follow this section. Follow
 `references/without-github.md`.
+
+Before you start, finish the records of the task as `tracking` says, in this same branch.
 
 1. Confirm the branch with `git branch --show-current`, and check that its name follows
    the format.
@@ -214,5 +219,5 @@ Read the file only when it applies. Each one is in the folder of this skill:
 | The project has no repository on GitHub | `references/without-github.md` |
 
 ## After finishing
-Tell the user the task, the branch, the link to the pull request, the result of the
-checks, and what is waiting for their decision.
+Send the final message of `tracking`. It includes the task, the branch, the link to the pull
+request, the result of the checks, and what is waiting for their decision.

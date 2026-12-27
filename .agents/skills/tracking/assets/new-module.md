@@ -1,0 +1,52 @@
+<!-- The header and the closing part go only in the plan file. The opening part is also the text of
+the issue. Remove the comments and the instructions in brackets. -->
+
+# [Name of the task]
+
+| | |
+|---|---|
+| **ID** | [12] |
+| **Type** | New module |
+| **Module** | [auth] |
+| **Task** | [link, or "none"] |
+| **Branch** | [feat/12-password-reset] |
+| **Started** | [YYYY-MM-DD HH:MM] |
+| **Plan approved** | [YYYY-MM-DD HH:MM] |
+| **Finished** | [empty until the end] |
+
+<!-- OPENING: before the user's yes -->
+
+## What do we want the module to do?
+[What a person can do with it, step by step]
+
+## How is it useful for the user?
+[The problem it solves]
+
+## What stays out?
+[What someone could expect, and this task does not include]
+
+## What did we agree before starting?
+[The answers of the user to the questions, and the decisions that this task must respect, with their ID]
+
+## How will we build it?
+[The parts in order, the data it needs, who can see or change it, and what happens when it fails]
+
+## When is it finished?
+- [ ] [Something that can be checked with yes or no]
+- [ ] The tests pass, including the new ones of this task [only if the project has tests]
+
+<!-- CLOSING: when the task is finished -->
+
+## Which files did we create?
+| File | What it does | The logic inside |
+|---|---|---|
+
+## Which files did we edit?
+| File | What changed, and why |
+|---|---|
+
+## Which decisions did we make?
+[The IDs of `docs/DECISIONS.md`, with one line each, or "none"]
+
+## What is the ID of the progress?
+[P-12]

@@ -59,6 +59,7 @@ Each one owns its topic. Do not repeat or change its rules here.
 | Passwords, keys, `.env`, and the secrets manager | `secrets` |
 | Services in containers, such as a database | `docker`, and `setup/docker.md` the first time |
 | Task, branch, and starting the server of the application | `workflow` |
+| Plan file, progress, decisions, and the text of the issues | `tracking`, with its maintenance template |
 | Commits | `git` |
 | Changing a decision of the stack | `stack` |
 
@@ -94,10 +95,13 @@ project is published.
    `chore/12-install-base`. The whole base is one task and one branch, never one for each tool. It
    is the exception to the small changes that `workflow` asks for, because the installers write
    most of the lines. If the first setup is not in a commit yet, propose that commit before
-   anything else.
+   anything else. The installation does not need plan mode, because you show a plan and wait for a yes
+   before each item. Create its plan file with the maintenance template of `tracking`.
 6. **In that branch, add one item** for each technology to "Stack" in `ONBOARDING.md`, with the
    command that checks it, such as ``- [ ] Next.js: `npm ls next` ``. Add only the ones they want
-   to install now. A pending part is added only if they asked for it by its name.
+   to install now. A pending part is added only if they asked for it by its name. Save these items
+   and the plan file in a first commit, such as `docs: plan the installation of the base`, so each
+   installation starts without changes.
 
 Only one agent installs at a time. Two installations change `package.json` and the lockfile
 together, and one can erase the work of the other.
@@ -200,7 +204,9 @@ The user receives it **only once**: when the last item is saved, or when they de
 1. When the base is complete, write `Base installed on <date>` in the "Status" line of
    `PROJECT.md`, with what is installed and where. It goes in the last commit, or in a small one
    if that commit already exists.
-2. Finish the branch as `workflow` says, up to the point where it needs the user's yes.
+2. Finish the records of the task as `tracking` says, and then the branch as `workflow` says, up to the
+   point where it needs the user's yes. If the user decided to stop, first leave in the criteria of
+   the plan only what was installed, and write what is missing. This does not need plan mode.
 3. Make the list of pending setup, only with parts that `PROJECT.md` really uses:
    - The pending parts of "What the installation covers", and the base items they left for later.
    - What is left for later or waiting in `ONBOARDING.md`, if it is not finished.
@@ -257,8 +263,9 @@ from memory. Group them, and do not list hundreds.
 Create them only for the items that the user chose, in the tool of "Where the tasks are" in
 `PROJECT.md`, as section 2 of `workflow` says. Do not create branches.
 - **Title:** the result, such as "Errors of the application arrive at Better Stack".
-- **Text:** why it is needed, what the user must have, such as an account, and how you will both
-  know that it is finished. Never write a secret.
+- **Text:** the opening part of the maintenance template of `tracking`, with what you already know, and
+  what the user must have, such as an account. Write "To decide when the task starts" in the rest. Never
+  write a secret. The plan file is created when its task starts.
 - Answer with the links, in one line each, and stop. Do not start any of them.
 
 If the project has no task tool, or its tasks are in GitHub Issues and the repository is not on

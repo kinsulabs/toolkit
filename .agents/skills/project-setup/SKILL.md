@@ -133,8 +133,9 @@ follow "How to follow it" in `ONBOARDING.md`. Each skill knows how to work witho
 1. Show the current answers.
 2. Ask only about what they want to change. If they want to start again, ask all the
    questions, with the current answers as the recommended ones.
-3. Change those values, and leave part 1 with its mark. If the type of product changed, tell
-   the user that the stack also needs a review, and offer to follow the `stack` skill.
+3. Change those values, and leave part 1 with its mark. If an answer changed, write the decision in
+   `docs/DECISIONS.md`, as `tracking` says. If the type of product changed, tell the user that the
+   stack also needs a review, and offer to follow the `stack` skill.
 4. If the change affects existing work, such as a new language for the documentation, say
    so. Do not convert anything unless they ask.
 5. If they changed the approvals, the environments, or the task tool, remove the marks of the GitHub items in

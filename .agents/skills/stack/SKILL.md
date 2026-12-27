@@ -12,7 +12,8 @@ metadata:
 Goal: ask the user about each part of the technology stack, recommend an option that fits
 their product and experience, and save the answers in `PROJECT.md`.
 
-**This skill only fills `PROJECT.md`.** Do not install, create, configure, or sign up for
+**This skill only fills `PROJECT.md`.** The only exception is an answer that changes after the
+onboarding: its reason also goes in `docs/DECISIONS.md`, as `tracking` says. Do not install, create, configure, or sign up for
 anything, and do not add items to the checklist in `ONBOARDING.md`. The `stack-install` skill
 does it later, and only when the user asks for it.
 
@@ -130,7 +131,8 @@ The user starts it with "update stack" or with a similar request in any language
    should change, and let the user decide.
 4. Show the old and the new values, and save them when the user agrees. Update the date in the
    "Status" line, and keep what it says about the parts already installed.
-5. Leave the marks of the onboarding as they are.
+5. Leave the marks of the onboarding as they are. If an answer changed, write the decision in
+   `docs/DECISIONS.md`, as `tracking` says.
 6. If the part they changed is already installed, say that the project still uses the old one.
    Do not install, move, or delete anything unless they ask.
 

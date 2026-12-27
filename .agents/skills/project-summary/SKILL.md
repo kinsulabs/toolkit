@@ -24,7 +24,7 @@ answer is missing, show it as pending and do not ask for it here.
 | You cannot talk with the user, such as in an automatic review or as a subagent | Do not run it |
 
 ## Before you write it
-1. Read `PROJECT.md` and `ONBOARDING.md` completely. They are the only source of the decisions.
+1. Read `PROJECT.md` and `ONBOARDING.md` completely. They are the only source of the setup and the stack.
 2. Check the versions that are installed now, with commands that change nothing:
    `git --version`, `node --version`, `gh --version`, and
    `npm ls @commitlint/cli husky --depth=0`. Skip the ones that do not apply.

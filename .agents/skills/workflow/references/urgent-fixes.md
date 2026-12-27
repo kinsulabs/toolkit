@@ -1,6 +1,8 @@
 # Urgent fixes
 When something published is broken and cannot wait for `development`:
-1. Create the task and a `fix/` branch from `main`, with only the correction.
+1. Ask for plan mode and show the short plan of a bug, as `tracking` says. After the user's yes, create
+   the task and a `fix/` branch from `main`, with only the correction and its records. Correct first,
+   and then write the plan file and the records, before the pull request.
 2. Send the pull request to `main` and merge it with `--squash` after the user's yes. The
    task closes there, without the review state.
 3. Bring the fix back, or the next version will lose it: update both branches, create

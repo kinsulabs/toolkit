@@ -1,0 +1,281 @@
+---
+name: tracking
+description: Defines how a task is planned with the user before writing code, and how its plan, progress, and decisions are recorded in docs/ so the project keeps its history. Covers plan mode, the questions to ask, the recommended model, the text of the issue, PROGRESS.md, DECISIONS.md, and the final message. Use before starting any task that changes files, such as a new module, an improvement, a bug fix, or maintenance, when a decision is made or changed, when finishing a task, or when the user asks what was done or why.
+license: MIT
+compatibility: Works with any AI agent. Plan mode is used where the tool has it.
+metadata:
+  author: KinsuLabs
+  version: "1.0"
+---
+
+# Tracking rules
+
+Goal: understand the whole task before writing code, and leave a record that lets anyone know
+what was done, how, and why.
+
+```
+plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> build and check
+          -> records -> final message
+```
+
+## The files
+| File | What it holds |
+|---|---|
+| `docs/plans/` | One plan for each task. The folder appears with the first plan |
+| `docs/PROGRESS.md` | The last 10 finished tasks, the newest first |
+| `docs/PROGRESS_ARCHIVE.md` | The older ones. Do not read it completely: search it by ID, module, or word |
+| `docs/DECISIONS.md` | The decisions, by section, and how far each one is applied |
+
+- **Language:** the "Documentation" answer in `PROJECT.md`, as the `language` skill says. The
+  first time you write in one of these files, translate its titles and its introduction too.
+  Never translate the IDs or the file names.
+- **Never write a secret or the personal data of a real person** in these files or in an issue. Name the
+  variable, not its value.
+- If one of the three files is missing, create it with the format of this skill.
+
+## Which path to follow
+| Task | Plan mode | Plan file | Progress entry |
+|---|---|---|---|
+| New module, improvement, bug, or maintenance | Yes | Yes | Yes |
+| Urgent fix | Yes, with a short plan | Yes, written after the correction | Yes |
+| Minimal change | No | No | Yes |
+| Installing a technology with `stack-install` | No. That skill shows its own plan and waits for a yes | Yes, as maintenance | Yes |
+| The onboarding, questions, and work that changes no files | No | No | No |
+| Changing an answer of `PROJECT.md` with `stack` or `project-setup`, or saving the project summary | No. Those skills ask and show the change | No | No. If an answer changed, write the decision |
+| Moving finished changes between branches, such as `development` to `main`, or `chore/sync-main` | No. It needs the yes of `workflow` | No | No. The tasks are already recorded |
+
+**A minimal change** has one clear result and stays where it is made: nothing else has to change
+because of it. There are two kinds:
+- **Only what the user sees:** any change of the interface that does not touch the backend, the
+  state of the application, the data, the permissions, or how other parts work.
+- **One value of a rule that already exists,** when it is written in only one place.
+
+| Minimal | Not minimal |
+|---|---|
+| Changing a color, a text, an icon, a space, or the order of the elements | Changing a shared component in a way that makes other screens change their code |
+| Changing one chart for another that uses the same data | The new chart needs other data from the backend, or a new library |
+| A password of 15 characters instead of 10, when the number is in one place | The same change, when the service, the database, or another validation must change too |
+
+Before you start, search who uses what you will change. If something else must change, or you
+doubt, it is not minimal. The translations of a text, and the tests or documents that only repeat
+the value, do not count as something else: update them in the same change. If you discover it in the middle, stop, say it, and ask for plan mode.
+If the change goes against a decision in `docs/DECISIONS.md`, ask first.
+
+| Type | When | Template |
+|---|---|---|
+| New module | It does not exist yet | `assets/new-module.md` |
+| Improvement | It exists, and it will do something new or better | `assets/improvement.md` |
+| Bug | It does something wrong | `assets/bug.md` |
+| Maintenance | The person who uses the application notices no change: dependencies, configuration, cleaning code, installing a tool | `assets/maintenance.md` |
+
+If a request has two types or two purposes, propose two tasks.
+
+## 1. Plan mode
+Do not write code, and do not create the issue or the branch, until the user approves the plan.
+
+1. **Check if plan mode is on.** If your tool does not tell you, ask the user to confirm it. Never
+   suppose it.
+2. **If it is off, ask for it and stop.** In one short message, say how to turn it on in this
+   tool, and which model you recommend to plan. Both are in `references/plan-mode.md`. If your tool
+   lets you turn it on yourself, propose it.
+3. **If the tool does not have it,** say so, and follow the same steps without changing any file
+   until the yes.
+
+Do not ask for it again when you continue a task that already has an approved plan. Do ask when
+the plan changes: see "If something changes".
+
+**If you cannot talk with the user:** a subagent works only with an approved plan that another
+agent gave it, and returns the information for the records. Without an approved plan, do not
+start. Say what is missing.
+
+## 2. Look before asking
+Read only what the task needs:
+1. `PROJECT.md`: the product, the roles, the stack, and the tests.
+2. `docs/DECISIONS.md`: the sections of this task.
+3. `docs/PROGRESS.md`, and a search of the module in the archive.
+4. The code of the module, and the code that uses it.
+5. The skills that apply. What a skill already defines is not a question.
+
+For a bug, find the cause now if you can do it without changing files.
+
+## 3. Ask everything before starting
+Ask until you can write the plan without supposing anything.
+
+| Look for | What to ask |
+|---|---|
+| **Incompatibility.** The request does not fit with a decision, a finished task, or the architecture | Say what they asked, what it collides with, and its ID or file. Give the options, and what each one changes |
+| **Ambiguity.** It can be understood or built in several ways, and no skill defines which one | Show the ways in simple words, with the difference for the user |
+| **Missing details.** You would have to invent something | Who uses it, which data it needs, who can see or change it, what happens when it fails or is empty, the limits, how it looks, and what stays out |
+
+- Ask the questions together, in the language of the user, with a recommended option and its
+  reason. If your tool has multiple choice questions, use them.
+- Say that they can answer "recommended". Silence is not an answer.
+- Do not ask what the user, a file, or the code already answered.
+- If an answer opens another question, ask again. When nothing is missing, stop asking.
+- Never accept an incompatibility in silence. If the user prefers the new idea, the earlier decision is
+  replaced: see "Decisions".
+
+## 4. The plan
+Fill the opening part of the template, and show it in the chat.
+
+- **Criteria:** each one is something you or the user can check, with yes or no.
+- **Tests:** if "Tests" in `PROJECT.md` names a tool, always add this criterion: "The tests pass,
+  including the new ones of this task". If that tool is not installed yet, say so and ask.
+- **Model:** end with the model you recommend to build, the reason in one line, and how to change
+  it. Follow `references/plan-mode.md`. The user decides, so do not wait for the change.
+
+Ask for a clear yes. If the plan mode of your tool has its own button to approve the plan, that
+approval is the yes, so do not ask twice. It covers this plan, its issue, its branch, and its plan file. It does not
+cover a push, a merge, or anything that another skill always asks.
+
+**Urgent fix:** answer the opening questions of `assets/bug.md` in one line each, and ask only what
+you need to correct it safely.
+
+## 5. After the yes
+1. **The issue.** Follow section 2 of `workflow`. Its text is the opening part of the template. If the
+   user already had a task, add the plan as a comment, and do not replace what they wrote. If the
+   tasks use another language in `PROJECT.md`, translate it.
+2. **The branch,** as section 3 of `workflow` says.
+3. **The plan file,** in that branch: `docs/plans/<ID>_PLAN_<name>_<YYYY-MM-DD>_<HHMM>.md`
+
+| Tasks in | ID | Example |
+|---|---|---|
+| GitHub Issues | The number | `12_PLAN_password-reset_2026-12-27_0959.md` |
+| Jira or Linear | The key | `ABC-123_PLAN_password-reset_2026-12-27_0959.md` |
+| No task | `T-` and the start date and time. Do not repeat them at the end | `T-20261227-0959_PLAN_password-reset.md` |
+
+- The name is the short description of the branch. The time is the local time when the task started,
+  read from the computer, without `:`, because Windows does not accept it.
+- **Never use a consecutive number** for a plan, a progress entry, or a decision. Two agents that
+  work at the same time would choose the same one.
+- **Public repository:** if a bug lets someone enter or see data without permission, do not write
+  how to do it in the issue, the plan, the progress, the decisions, the commits, or the pull request
+  until the correction is published. Tell the user.
+
+### If something changes
+Stop and ask when you find something that the plan does not answer. If the answer changes a
+criterion, the data, the permissions, or another module, go back to plan mode, and update the plan and the
+issue after the yes. If it is a detail, write it in the plan and continue.
+
+## 6. Decisions
+A decision is a choice between real options that the user made or approved, and that affects
+later work. A detail that anyone can see in the code is not one. Write it in its section of
+`docs/DECISIONS.md` when it is made:
+
+```
+### D-12-1 · Reset links expire after one hour
+- **Date:** 2026-12-27 10:20
+- **Module:** auth
+- **Decision:** the link to change the password works for one hour, and only once.
+- **Why:** a longer time gives more opportunity to someone who gets the email.
+- **Applied:** Partial. Missing: the text of the email.
+- **Files:** `lib/auth/reset.ts`. Replaced: none.
+- **Skills changed:** none.
+- **Plan:** `12_PLAN_password-reset_2026-12-27_0959.md`
+```
+
+- **ID:** `D-`, the ID of the task, and its order in that task. Without a task, use the date and time:
+  `D-T-20261227-0959-1`.
+- **Applied:** only one of these:
+
+  | State | Meaning |
+  |---|---|
+  | Complete | Everything it needs is done |
+  | Partial | Some is done. Always write what is missing |
+  | Pending | Nothing is done yet |
+  | No files needed | It only guides the work |
+  | Replaced by `<ID>` | Another decision took its place |
+
+- **Never delete or rewrite a decision.** Change only "Applied", "Files", and "Skills changed". If
+  the decision changes, add a new one that says what it replaces, and mark the old one.
+- **When a task completes an earlier decision,** update its state, and name that task.
+- **If a decision contradicts a skill,** show both to the user, and propose the change in the
+  skill. Change it only with a yes, and write its file in "Skills changed".
+- **`PROJECT.md` has the current answers.** Do not copy the first ones here. When one changes after the
+  onboarding, write here only why it changed and what is still missing, and name its row.
+
+## 7. Finish the task
+A task is finished when it meets the criteria, the checks of the project pass, and it is ready for the
+user to review. Not before. Then, in the branch:
+
+1. **Update the branch** from its starting branch, as `workflow` says, so the records are the last thing you
+   write.
+2. **Fill the closing part** of the plan. Take the files from Git, not from memory. Mark only the criteria
+   that you checked, and write next to the others who must check them.
+3. **Review the decisions** of the task and their state.
+4. **Add the entry** at the top of `docs/PROGRESS.md`:
+
+   ```
+   ## P-12 · Password reset · 2026-12-27 11:45
+   - **Type:** new module
+   - **Module:** auth
+   - **What:** people can change a forgotten password with a link in their email.
+   - **How:** one page asks for the email, and another one checks the link and saves the password.
+   - **Why:** they had to write to support to enter again.
+   - **Decisions:** D-12-1
+   - **Plan:** `12_PLAN_password-reset_2026-12-27_0959.md`
+   ```
+
+   The ID is `P-` and the ID of the task. A minimal change says "none" in "Plan", and can use one line for
+   "What", "How", and "Why".
+5. **Move the old ones.** If there are more than 10 entries, move the oldest to the top of
+   `docs/PROGRESS_ARCHIVE.md`, exactly as they are. Do not summarize them.
+6. **Check that nothing was lost.** Count the lines that start with `## P-` in both files, before and after:
+   the total must grow by one, `PROGRESS.md` must have 10 or less, and no ID can be twice.
+7. **Save the records** in their own commit, such as `docs: record task 12`. The plan can have its own
+   commit at the start. This is the exception to keeping the documentation in the commit of the
+   change, because it records the complete task.
+8. Continue with the push and the pull request, as `workflow` says. Its description summarizes the plan,
+   and names its file.
+
+**If two branches collide** in these files, keep both entries, order them by date, and repeat
+steps 5 and 6. Never choose one side.
+
+**If the user tries it and something fails** before the merge, correct it in the same branch, and update
+the plan and the same progress entry. After the merge, it is a new bug.
+
+## 8. The final message
+Send it only once, when the complete task is finished. During the work, write only short lines, or a
+question. Use the language of the user and simple words:
+
+<example>
+**Password reset is ready for your review.** People can change a forgotten password with a link in
+their email.
+
+| File | New or edited | What it is for |
+|---|---|---|
+| `app/reset/page.tsx` | New | The page that asks for the email |
+| `lib/auth/reset.ts` | New | Creates the link, and checks that it was not used and did not expire |
+| `app/login/page.tsx` | Edited | It has the link "I forgot my password" |
+
+**How it works:** the person writes their email, receives a link, and chooses a new password. The link
+works for one hour.
+
+**Try it yourself.** Run `npm run dev` and open http://localhost:3000/login
+1. **The normal case:** press "I forgot my password" and write your email. You should receive the link.
+2. **An error:** open the same link a second time. It should say that it was already used.
+3. **A limit:** write an email without an account. It should show the same message, so nobody can
+   find out who has one.
+
+- **What I checked:** 14 tests, the types, and the build
+- **Not checked:** how the email looks in Outlook
+- **Decisions:** D-12-1, the link expires after one hour. Partial: the text of the email is missing
+- **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md` and P-12
+
+Does it work for you? If it does, can I merge <link to the pull request> into `development`?
+</example>
+
+- Include every scenario that changes for the user: the normal case, the errors, the limits, and each
+  role, if there are roles. For a bug, start with the steps that caused it.
+- Group the files if there are many.
+- The last question follows `workflow` and `PROJECT.md`. If a push or a pull request needs a yes, ask for that one
+  first. If someone else approves, say who. Without GitHub, follow `references/without-github.md` of
+  `workflow`.
+- The closing reports of `workflow`, `git`, `docker`, `secrets`, and `terminal` go inside this message. Do not send
+  them apart.
+- `stack-install` has its own final message. Use that one, and add only the "Saved in" line.
+- For a minimal change, two or three lines are enough.
+
+## If the user asks what was done or why
+Search the ID, the module, or the word in the records, and answer with the ID and the file. If it is not
+there, look in Git, and say that it was not recorded. Do not invent the reason.

@@ -13,7 +13,8 @@ not run. Change the state with the connector, or ask the user to do it.
 ## From a work branch to `development`
 1. In the work branch, run `git merge development` if `development` has new commits, and
    solve any conflict there.
-2. Run the project's checks. Do not merge work that fails.
+2. Run the project's checks. Do not merge work that fails. Then finish the records of the task as
+   `tracking` says.
 3. Show the user the complete change with `git diff development...HEAD`, and explain it as
    you would in a pull request: what changes and why, how you checked it, what you did not
    test, and any risk.

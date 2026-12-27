@@ -19,7 +19,8 @@ language to use for each kind of text:
 - Code names: variables, functions, classes, files, folders, database tables, and
   branches.
 - Documentation: the README, guides, and any other document for the people who work on
-  the project.
+  the project. It includes the plans, the progress, and the decisions in `docs/`. The text of an
+  issue uses the language of the tasks.
 - Product text: everything the people who use the product read, such as buttons, error
   messages, and emails.
 
@@ -41,6 +42,9 @@ else. The settings are for the project, not for the conversation.
 4. **Do not translate what already exists** unless the user asks. If a file does not
    follow the settings, keep its language while you edit it and tell the user.
    Renaming code can break other parts, so treat it as a separate task.
+   The only exception is `PROGRESS.md`, `PROGRESS_ARCHIVE.md`, and `DECISIONS.md`, in `docs/`:
+   the first time you write in one of them, translate its titles and its introduction, as the
+   `tracking` skill says.
 5. **Write each language correctly**, with its accents and signs, and save files as
    UTF-8. The exception is code names and branches: use only plain letters without
    accents, because some tools fail with them.

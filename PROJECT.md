@@ -7,6 +7,8 @@ answers. To change one, ask your agent.
 An answer that nobody has filled yet is a pending decision. The agent never guesses it, and
 only fills it with what the user answers. Until then, each skill says what to do.
 
+What was decided while building, and why an answer changed, is in `docs/DECISIONS.md`.
+
 ## Product
 
 | Question | Answer |
