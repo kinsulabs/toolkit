@@ -68,6 +68,25 @@ How do you want to continue?
   project already uses, follow the lockfile, such as with `npm ci`. When you propose
   a new one, say whether it has an install script
   (`npm view <package> scripts`).
+- **Wait 7 days before using a new version.** Most malicious versions are found in the first days. The
+  `.npmrc` of the project does it with `min-release-age=7`, but only in npm 11.10 or later: older versions ignore
+  it without a warning, so check `npm --version` first. If the project uses another manager, propose the
+  same time in its configuration: `minimumReleaseAge` in pnpm (`10080`, in minutes) and in Bun (`604800`, in
+  seconds), or `npmMinimalAgeGate` in Yarn.
+  - npm reads the `.npmrc` that is next to the `package.json`. In a folder with its own `package.json`, outside a
+    workspace, or with an installer that creates a new folder, check the date yourself with
+    `npm view <package> time --json`.
+  - `No matching version found ... with a date before` means that the version is too new. Use the previous one.
+  - `npm ci` does not check the dates, because it installs exactly what the lockfile says. Review the changes of the
+    lockfile before you accept them.
+  - **Exception:** a correction of security that the official page announces. Show the notice and the exact version, and
+    ask. Then use `npm install <package>@<version> --min-release-age-exclude=<package>`. If your npm does not have that
+    option, or the error names another package that the new version needs, use `--min-release-age=0` only in that
+    command. Never change the `.npmrc` for this.
+- **Installation scripts need their own yes.** npm 12 blocks them, and npm 11 runs them and only warns. In npm 11, add a
+  new dependency with `--ignore-scripts`. If `npm view <package>@<version> scripts` shows `preinstall`, `install`, or
+  `postinstall`, tell the user what it does and ask. After the yes, run `npm install-scripts approve <package>` if
+  your version has it, and `npm rebuild <package>`.
 - If an installer asks for a choice the user did not specify, stop and ask.
 - Afterwards, confirm it works with `<tool> --version`. The user may need to
   reopen the terminal.

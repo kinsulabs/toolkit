@@ -4,7 +4,7 @@ description: Asks the user how people get access to the product, which roles it 
 license: MIT
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Stack
@@ -64,9 +64,9 @@ are in the `references/` folder of this skill:
 
 | Block | File | Decides |
 |---|---|---|
-| 1 | `references/01-profile.md` | Experience level, access to the product, companies, and roles |
+| 1 | `references/01-profile.md` | Experience level, access to the product, companies, roles, countries, and the kind of data |
 | 2 | `references/02-application.md` | Frontend, UI library, backend, frontend cache, internationalization |
-| 3 | `references/03-data.md` | Database, data access, authentication, file storage, backend cache, CMS |
+| 3 | `references/03-data.md` | Database, data access, authentication, file storage, backend cache, CMS, database client |
 | 4 | `references/04-hosting.md` | Local environment, app, database, and cache hosting, SSL, domain protection |
 | 5 | `references/05-services.md` | Email, payments, scheduled and background jobs, secrets |
 | 6 | `references/06-operations.md` | Logs and monitoring, frontend error tracking, tests, backups |
@@ -103,7 +103,8 @@ are in the `references/` folder of this skill:
 - Never ask for passwords, keys, or tokens. This interview does not need them.
 
 ## How to save
-- Save the access, the companies, and the roles in the "Product" table of `PROJECT.md`, and the
+- Save the access, the companies, the roles, the countries, the sensitive data, the minors, and
+  the regulated industry in the "Product" table of `PROJECT.md`, and the
   technologies in its "Stack" table.
 - In the detailed path, write the answers after each block, so an interrupted interview can
   continue. In the quick path, save block 1 when it is answered, and the rest when the user

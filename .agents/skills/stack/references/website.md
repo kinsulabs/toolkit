@@ -19,6 +19,9 @@ application. Say it, and if they agree, change "Type" in `PROJECT.md` and follow
    Resend.
 4. **Domain.** "Do you have a domain, and where is it?" Recommend Cloudflare only for the
    domain ("DNS only"), because Vercel already has its own firewall.
+5. **Visitors.** "In which countries are the people you want to reach, and where is the business
+   registered? Is it for minors, or for an industry such as health or finance?" A form or analytics
+   collects data of people, and the `compliance` skill needs the answer.
 
 Before they accept, say that Vercel's free plan is only for personal or non-commercial use, so
 the website of a business needs the Pro plan.
@@ -29,7 +32,8 @@ Show the complete table first, as section 2 of `references/07-review.md` says. S
 asks the questions of section 1 again.
 
 In "Product": "How people get access" is "Public website", and the companies and the roles are
-"Not used".
+"Not used". Save the visitors in "Countries", "Minors", and "Regulated industry". "Sensitive data"
+is "No", unless the form asks for it.
 
 | Part | Technology |
 |---|---|

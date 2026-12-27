@@ -40,6 +40,10 @@ they already said it.
 | Advanced, few users | Neon | It pauses when nobody uses it, so a small product costs less |
 | Advanced, many users | Amazon RDS | It is made for constant use and gives more control |
 
+Read "Countries" in `PROJECT.md`, and propose the region of the provider that is closest to the
+users. Save it with the hosting, such as "Neon, region of São Paulo". If the data is sensitive, tell the
+user that a law can limit the country, and that the `compliance` skill will check it.
+
 These three are for PostgreSQL. For another database, ask for a managed service that
 supports it. Other options: another one.
 

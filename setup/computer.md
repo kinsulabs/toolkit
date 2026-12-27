@@ -137,3 +137,8 @@ the project. If the installed version meets the requirements, do not change it. 
 missing or does not meet them, propose the current LTS version, as long as it meets them. Follow
 the `terminal` skill to ask and install it. If the user already manages several
 versions with a tool, such as `nvm` or `fnm`, use that tool.
+
+Check also: `npm --version` returns 11.10 or later. The `.npmrc` of the project needs it to wait 7 days before
+using a new version of a package, and older versions ignore it without a warning. Node.js 24.14.1 or later already
+includes it. With Node.js 22, propose `npm install --global npm@11`, or the current LTS version of Node.js. If the
+project uses another package manager, this check does not apply.

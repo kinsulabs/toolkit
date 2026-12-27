@@ -2,6 +2,17 @@
 
 The conditions and commands to merge are in section 5 of the `workflow` skill.
 
+**Before `main`, follow this order.** If the project uses `staging`, do it before moving to `staging`, so you
+test exactly what you will publish. The checks go first, because what they find is corrected in `development`:
+1. **Security:** check the dependencies, as `references/dependencies.md` of the `security` skill says. Before the
+   first publication, offer its audit too.
+2. **Data of people:** if the product uses it, follow "Before publishing" of the `compliance` skill, and tell the
+   user what is missing.
+3. **Version:** follow section 3 of the `versions` skill. After the merge into `main`, continue with its
+   section 4.
+
+The initial setup does not need this list. A user who decided not to use versions skips only step 3.
+
 To move changes to the next environment, wait until the user asks. Then:
 1. Show what it includes: `git fetch`, then
    `git log --oneline origin/staging..origin/development`, with the right names.
@@ -19,3 +30,5 @@ To move changes to the next environment, wait until the user asks. Then:
      transition in that Jira project.
 4. Before `main`, confirm that the user tested it in the previous environment, and say
    how to go back.
+5. If the changes include a migration of the database, read `references/migrations.md` of the
+   `database` skill before you ask for the merge.

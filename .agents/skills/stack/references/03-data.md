@@ -31,18 +31,21 @@ Skip it if the product has no accounts.
 
 | Level | Recommend | Why |
 |---|---|---|
-| Beginner, one company or personal accounts | Supabase Auth | It comes with the database and needs the least configuration |
-| Beginner, several companies | Better Auth | Its organization plugin already includes the companies, their members, and their roles |
-| Intermediate, advanced | Better Auth | A TypeScript library that keeps the accounts in the project's own database |
+| Beginner | Supabase Auth | It comes with the database and needs the least configuration |
+| Intermediate, advanced | Better Auth | A TypeScript library that keeps the accounts under the control of the project, in their own database, apart from the application |
 
 - Supabase Auth needs a Supabase project. If a beginner chose another database, recommend
   Better Auth. If Better Auth does not work with the chosen backend, look for a maintained
   library that does.
+- Tell the user where the accounts are kept. Supabase Auth uses the same database of the
+  application, in a separate part that its API does not show. Better Auth uses another database with
+  its own password, as the `database` skill says.
 - Read "How people get access" and "Roles" in `PROJECT.md`, and tell the user what they need:
-  - Internal use: turn off the public sign-up. People enter by invitation or with the email of
-    the company.
-  - Roles: with Better Auth, its admin plugin, or its organization plugin for several
-    companies. With Supabase Auth, a table of roles that the server and the database check.
+  - Internal use: turn off the public sign-up. People enter with the account of the company (SSO),
+    or by invitation. The `authentication` skill explains how, when its task starts.
+  - Roles and companies: tables in the database of the application, as the `database` skill says.
+    The server and the database check them. Do not use the admin or organization plugins of
+    Better Auth for them, because the rules of the application could not read them.
   - External license: people still sign in here. The server checks the license after that.
 - The server checks the role in every action. Hiding a button is not enough.
 - Last option: build it from scratch. Say that it can need a lot of unnecessary
@@ -106,7 +109,19 @@ or images often?" Skip the question if there is no frontend.
   need a paid plan, and never to keep personal or secret data there.
 - Other options: another one.
 
+## 8. Database client: a program to see the data
+Skip it if there is no database.
+
+| Case | Recommend | Why |
+|---|---|---|
+| Supabase | Supabase Studio | It is already included, on the computer and in the cloud |
+| Another database, with Drizzle | Drizzle Studio | It opens in the browser, without installing a program |
+| Any other case | DBeaver Community | It is free, and works with almost any database |
+
+- Other options: another one, or none for now.
+
 Official pages:
+- https://dbeaver.io/ and https://orm.drizzle.team/docs/drizzle-kit-studio
 - https://supabase.com/docs
 - https://orm.drizzle.team/docs/overview and https://docs.nestjs.com/data/drizzle
 - https://supabase.com/docs/guides/database/drizzle

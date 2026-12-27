@@ -18,6 +18,10 @@ What was decided while building, and why an answer changed, is in `docs/DECISION
 | How people get access | [TO FILL] |
 | Several companies with separate data | [TO FILL] |
 | Roles | [TO FILL] |
+| Countries | [TO FILL] |
+| Sensitive data | [TO FILL] |
+| Minors | [TO FILL] |
+| Regulated industry | [TO FILL] |
 
 ## Language
 
@@ -55,6 +59,7 @@ stack". To install the base, say "install stack". The rest is installed when a t
 | Internationalization | [TO FILL] | [TO FILL] |
 | Database | [TO FILL] | [TO FILL] |
 | Data access | [TO FILL] | [TO FILL] |
+| Database client | [TO FILL] | [TO FILL] |
 | Authentication | [TO FILL] | [TO FILL] |
 | File storage | [TO FILL] | [TO FILL] |
 | Backend cache | [TO FILL] | [TO FILL] |

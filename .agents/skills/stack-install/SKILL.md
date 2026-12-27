@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands. The current guides need Node.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Stack installation
@@ -24,6 +24,7 @@ external service.
 |---|---|
 | Frontend, UI library, backend, frontend cache, internationalization | Base |
 | Local environment, with the local database, and data access | Base, if the project uses them |
+| Database client | Base, if the project uses one. If it is a program for the computer, ask before installing it |
 | Tests | Base: the tool and its configuration, without tests of features |
 | Authentication, file storage, backend cache, CMS | Pending |
 | Email, payments, scheduled and background jobs, secrets manager | Pending |

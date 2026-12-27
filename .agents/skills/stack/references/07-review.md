@@ -9,7 +9,7 @@ propose a fix, and let the user decide.
 |---|---|---|
 | Supabase Auth or Supabase Storage | There is a Supabase project | Better Auth, or storage with the S3 API |
 | Vercel Cron Jobs | The app is on Vercel | The scheduled jobs of the chosen hosting, or BullMQ |
-| Several companies with Supabase Auth | It includes companies and members today. Check its documentation | Better Auth with its organization plugin |
+| Several companies, or roles | There is a database for the application, because the companies, the members, and the roles live there | Add the database |
 | Roles, a subscription, one payment, or internal use | There is authentication | Better Auth, or Supabase Auth |
 | An external license | It is checked on the server, and "How people get access" says what happens if the API fails | Ask only what is missing |
 | Stripe or Polar | It is available in the country of the business | The other one, or a local option |

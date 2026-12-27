@@ -18,9 +18,14 @@ memory. Open its `references/` files only when that file says so.
 | Using Git, making commits, or checking the Git setup | `.agents/skills/git/SKILL.md` |
 | Starting any task that changes files, before writing code. Also when a decision is made or changed, when a task is finished, or when the user asks what was done or why | `.agents/skills/tracking/SKILL.md` |
 | Starting a change, or using tasks, branches, pushes, pull requests, or merges. Also before starting the server of the application | `.agents/skills/workflow/SKILL.md` |
+| Moving changes to `main`, or choosing the number of a version. Also when the user says "publish version", in any language, or asks what changed between versions | `.agents/skills/versions/SKILL.md` |
 | Using Docker, Docker Compose, or Supabase on the computer. Also before starting, changing, or removing a local service, such as a database | `.agents/skills/docker/SKILL.md` |
+| Creating or changing a table, a field, an index, a permission, or a migration. Also before changing or deleting data, or when the user wants to see the database | `.agents/skills/database/SKILL.md` |
 | Adding, changing, checking, or removing a password, key, token, or environment variable, or using a `.env` file. Also when a secret appears in the chat, the code, or Git | `.agents/skills/secrets/SKILL.md` |
+| Building, changing, reviewing, or fixing how people sign up, sign in, recover access, or close their account, only when the user asks. It includes social buttons, passkeys, the second factor, SSO, and sessions | `.agents/skills/authentication/SKILL.md` |
+| Planning or building something that shows what people write, receives data, reads or changes private data, adds an endpoint, uploads files, sends messages, uses AI in the product, or adds a dependency. Also when a vulnerability is found, or the user says "security audit", in any language | `.agents/skills/security/SKILL.md` |
 | Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
+| Collecting, showing, sharing, tracking, keeping, or deleting data of people. Also before using their real data or publishing, when the user asks about a law or a certification, or needs a legal document | `.agents/skills/compliance/SKILL.md` |
 | Choosing or changing a technology, how people get access, or the roles. Also when the user says "update stack", in any language | `.agents/skills/stack/SKILL.md` |
 | Installing a technology of the stack, or continuing an installation. Also when the user says "install stack", in any language | `.agents/skills/stack-install/SKILL.md` |
 | Showing the summary of the project, the state of the setup, or how much it will cost | `.agents/skills/project-summary/SKILL.md` |

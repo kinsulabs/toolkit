@@ -87,6 +87,7 @@ Steps: `setup/computer.md`
 - [ ] GitHub CLI logged in
 - [ ] SSH access to GitHub
 - [ ] Node.js 22.12 or later
+- [ ] npm 11.10 or later
 
 ### Project
 Steps: `setup/project.md`

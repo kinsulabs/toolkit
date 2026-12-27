@@ -20,7 +20,7 @@ They can choose more than one.
 
 | Answer | Then ask |
 |---|---|
-| **Internal use.** It is not sold | Who can enter: only invited people, or anyone with an email of the company. There is no public sign-up and no payment |
+| **Internal use.** It is not sold | If the company already has accounts in Microsoft 365, Google Workspace, Okta, or a similar service. If it does, recommend entering with that account (SSO). If not, people enter by invitation. There is no public sign-up and no payment |
 | **Free and open.** It is not sold | If people need an account |
 | **Subscription.** They pay every month or year | Nothing here. Block 5 decides how to charge |
 | **One payment.** They pay once | Nothing here. Block 5 decides how to charge |
@@ -38,7 +38,8 @@ Do not ask for prices, plans, or a budget.
 Tell the user that the license is always checked on the server, never only in the browser. Its
 key is a secret: do not ask for it.
 
-Save the answer in "How people get access", such as "Subscription, public sign-up" or
+Save the answer in "How people get access", such as "Subscription, public sign-up",
+"Internal use, with the Microsoft account of the company", or
 "External license from <system>, one for each company, 24 hours without the API".
 
 ## 3. Will several companies use it, each one with its own separate data?
@@ -61,6 +62,23 @@ only a few, because each role is one more thing to build and check:
 
 Save each role with what it can do, such as "Admin: manages people and settings. Member: uses
 the product". If there are no roles, save "All users have the same access".
+
+## Before the path: where the users are, and which data they give
+Ask these four together, in every web application. They decide which rules the product must follow.
+Do not search for any law now: the `compliance` skill does it when a task needs data of people.
+
+1. **In which countries will the people who use it live, and where is the business registered?** If
+   they do not know, ask where they will offer it first.
+2. **Will it have sensitive data?** Such as health, bank accounts, religion, sexual life, ID documents,
+   or the face or voice to recognize a person.
+3. **Can people under 18 use it?**
+4. **Is it for an industry with its own rules?** Such as health, finance, insurance, education, or the
+   government.
+
+Save them in "Countries", "Sensitive data", "Minors", and "Regulated industry" of the "Product"
+table, such as "Users: Colombia and Mexico. Business: Colombia". If the answer to the second or the
+third is yes, or the industry is health or finance, say once that a specialist must review the
+product before it uses real data, and continue.
 
 ## 5. Quick or detailed?
 - **Quick (recommended):** you answer a few questions about the product, and I propose a

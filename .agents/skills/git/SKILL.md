@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. commitlint needs Node.js 22.12 or later. Works on Windows, macOS, Linux, and WSL.
 metadata:
   author: KinsuLabs
-  version: "2.3"
+  version: "2.4"
 ---
 
 # Git and GitHub rules
@@ -71,7 +71,8 @@ rewrite its rules here. This skill also works without them.
 |---|---|---|
 | Running commands, installing tools, asking for confirmation, secrets | `terminal` | Ask before installing or changing anything, and never ask for passwords or tokens in the chat |
 | Language of commit messages | `language` | Follow `AGENTS.md` or an equivalent file, then the language of recent commits |
-| Branches, pushes, merges, pull requests, releases | `workflow` | Ask the user how they want to do it. Do not invent a flow |
+| Branches, pushes, merges, pull requests | `workflow` | Ask the user how they want to do it. Do not invent a flow |
+| Version numbers, tags, and GitHub Releases | `versions` | Ask before creating a tag. Never move or delete one that was uploaded |
 
 ## 1. Quick check
 Run the checks in order from the root of the project. They change nothing.

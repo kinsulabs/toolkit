@@ -4,7 +4,7 @@ description: Shows the user a complete summary of the project, with what they ar
 license: MIT
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Project summary
@@ -68,7 +68,7 @@ One table for each category, only with the parts that the project uses:
 | Category | Parts of the "Stack" table |
 |---|---|
 | **Application** | Frontend, UI library, backend, frontend cache, internationalization |
-| **Data** | Database, data access, authentication, file storage, backend cache, CMS |
+| **Data** | Database, data access, database client, authentication, file storage, backend cache, CMS |
 | **Hosting** | Local environment, app hosting, database hosting, cache and queue hosting, reverse proxy and SSL, domain protection |
 | **Services** | Email, payments, scheduled and background jobs, secrets |
 | **Quality and operations** | Tests, logs and monitoring, frontend error tracking, backups |
@@ -90,8 +90,8 @@ The estimate of `references/costs.md`.
   that the project is ready and that the user decides what to build first.
 - Never propose a module, such as authentication, and never ask the user to create an account in a
   service of the stack.
-- The phrases they can use: "continue the onboarding", "update stack", "install stack", and
-  "project summary".
+- The phrases they can use: "continue the onboarding", "update stack", "install stack",
+  "security audit", "publish version", "update toolkit", and "project summary".
 
 ## After you show it
 Offer once to save it in `docs/project-summary.md`, so the team can read it. If they accept,

@@ -50,6 +50,8 @@ accept it. Join the rows that apply:
 
 - Vercel Pro does not back up the database, because Vercel no longer has its own. The copy
   always depends on the place where the database lives.
+- With data of people, no copy is kept for more than 35 days, unless a law asks for it, so the
+  deleted data also disappears from the copies. `compliance` explains it.
 - If they reject the plan, save "None for now" and say what they could lose.
 
 Official pages:

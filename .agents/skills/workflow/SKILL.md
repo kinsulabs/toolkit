@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.4"
+  version: "2.5"
 ---
 
 # Workflow rules
@@ -46,6 +46,7 @@ but not merge. Show the change, ask, and wait for the answer.
 | Topic | Skill | If you cannot find it |
 |---|---|---|
 | Plan mode, questions, text of the task, records, and the final message | `tracking` | Show a short plan and wait for a yes before writing code |
+| Number of the version, list of changes, tag, and GitHub Release | `versions` | Ask the user which number to use before moving changes to `main` |
 | Commits, authorization to delete, Git and GitHub setup | `git` | One purpose per commit, and ask before anything that loses work |
 | Running commands and installing tools | `terminal` | Ask before installing or changing anything |
 | Language of tasks, branches, commits, and pull requests | `language` | Follow the language of the recent ones |
@@ -82,15 +83,15 @@ Name them `<type>/<task>-<short-description>`:
 - Type: the same six as the commits: `feat`, `fix`, `refactor`, `docs`, `test`, and
   `chore`. Choose it for the purpose of the whole branch.
 - Description: two to five words that say what the branch is for, in lowercase, with
-  letters, numbers, and single hyphens.
+  letters, numbers, and single hyphens. A version keeps its dots, as in `chore/release-1.5.0`.
 - One branch has one task. If the work has two purposes, propose two tasks.
 - Never delete a work branch, and do not offer it, even after its merge. Delete one only
   if the user asks for it.
 
 ## 2. The task
 Do this before you create the branch. Questions, work that changes no files, and the setup
-of the project in `setup/` do not need a task. Neither does updating the toolkit. Installing the
-stack does need one.
+of the project in `setup/` do not need a task. Neither does updating the toolkit or
+preparing a version. Installing the stack does need one.
 
 First, `tracking` prepares the plan with the user. Ask the question of step 1 there, with the
 others, and create the task only after their yes.

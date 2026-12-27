@@ -33,6 +33,8 @@ not run. Change the state with the connector, or ask the user to do it.
 7. Do not delete the work branch, and do not keep working on it.
 
 ## From `development` to `staging` or `main`
+Prepare the version first, as `references/environments.md` says. The tag stays on the computer.
+
 Only when the user asks. Show what it includes with `git log --oneline main..development`,
 confirm that they tested it, and wait for a clear yes after that. Then keep the same commits:
 ```

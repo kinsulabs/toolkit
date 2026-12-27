@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Tracking rules
@@ -38,11 +38,13 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
 |---|---|---|---|
 | New module, improvement, bug, or maintenance | Yes | Yes | Yes |
 | Urgent fix | Yes, with a short plan | Yes, written after the correction | Yes |
+| Correcting what a "security audit" of `security` found | No. The audit changes no files, shows its list, and waits for a yes | Yes, one for all of them, as a bug | Yes |
 | Minimal change | No | No | Yes |
 | Installing a technology with `stack-install` | No. That skill shows its own plan and waits for a yes | Yes, as maintenance | Yes |
 | Updating the toolkit with `toolkit-update` | No. That skill shows its own list and waits for a yes | No | Yes |
 | The onboarding, questions, and work that changes no files | No | No | No |
 | Changing an answer of `PROJECT.md` with `stack` or `project-setup`, or saving the project summary | No. Those skills ask and show the change | No | No. If an answer changed, write the decision |
+| Preparing and publishing a version with `versions` | No. That skill shows the number and the list, and waits for a yes | No | No. The tasks are already recorded |
 | Moving finished changes between branches, such as `development` to `main`, or `chore/sync-main` | No. It needs the yes of `workflow` | No | No. The tasks are already recorded |
 
 **A minimal change** has one clear result and stays where it is made: nothing else has to change
@@ -70,6 +72,8 @@ If the change goes against a decision in `docs/DECISIONS.md`, ask first.
 | Maintenance | The person who uses the application notices no change: dependencies, configuration, cleaning code, installing a tool | `assets/maintenance.md` |
 
 If a request has two types or two purposes, propose two tasks.
+The problems of security that the review of `security` finds are the exception: they are corrected in the
+same task, each one in its own commit.
 
 ## 1. Plan mode
 Do not write code, and do not create the issue or the branch, until the user approves the plan.
@@ -122,6 +126,8 @@ Fill the opening part of the template, and show it in the chat.
 - **Criteria:** each one is something you or the user can check, with yes or no.
 - **Tests:** if "Tests" in `PROJECT.md` names a tool, always add this criterion: "The tests pass,
   including the new ones of this task". If that tool is not installed yet, say so and ask.
+- **Security:** if the task touches something in section 2 of `security`, add the criteria of the references
+  that apply.
 - **Model:** end with the model you recommend to build, the reason in one line, and how to change
   it. Follow `references/plan-mode.md`. The user decides, so do not wait for the change.
 
@@ -198,7 +204,8 @@ later work. A detail that anyone can see in the code is not one. Write it in its
 
 ## 7. Finish the task
 A task is finished when it meets the criteria, the checks of the project pass, and it is ready for the
-user to review. Not before. Then, in the branch:
+user to review. Not before. If the task has criteria of security, first do the review of `security`, and
+correct everything it finds. Then, in the branch:
 
 1. **Update the branch** from its starting branch, as `workflow` says, so the records are the last thing you
    write.
@@ -260,6 +267,8 @@ works for one hour.
    find out who has one.
 
 - **What I checked:** 14 tests, the types, and the build
+- **Security:** I reviewed the access, the limits, and the injected scripts. I corrected one link that accepted
+  any address. To review it again, open a new conversation and write "security audit"
 - **Not checked:** how the email looks in Outlook
 - **Decisions:** D-12-1, the link expires after one hour. Partial: the text of the email is missing
 - **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md` and P-12
@@ -270,6 +279,10 @@ Does it work for you? If it does, can I merge <link to the pull request> into `d
 - Include every scenario that changes for the user: the normal case, the errors, the limits, and each
   role, if there are roles. For a bug, start with the steps that caused it.
 - Group the files if there are many.
+- **If the task changed the database,** add the part "Database" after "How it works", with a table: each
+  table or field, what changed, and what it is for. Below it, say the file of the migration, in which
+  databases it is already applied and in which it is missing, how many existing records changed, if there is
+  a backup, and how to go back. If nothing changed in the database, leave this part out.
 - The last question follows `workflow` and `PROJECT.md`. If a push or a pull request needs a yes, ask for that one
   first. If someone else approves, say who. Without GitHub, follow `references/without-github.md` of
   `workflow`.
