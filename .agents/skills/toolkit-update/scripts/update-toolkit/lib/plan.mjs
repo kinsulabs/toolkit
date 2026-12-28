@@ -29,7 +29,7 @@ export const ACTION = {
 };
 
 /** The IDs with which each file was published, the newest first. */
-function publishedIds(versions) {
+export function publishedIds(versions) {
   const published = new Map();
   for (const { files } of versions) {
     for (const [path, { id }] of files) {
@@ -41,7 +41,7 @@ function publishedIds(versions) {
 }
 
 /** Reads the user's files with LF, because Windows can save the same text with other line endings. */
-function normalizeIds(project, published) {
+export function normalizeIds(project, published) {
   const shared = [...project.files].filter(([path]) => published.has(path));
   const isUnknown = ([path, { id, isLink }]) => !isLink && !published.get(path).has(id);
   const contents = readBlobs(project.dir, shared.filter(isUnknown).map(([, { id }]) => id));
@@ -67,7 +67,7 @@ function findInstalled(toolkit, project, ids) {
 const toText = (content) => content.toString('utf8').replaceAll('\r\n', '\n');
 
 /** The published text that is most similar to the one of the user. */
-function closestId(project, path, candidates) {
+export function closestId(project, path, candidates) {
   const ownId = project.files.get(path).id;
   const ids = [...new Set(candidates.map(({ files }) => files.get(path)?.id).filter(Boolean))];
   if (ids.length <= 1) return ids[0];
@@ -88,7 +88,7 @@ function isInDeletedFolder(path, installed, project) {
 }
 
 /** Writing through a link would change another file, inside or outside the project. */
-function goesThroughLink(dir, path) {
+export function goesThroughLink(dir, path) {
   const parts = path.split('/');
   return parts.some((_, index) => {
     const stat = lstatSync(join(dir, ...parts.slice(0, index + 1)), { throwIfNoEntry: false });
@@ -96,7 +96,7 @@ function goesThroughLink(dir, path) {
   });
 }
 
-function isOnDisk(dir, path) {
+export function isOnDisk(dir, path) {
   return lstatSync(join(dir, path), { throwIfNoEntry: false }) !== undefined;
 }
 
@@ -177,7 +177,7 @@ export function createPlan(project, toolkit) {
 }
 
 /** The entries of the list of versions that the project does not have yet. */
-function newEntries(text, installedNumber) {
+export function newEntries(text, installedNumber) {
   return text.split(/^(?=## )/m).slice(1)
     .reduce((state, entry) => {
       if (state.done || entry.startsWith(`## ${installedNumber} `)) return { ...state, done: true };

@@ -39,9 +39,14 @@ function problemOf(project, { path, action, content }) {
   return null;
 }
 
-export function verifyPlan(project, { items, to }) {
-  const problems = items.map((item) => [item.path, problemOf(project, item)])
+/** The files that are not as the plan says. */
+export function findProblems(project, items) {
+  return items.map((item) => [item.path, problemOf(project, item)])
     .filter(([, problem]) => problem).map(([path, problem]) => `${path}: ${problem}`);
+}
+
+export function verifyPlan(project, { items, to }) {
+  const problems = findProblems(project, items);
 
   if (project.files.has(ANSWERS_FILE)) {
     const path = join(project.dir, ANSWERS_FILE);

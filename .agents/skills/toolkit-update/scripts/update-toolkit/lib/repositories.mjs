@@ -17,11 +17,11 @@ export function git(dir, ...args) {
   return runGit(dir, args);
 }
 
-function gitText(dir, ...args) {
+export function gitText(dir, ...args) {
   return git(dir, ...args).toString('utf8').trim();
 }
 
-function tryGitText(dir, ...args) {
+export function tryGitText(dir, ...args) {
   try {
     return gitText(dir, ...args);
   } catch {
@@ -61,7 +61,7 @@ export function readBlob(dir, id) {
 }
 
 /** Every published version, the newest first, with all its files. */
-function publishedVersions(dir, commit) {
+export function publishedVersions(dir, commit) {
   const log = git(dir, 'log', '--first-parent', '-m', '--reverse', '--root', '--raw', '-z', '--no-abbrev', '--no-renames',
     '--format=commit %H', commit).toString('utf8').split('\0');
   const versions = [];
@@ -94,21 +94,22 @@ function versionIn(dir, files) {
   return file ? firstVersion(readBlob(dir, file.id).toString('utf8')) : null;
 }
 
-function firstVersion(text) {
+export function firstVersion(text) {
   return text.match(/^## (\d+\.\d+\.\d+)\b/m)?.[1] ?? null;
 }
 
 export function openProject(dir) {
   const top = tryGitText(dir, 'rev-parse', '--show-toplevel');
-  if (top === null) throw new UserError('This folder does not use Git. The update needs it to be able to go back.');
+  if (top === null) throw new UserError('This folder does not use Git. It is needed to be able to go back.');
   if (tryGitText(dir, 'rev-parse', '--show-prefix') !== '') {
     throw new UserError(`Run it from the root of the project: ${top}`);
   }
   const commit = tryGitText(dir, 'rev-parse', '--verify', 'HEAD');
-  if (commit === null) throw new UserError('The project has no commits. Save it in Git before the update.');
+  if (commit === null) throw new UserError('The project has no commits. Save it in Git first.');
   const files = filesOf(dir, commit);
   return {
     dir,
+    commit,
     files,
     version: versionIn(dir, files),
     gitDir: gitText(dir, 'rev-parse', '--absolute-git-dir'),
@@ -143,16 +144,24 @@ export function openToolkit(scriptDir, project) {
   return { dir, versions, latest: versions[0], versionFile: VERSION_FILE };
 }
 
-/** Everything that must be true before writing, so that the last commit is always a way back. */
-export function assertReadyToWrite(project, toolkit) {
+export function assertWorkBranch(project) {
   const branch = tryGitText(project.dir, 'symbolic-ref', '--short', 'HEAD');
   if (branch === null || PROTECTED_BRANCHES.includes(branch)) {
     throw new UserError(`Nothing was written. Create a work branch first. Current branch: ${branch ?? 'none'}`);
   }
-  const copy = relative(project.dir, toolkit.dir).replaceAll('\\', '/');
-  const pending = git(project.dir, 'status', '--porcelain', '-z', '--untracked-files=all', '--', '.', `:(exclude)${copy}`)
+}
+
+/** `ignored` are the paths that do not count, such as the downloaded copy of the toolkit. */
+export function assertNoPendingChanges(project, ignored = []) {
+  const pending = git(project.dir, 'status', '--porcelain', '-z', '--untracked-files=all', '--', '.', ...ignored.map((path) => `:(exclude)${path}`))
     .toString('utf8').split('\0').filter(Boolean);
   if (pending.length > 0) {
     throw new UserError(`Nothing was written. There are changes without a commit:\n- ${pending.slice(0, 20).join('\n- ')}`);
   }
+}
+
+/** Everything that must be true before writing, so that the last commit is always a way back. */
+export function assertReadyToWrite(project, toolkit) {
+  assertWorkBranch(project);
+  assertNoPendingChanges(project, [relative(project.dir, toolkit.dir).replaceAll('\\', '/')]);
 }
