@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language, database, product, and AI agent. The SQL examples are for PostgreSQL 15 or later.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Effective date rules
@@ -95,13 +95,16 @@ Read `references/database.md` before creating the tables.
 | Of 3 sellers with their own commission | 9 | Nothing changes |
 </example>
 
-5. **After the yes, check it again.** If the numbers are not the ones that the person saw, do not apply it: show them again.
+5. **After the yes, check it again.** If the numbers or the versions are not the ones that the person saw, do not
+   apply it: show them again.
 6. **Save who, when, why, and what they chose** about the closed records.
 
 | Case | What to do |
 |---|---|
 | **A date in the future** | Save the version now. It starts alone, because each record searches its own date. Show it as "scheduled", and let them cancel it |
 | **There is already a later version** | The new one applies only until that one starts. Show it: "12% from March 1 to June 30. From July 1, the 15% that you already scheduled" |
+| **Another change already starts that day** | The new one replaces it, also if nobody made a mistake. Say it before the yes: "There is already 12% from March 1. If you continue, 15% replaces it" |
+| **It is only for some time** | Ask for the last day, and save the return to the normal value in the same change: "15% from March 1 to March 31. From April 1, 10% again" |
 | **The date is in the middle of a period** | Decide with the user: wait for the next period, use the value of the start, or divide the period. Dividing is the most difficult, so do it only if they need it |
 | **Many records** | Follow `references/recalculation.md` |
 
@@ -111,11 +114,11 @@ The screen offers both, because the person knows which one it is:
 | | The value changed | The value was wrong |
 |---|---|---|
 | Example | "We agreed 12% from March" | "I wrote 21%, and it was always 12%" |
-| Versions | Adds one | Replaces the wrong one, and keeps it marked as replaced |
+| Versions | Adds one. It replaces another only if both start the same day | Replaces the wrong one |
 | Open records | Recalculated from the date | Recalculated in all the time of that version |
 | Closed records | They stay, or an adjustment | The same. A mistake does not give permission to edit them |
 
-Never delete the wrong version. It explains why a closed record has that result.
+Never delete a version that was replaced: keep it marked. It explains why a closed record has that result.
 
 ## 6. Values that a child inherits
 A parent, such as a company, gives a value to its children, such as its branches or its members.
@@ -166,6 +169,10 @@ Never depend on the real clock. Write the cases that apply, with the settings of
 | The same adjustment is confirmed twice | Only one exists |
 | Two changes over the same closed record | The original plus its adjustments gives the last correct result |
 | A version between two that exist | It ends when the next one starts |
+| A second change with the same start, also a new value | Only the second one applies. The first one stays as replaced, and the screen said it before the yes |
+| A temporary value: the day before, its first day, its last day, and the day after | Normal, temporary, temporary, normal again |
+| The temporary value is cancelled, also when it had replaced a version of the same day | The normal one applies on all the days |
+| With `valid_to`, a new version after one that has no end | The previous one ends when the new one starts, without an error |
 | A record closes while someone changes the setting | It has one complete version, and the other person sees the new numbers |
 | No version for that date | An error, and nothing is saved |
 | The parent changes, and a child has its own value | The child does not change |

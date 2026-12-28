@@ -35,21 +35,71 @@ CREATE UNIQUE INDEX ON commission_versions (company_id, seller_id, valid_from)
 - **One table for each setting, or for a group that always changes together.** Do not create one table for all the settings with
   the value as text: the database could not check it.
 - Use `date` if the change starts with a day, and `timestamptz` if it starts at a moment. `dates` says whose day it is.
-- **A correction or a cancellation** writes `replaced_by` in the old version. It is the only field that changes. Do it
-  before adding the new version, or the index rejects it. With the dates
-  of the two changes, you can answer "which value did we have on February 25?".
-- **If the setting can end,** such as a discount of one month, add `valid_to`, the first day that it no longer applies, and
-  forbid overlaps with an exclusion constraint. Add `AND (valid_to IS NULL OR valid_to > $3)` to the two parts of the query
-  of section 2. It needs the extension `btree_gist`. In another database, check it in the transaction, with the lock of section 4:
-
-  ```sql
-  -- coalesce: an empty seller is never equal to another empty one, so the versions of the company could overlap.
-  ALTER TABLE commission_versions ADD CHECK (valid_to > valid_from), ADD EXCLUDE USING gist (
-    company_id WITH =, coalesce(seller_id, company_id) WITH =, daterange(valid_from, valid_to) WITH &&
-  ) WHERE (replaced_by IS NULL);
-  ```
-
+- **A correction or a cancellation** writes `replaced_by` in the old version, before adding the new one. The rest of the row
+  does not change. With the dates of the two changes, you can answer "which value did we have on February 25?".
 - A version can have personal data, such as a salary. Its access is the one of that data, and the audit does not copy the value.
+
+### Two changes that start the same day
+The index accepts only one version for each start, so the second change **replaces the first one, also when it is a new value and
+not a correction.** In the same transaction, with the lock of section 4, mark the first one and then add the second:
+```sql
+UPDATE commission_versions SET replaced_by = $4 -- the new change, already saved in commission_changes
+WHERE company_id = $1 AND seller_id IS NOT DISTINCT FROM $2 AND valid_from = $3 AND replaced_by IS NULL;
+
+INSERT INTO commission_versions (id, company_id, seller_id, percent, valid_from, change_id)
+VALUES ($5, $1, $2, $6, $3, $4);
+```
+- `replaced_by` does not say that the value was wrong. The `kind` of the change that replaced it says why.
+- **Before the yes, the screen says it:** "There is already a change for March 1: 12%, written by Ana on February 20. If you
+  continue, 15% replaces it. The sales that are already closed with 12% do not change". Never show the error of the index to the person.
+- **In the history,** the first one stays as "replaced", with who did it and when.
+- **If the second one is cancelled, the first one does not return alone,** because it is still marked. Say which value would apply that
+  day, and ask if the first one must return. If it must, add it again as a new version, in the same transaction.
+- If the other person saved it while this one was reading, the check after the yes finds it. Show the preview again.
+
+### A temporary value
+Use two versions of the same change: **the temporary one, and another that returns to the normal value.** It needs no other field:
+
+| Version | Starts | Value |
+|---|---|---|
+| The normal one | January 1 | 10% |
+| The temporary one | March 1 | 15% |
+| The return | April 1 | 10%, or empty if a seller follows the company again |
+
+- The screen asks for the last day, and shows the three: "15% from March 1 to March 31. From April 1, 10% again".
+- **The return has the value that would apply that day without the temporary one.** If 12% was already scheduled for March 20, the return
+  is 12%. Tell the person that the scheduled change starts inside those days, and ask which one applies until March 31.
+- To cancel it, mark both as replaced. If it had replaced other versions, such as one that started the same day, add them again in the same
+  transaction, or the normal value would be lost. They are the ones with the temporary change in `replaced_by`.
+- **If the normal value changes while the temporary one is running,** ask from when. A change from March 15 would end on April 1, with
+  the return to 10%. To make it the new normal value, it starts on April 1 and replaces the return.
+
+### A setting that can stop existing
+Add an end only if there can be days **without any value,** and that is different from zero. `valid_to` is the first day that the
+version no longer applies. Add `AND (valid_to IS NULL OR valid_to > $3)` to the two parts of the query of section 2, and forbid the
+overlaps. It needs the extension `btree_gist`. In another database, check them in the transaction, with the lock of section 4:
+```sql
+-- coalesce: an empty seller is never equal to another empty one, so the versions of the company could overlap.
+ALTER TABLE commission_versions ADD COLUMN valid_to date, ADD CHECK (valid_to > valid_from), ADD EXCLUDE USING gist (
+  company_id WITH =, coalesce(seller_id, company_id) WITH =, daterange(valid_from, valid_to) WITH &&
+) WHERE (replaced_by IS NULL);
+```
+**A version without an end collides with any later one.** So each change does this, in one transaction and in this order:
+1. **Close the previous one:** write in its `valid_to` the start of the new one. If both start the same day, mark it as replaced.
+2. **Add the new one.** If there is a later version, its `valid_to` is not after the start of that one.
+3. **If the new one is temporary, add the return** to the normal value. It starts at the `valid_to` of the temporary one, and ends
+   when the previous one ended before step 1, or never if it had no end. Without the return, those days have no value.
+
+```sql
+UPDATE commission_versions SET valid_to = '2027-03-01' WHERE id = $1; -- 10%, which had no end
+INSERT INTO commission_versions (id, company_id, percent, valid_from, valid_to, change_id) VALUES
+  ($2, $4, 15, '2027-03-01', '2027-04-01', $5), -- the temporary one
+  ($3, $4, 10, '2027-04-01', NULL, $5);         -- the return to the normal value
+```
+- Here, `valid_to` also changes in a saved version. Only a change of the setting can write it, and it saves the end that the version had
+  before in the audit of `database`.
+- To cancel the temporary one, mark it and its return as replaced, and then give the previous one the end that it had.
+  If it had replaced other versions, add them again with the same dates.
 
 ## 2. Finding the version
 The value of the seller wins. If it does not exist, or it is empty, use the one of the company:

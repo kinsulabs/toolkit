@@ -7,9 +7,9 @@ Read this when a change affects saved records, and always when they are many.
    It saves nothing.
 2. **The person confirms.** The request carries the ID of the change, the date, the value, the choice about the closed records,
    and the numbers that they saw.
-3. **In one transaction:** check the permission, take the lock of section 4 of `database.md`, and calculate the numbers again.
-   If they are different, stop and show them. If they are the same, save the change, the version, the open records, and the
-   adjustments that were approved.
+3. **In one transaction:** check the permission, take the lock of section 4 of `database.md`, and then read the versions and
+   calculate the numbers again. If something is different, stop and show it. If all is the same, save the change, its versions, the
+   open records, and the adjustments that were approved.
 4. **After saving it,** tell the people or services that need it. Never call them inside the transaction.
 
 If the same ID of the change arrives again, answer with the first result.
