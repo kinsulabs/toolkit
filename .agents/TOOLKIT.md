@@ -3,6 +3,14 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.4.1 - 2026-12-27
+Two cases of `effective-dates` that were not clear.
+- **Fixed:** two changes that start the same day. The second one replaces the first one, and you see it before you say yes.
+- **Fixed:** a temporary value, such as a discount of one month. It is saved together with the return to the normal value, and
+  cancelling it gives back the value that was there before.
+- **Fixed:** `final-audit` compares an urgent fix with `main`, where it starts, and not with `development`.
+- **Fixed:** the document of `workflow` also says that every task starts from `development`, also with `staging`.
+
 ## 1.4.0 - 2026-12-27
 One new skill, for the changes that can rewrite the past.
 - **New:** the `effective-dates` skill, for what happens to the existing records when a price, a rate, or a policy changes. You
