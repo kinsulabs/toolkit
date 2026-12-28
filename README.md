@@ -54,7 +54,7 @@ A skill is a set of instructions that your agent loads when a task calls for it.
 | **[authentication](./.agents/skills/authentication/SKILL.md)** | Builds a sign-in that is easy for your users and hard for everyone else: social buttons, passkeys, second factor, company SSO, recovery and account closing. Includes guides for Better Auth and Supabase Auth. | When you ask to build or change how people access your product | [PDF](./docs/skills/authentication.pdf) |
 | **[security](./.agents/skills/security/SKILL.md)** | Protects your product from injected scripts, access to other people's data, SMS fraud and other attacks. Reviews each change, fixes what it finds, and gives you a prompt to audit everything again. | Building something that handles data, access, files, messages or AI, or when you say "security audit" | [PDF](./docs/skills/security.pdf) |
 | **[code-quality](./.agents/skills/code-quality/SKILL.md)** | Keeps your code easy to read and change, with SOLID, DRY and clear names. Includes a ready configuration of ESLint and Prettier, so a tool checks every change. | Writing, changing or reviewing code | [PDF](./docs/skills/code-quality.pdf) |
-| **[final-audit](./.agents/skills/final-audit/SKILL.md)** | Reviews the complete work before you try it, corrects the errors it finds, and shows you in a table what it corrected and what needs you. At the end, it closes the servers and worktrees it opened, without losing work. | When a task is built, after you confirm it, after its merge, or when you say "final audit" or "final cleanup" | [PDF](./docs/skills/final-audit.pdf) |
+| **[final-audit](./.agents/skills/final-audit/SKILL.md)** | Reviews the complete work before you try it, corrects the errors it finds, and shows you in a table what it corrected and what needs you. When you say "clean project", it closes what the work left open and finds code that nothing uses any more, without losing work. | When a task is built, or when you say "final audit" or "clean project" | [PDF](./docs/skills/final-audit.pdf) |
 | **[language](./.agents/skills/language/SKILL.md)** | Keeps code, documentation and product text in the languages you choose. | Writing or translating code, commits, documents or product text | [PDF](./docs/skills/language.pdf) |
 | **[compliance](./.agents/skills/compliance/SKILL.md)** | Finds the privacy and industry rules of the countries where your users live, tells you what your product needs, and prepares drafts of the legal documents. It is not legal advice. | Using data of people, before publishing, or when a client asks for ISO 27001 or SOC 2 | [PDF](./docs/skills/compliance.pdf) |
 | **[project-setup](./.agents/skills/project-setup/SKILL.md)** | Asks what you are building, which languages you use and how you work, and saves the answers in `PROJECT.md` for the whole team. | Once at the start, or when you ask to change an answer | [PDF](./docs/skills/project-setup.pdf) |
@@ -78,6 +78,22 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 
 </details>
 
+## Commands
+
+Write any of these to your agent, in any language. They are phrases, not terminal commands.
+
+| Say | What happens |
+| :--- | :--- |
+| `continue the onboarding` | Continues the first setup where it stopped |
+| `update stack` | Chooses or changes the technologies of your project. It installs nothing |
+| `install stack` | Installs the base of the technologies you chose |
+| `project summary` | Shows what is ready, your technologies, the estimated cost and what comes next |
+| `final audit` | Reviews the work again, and corrects what it finds. If the work is already merged, it asks first |
+| `clean project` | Closes the servers, removes the finished worktrees and the temporary files, asks if you finished your `PENDING_` documents, and looks for code that nothing uses any more. It asks before deleting code or anything with unsaved work |
+| `security audit` | Looks for security problems and shows them before correcting anything. Use it in a new conversation |
+| `publish version` | Chooses the version number, writes what changed and publishes it after your yes |
+| `update toolkit` | Brings the latest version of this toolkit and keeps your answers, your rules and your code |
+
 ## Configurations
 
 | File | What it does |
@@ -87,13 +103,13 @@ The full skills live in `.agents/skills/`. The other folders contain short files
 | **[TOOLKIT.md](./.agents/TOOLKIT.md)** | Says which version of the toolkit you have and what changed in each one. |
 | **[ONBOARDING.md](./ONBOARDING.md)** | Guides your agent through the first setup, in four parts. It marks what is finished, so it can continue later where it stopped. |
 | **[setup/](./setup)** | Holds the steps for each part of that checklist, so your agent opens only the one it needs. |
-| **[docs/](./docs)** | Holds the history of your project: a plan for each task in `plans/`, the last 10 tasks in `PROGRESS.md`, the older ones in `PROGRESS_ARCHIVE.md`, and the decisions in `DECISIONS.md`. If your product uses data of people, also the privacy requirements in `COMPLIANCE.md`. |
+| **[docs/](./docs)** | Holds the history of your project: a plan for each task in `plans/`, the last 10 tasks in `PROGRESS.md`, the older ones in `PROGRESS_ARCHIVE.md`, the decisions in `DECISIONS.md`, and the steps that only you can do in `pending/`. If your product uses data of people, also the privacy requirements in `COMPLIANCE.md`. |
 | **[AGENTS.md](./AGENTS.md)** | Tells your agent which skill to read before each kind of task. `CLAUDE.md` points Claude Code to it. |
 | **[.gitignore](./.gitignore)** | Keeps secrets, dependencies and logs out of Git. Your agent proposes the entries your stack needs. |
 | **[.npmrc](./.npmrc)** | Waits 7 days before using a new version of a package, because most malicious versions are found in the first days. It needs npm 11.10 or later. |
 | **[.gitattributes](./.gitattributes)** | Gives the whole team the same line endings on Windows, macOS and Linux. |
 | **[commitlint](./commitlint.config.mjs)** and **[Husky](./.husky/commit-msg)** | Reject commit messages that do not follow Conventional Commits. |
-| **[Claude Code permissions](./.claude/settings.json)** | Block reading `.env` files, keys and secrets. Ask before force pushes, merges, publishing, deletions, commands that discard work, and changes to the files that guide your agent. |
+| **[Claude Code permissions](./.claude/settings.json)** | Block reading `.env` files, keys and secrets. Ask before starting a subagent, force pushes, merges, publishing, deletions, commands that discard work, and changes to the files that guide your agent. |
 
 > [!NOTE]
 > The Claude Code permissions reduce accidents. They are not a complete security boundary, because the same action can be written as a different command.
