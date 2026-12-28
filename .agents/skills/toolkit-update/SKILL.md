@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later, Node.js 22.12 or later, and internet access to GitHub. Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Toolkit update
@@ -13,7 +13,7 @@ metadata:
 Goal: bring the project to the latest version of the toolkit without losing anything of the user.
 
 ```
-get the new version -> check -> user's yes -> branch -> apply -> decide -> verify -> commit
+get the new version -> check -> user's yes -> branch -> apply -> decide -> verify -> commit -> Gold Weights, if it is there
 ```
 
 **The script does the work, and you guide.** It compares the files, so do not read or compare them
@@ -30,6 +30,7 @@ updated together, because its skills mention each other.
 | A file of the toolkit that the user changed, such as `AGENTS.md`, `PROJECT.md`, `ONBOARDING.md`, `package.json`, or a skill | Combines both. The answers and the marks stay. If both changed the same part, it asks for a decision |
 | `RULES.md`, `README.md`, `LICENSE`, and the records of `docs/`, when the user changed them | Leaves them as they are |
 | A file or a folder of the toolkit that the user deleted | Does not add it again |
+| The premium skills of Gold Weights, if the project has them | Never opens them. Section 7 updates them |
 | Everything else: the code, `.env`, the plans, and the user's own skills | Never opens it |
 
 ## 1. Get the new version
@@ -58,7 +59,8 @@ node .worktrees/toolkit/.agents/skills/toolkit-update/scripts/update-toolkit/upd
 It is a script of the toolkit, from the official repository, so you do not need to read its code
 first. It changes nothing.
 
-- **If it is up to date,** say so in one line with the version, remove the copy as step 6 says, and stop.
+- **If it is up to date,** say so in one line with the version, and remove the copy as step 6 says. Then go to section 7 if
+  the project has Gold Weights. If it does not, stop.
 - **If it stops,** tell the user its message in simple words. Do not look for another way to update.
 - **If there is something new,** send one short message in the user's language, and wait for a clear yes:
 
@@ -120,7 +122,8 @@ still has everything as it was.
    message. Both are the exception to what `tracking` asks for.
 3. Remove the copy: `git worktree remove .worktrees/toolkit`. It is only the download, so it does
    not need a yes. If Git refuses, do not force it: say so.
-4. Send one message, and continue as `workflow` says for the push, the pull request, or the merge:
+4. If the project has Gold Weights, do section 7 now, before the message.
+5. Send one message, and continue as `workflow` says for the push, the pull request, or the merge:
 
 <example>
 **The toolkit is in version 3.4.0,** in the branch `chore/update-toolkit-3.4.0`. Your project works the same as before.
@@ -134,6 +137,16 @@ Can I upload the branch and open the pull request?
 
 **To go back:** before the merge, stay in the starting branch. After the merge, revert that commit with
 `git revert`, which needs a yes because it can delete files.
+
+## 7. Update Gold Weights
+Only if `.agents/GOLD-WEIGHTS.md` exists. The free part must be in its commit first, so that a problem here never affects it.
+
+1. Follow the `gold-weights` skill from step 3 of its section 1, in the branch of this update. If the free part was up to date, there is
+   no branch yet: it says how to create it.
+2. It shows its own list, and needs its own yes. It makes its own commit, with its own entry in `docs/PROGRESS.md`.
+3. **If it stops,** such as without access or without connection, the update of the toolkit is still good. Nothing premium changes or is
+   deleted. Say it in one line of the final message, with the next step that the script gives.
+4. Send only one final message for both parts.
 
 ## When you cannot ask
 In an automatic review, or as a subagent, run only `check` and give its result. Do not apply it.
