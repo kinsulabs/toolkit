@@ -3,6 +3,35 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.7.0 - 2026-12-28
+Four new skills: tests, errors, speed, and logs. And an agent that builds only what is needed.
+- **New:** the `tests` skill. Each feature has a test that uses it as a person does, tests that fail only sometimes are not accepted, and you
+  see in a table what each test file proves. The plan of the task keeps the same table.
+- **New:** the `debug` skill. The agent looks for where an error really starts, shows you its path and the proof, and corrects nothing
+  until you say yes. It asks you for the console or a screenshot, and does not open your page.
+- **New:** the `performance` skill. It measures each change and shows you the numbers, always divides the lists in pages, sets the
+  size and type of every file, converts the images, and says when a cache helps. You can give it your Lighthouse report.
+- **New:** the `logging` skill. Every request leaves a trace that can be followed from start to end, with more detail in development and
+  less in production. When something fails, the user sees a short number, such as `7F3A-92C1`, and support finds the request with it.
+- **New:** in `setup/templates/`, `nightly.yml` runs everything each night in several browsers, and `smoke.yml` checks that the product is alive after
+  publishing it.
+- **Changed:** the agent does not open a browser to check the page any more. It checks what it can from the terminal, and tells you
+  what to open and what you should see. The browser tests run only when you authorize them.
+- **Changed:** `code-quality` stops over-engineering: if one or two lines solve it, the agent writes one or two lines. It never
+  leaves out validation, permissions, or errors.
+- **Changed:** when you try a task and something fails, the agent shows you the cause before it corrects it.
+- **Changed:** your yes to run the tests covers one run. After a later change, the agent asks again, or lets the pull request run them.
+- **Changed:** the pull requests to `development` also run the critical E2E tests, and the ones to `staging` or `main` run all of them.
+- **Changed:** format and lint can be checked before each commit. Never the tests.
+- **Changed:** the final message says how fast the work is, and what was not measured.
+- **After updating:** do not change the code of the project during the update. Tell the user which of these cases it has, and propose
+  a separate task:
+  - **It already has tests.** Offer to add the rules of `eslint.tests.mjs`, and show how many tests can fail only sometimes.
+  - **It uses `checks.yml` or `cache.yml`.** Compare them with the new templates, and show what is different.
+  - **It has lists without pages, uploads without a limit, or a cache.** Paginating an API that others use can break them.
+  - **It already has a logger.** Do not replace it. Say what is missing, and let the user decide. If it has none, it arrives with
+    the next task of the server, inside its plan.
+
 ## 1.6.0 - 2026-12-28
 One new phrase, for the members of Gold Weights.
 - **New:** say "add gold weights" to add the paid skills of KinsuLabs to your project. It uses the GitHub session that you already have, shows
