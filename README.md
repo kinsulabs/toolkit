@@ -62,6 +62,7 @@ A skill is a set of instructions that your agent loads when a task calls for it.
 | **[stack-install](./.agents/skills/stack-install/SKILL.md)** | Installs the base of your project, one technology at a time, and explains each option before running it. Ends with one message: what changed, how to try it, and a list of the pending setup that it can turn into issues. Tested guides for Next.js and shadcn/ui, with more to come. | When you say "install stack" | [PDF](./docs/skills/stack-install.pdf) |
 | **[project-summary](./.agents/skills/project-summary/SKILL.md)** | Shows your whole project in one place: what is ready, your technologies by category, the estimated cost for 10 to 10,000 users and what comes next. | At the end of the setup, or when you say "project summary" | [PDF](./docs/skills/project-summary.pdf) |
 | **[toolkit-update](./.agents/skills/toolkit-update/SKILL.md)** | Brings the latest version of this toolkit to your project. A script replaces what you did not change and keeps your answers, your rules and your code. | When you say "update toolkit" | [PDF](./docs/skills/toolkit-update.pdf) |
+| **[gold-weights](./.agents/skills/gold-weights/SKILL.md)** | Adds the paid skills of KinsuLabs if your GitHub account has access to them. Never asks for a token, never replaces a skill of yours, and stops if your project is public. | When you say "add gold weights" | [PDF](./docs/skills/gold-weights.pdf) |
 
 <details>
 <summary><strong>Where each tool finds the skills</strong></summary>
@@ -92,7 +93,8 @@ Write any of these to your agent, in any language. They are phrases, not termina
 | `clean project` | Closes the servers, removes the finished worktrees and the temporary files, asks if you finished your `PENDING_` documents, and looks for code that nothing uses any more. It asks before deleting code or anything with unsaved work |
 | `security audit` | Looks for security problems and shows them before correcting anything. Use it in a new conversation |
 | `publish version` | Chooses the version number, writes what changed and publishes it after your yes |
-| `update toolkit` | Brings the latest version of this toolkit and keeps your answers, your rules and your code |
+| `update toolkit` | Brings the latest version of this toolkit and keeps your answers, your rules and your code. It also updates Gold Weights, if you have it |
+| `add gold weights` | Adds Gold Weights, the paid skills of KinsuLabs, to a private project. It needs access to them |
 
 ## Configurations
 
