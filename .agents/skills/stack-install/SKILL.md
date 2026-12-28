@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands. The current guides need Node.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Stack installation
@@ -26,10 +26,10 @@ external service.
 | Local environment, with the local database, and data access | Base, if the project uses them |
 | Database client | Base, if the project uses one. If it is a program for the computer, ask before installing it |
 | Linter and formatter. They have no row in `PROJECT.md` | Base, in projects with JavaScript or TypeScript |
-| Tests | Base: the tool and its configuration, without tests of features and without a Git hook that runs them. To check it, ask for its version. Leave the criterion of the tests out of the plan of this installation |
+| Tests | Base: the tool and its configuration, with `references/setup-and-github.md` of `tests` as the guide, without tests of features and without a Git hook that runs them. To check it, ask for its version. Leave the criterion of the tests out of the plan of this installation |
 | Authentication, file storage, backend cache, CMS | Pending |
 | Email, payments, scheduled and background jobs, secrets manager | Pending |
-| Logs and monitoring, frontend error tracking | Pending |
+| Logs and monitoring, frontend error tracking | Pending. It is the service that receives the logs. The logger of the project needs no account, and arrives with the first task of the server, as `logging` says |
 | App, database, cache, and queue hosting, reverse proxy, domain protection, backups | Pending, for when the project is published |
 
 - **Pending parts:** do not install them, do not ask about them, and do not send the user to create
@@ -235,7 +235,7 @@ from memory. Group them, and do not list hundreds.
 - **Files:** 21 new. `package.json`, `.gitignore`, and `AGENTS.md` changed
 - **In your computer:** no new programs. Two small preference files: `<path>` and `<path>`
 - **What I checked:** the build, the types, and the page, which answers at `localhost:3000`
-- **Not checked:** how it looks on a phone
+- **Not checked:** how it looks, on the computer and on a phone
 
 **Try it yourself**
 1. In the terminal, in the folder of the project, run `npm run dev`.

@@ -114,7 +114,7 @@ The installer refuses a folder with files, and it is right. Create it in a tempo
 | `npm run build` | It ends with the list of routes |
 | `npx --no -- tsc --noEmit` | No errors. Run it after the build, in the folder of the application |
 | `npm run lint` | No errors. Skip it if the user chose no linter |
-| Start the server as `workflow` says, open the address, and stop it | It answers with code 200 |
+| Start the server as `workflow` says, request the address from the terminal, such as with `curl`, and stop it | It answers with code 200 |
 | `git diff AGENTS.md` | Only the blocks of Next.js are new, at the end. The rest is the same |
 
 Next.js also adds a block about upgrades. It only shows a reminder when there is a security

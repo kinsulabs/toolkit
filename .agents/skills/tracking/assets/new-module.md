@@ -48,8 +48,17 @@ the issue. Remove the comments and the instructions in brackets. -->
 ## Which decisions did we make?
 [The IDs of `docs/DECISIONS.md`, with one line each, or "none"]
 
+## Which tests cover it?
+| Test file | Type | What it proves | Result |
+|---|---|---|---|
+
+[One row for each file, with its final result, as section 7 of `tests` says. Below, what has no test and why. Without a test tool, write "none"]
+
 ## What did the final audit find?
 [How many findings it corrected, and what stays pending and why, or "nothing"]
+
+## How fast is it?
+[The table of `performance`, with what was not measured and why. Remove this part if the task did not need it]
 
 ## What is the ID of the progress?
 [P-12]

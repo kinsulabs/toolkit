@@ -95,9 +95,31 @@ DRY is about knowledge, not about lines that look alike.
 - Take the types from their source, such as the validation or the database, instead of writing them again.
 
 ## Simplicity
-- Do not build for a future that nobody asked for. Easy to change is better than prepared for everything.
-- Prefer the clear version to the short or clever one. Optimize only what you measured.
-- Before you add a library, check if the language, the framework, or an installed library already does it.
+Over-engineering is code that is more generic than it has to be, or that does something nobody needs today. Before you
+write, go down this list, and stop at the first answer that is enough:
+
+1. **Does it have to exist?** If the plan does not ask for it, and nothing fails without it, do not write it.
+2. **Does the project already do it?** Use it, in the same way.
+3. **Does the language, the framework, or an installed library do it?** Use that.
+4. **Do one or two lines solve it?** Write them in the place that needs them.
+5. **Only then,** create a function, a file, or a layer, with the tables above. A new library is the last option.
+
+| The task | Too much | Enough |
+|---|---|---|
+| Remove the repeated values of a list | A new library, or a class `ListCleaner` | `[...new Set(tags)]` |
+| Show "No name" when the name is missing | A file of settings and a function with options | `name ?? 'No name'` |
+| Send a receipt by email | A system of notifications for email, SMS, and push | `sendReceipt(email)` |
+| Two kinds of discount | An engine of rules that can be configured | One `if`, or a map with the two cases |
+
+**These are never too much:** what the plan or another skill asks, the validation of data from outside, the permissions, the errors that can really
+happen, and the structure that the project or its framework already uses. A pattern stays when it solves a problem of today.
+
+- Do not handle cases that cannot happen, such as a value that the types and the validation already guarantee.
+- Do not make it short in a clever way. Between two simple versions, choose the one that is easier to read.
+- Simple is not a patch. If the cause of an error is in another place, correct it there, also when it touches more files.
+- If you think that the simple version will not be enough soon, write the simple one, and say it in one line. If the difference
+  is big, ask in the plan. Easy to change is better than prepared for everything.
+- Optimize only what you measured.
 
 ## Fail fast
 | Do not | Do |
@@ -119,4 +141,9 @@ details, as `security` says.
 - https://sandimetz.com/blog/2016/1/20/the-wrong-abstraction
 - https://www.martinfowler.com/bliki/Yagni.html
 - https://www.jamesshore.com/v2/blog/2005/fail-fast-is-online
-- https://google.github.io/eng-practices/review/reviewer/looking-for.html
+- https://google.github.io/eng-practices/review/reviewer/looking-for.html: its definition of over-engineering
+- https://arxiv.org/abs/2612.04613: agents write more code than the task needs. With a short instruction to make the smallest change,
+  the extra size went down 40% on average, mostly in tests that nobody asked for, and the solved tasks stayed almost the same. Some models then did less
+  than they had to, so here the plan always has to be complete. It only studied corrections of errors.
+- https://arxiv.org/abs/2611.34875: most of the code that a patch did not need appeared while the agent corrected, not while it looked for
+  the error.

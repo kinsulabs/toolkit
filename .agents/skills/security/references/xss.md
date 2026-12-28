@@ -88,7 +88,10 @@ Do not trust only a filter of words. In the pages that Unit 42 studied, the most
 text (37.8%).
 
 ## Tests
-Save these values in each field that is shown, and open the page as another person. Nothing can run:
+Save the values of this list in each field that is shown, and request the page from the terminal as another person. In the
+answer, each one must be escaped, cleaned, or rejected. What the browser draws later is not in that answer: review its code
+with the tables above.
+
 - `<img src=x onerror=alert(1)>`
 - `"><script>alert(1)</script>`
 - `javascript:alert(1)`, in each field for a link

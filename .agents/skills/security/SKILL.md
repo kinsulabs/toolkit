@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any stack and any AI agent. Some examples use Next.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Security rules
@@ -35,6 +35,7 @@ wrote is never minimal the first time.
 | Tables, roles, permissions, row security, audit records | `database` | Check the permission on the server in every request |
 | Sign in, second factor, sessions, recovery | `authentication` | Use the tool of the stack. Never build it by hand |
 | Charges, refunds, and the messages and limits of a paid plan | `payments` | Never trust the page after paying. Ask the provider |
+| Fields and levels of the logs, the number of an error, and the alerts | `logging` | Write who, what, when, and the result, without private data |
 | Laws, notices, consent, how long data is kept | `compliance` | Ask the user, and do not turn on what needs it |
 
 There is no skill for APIs or for the interface yet. Until they exist, the limits of the API and the
@@ -69,7 +70,7 @@ XSS goes first because it is where code written by AI fails the most: in the 202
 15% of it was safe against XSS, and 83% against SQL injection.
 
 ## 3. What the product shows
-- **Errors:** the person sees a simple message and a reference number. The detail goes to the logs.
+- **Errors:** the person sees a simple message and a reference number, which `logging` defines. The detail goes to the logs.
 - **Never show or return** a stack trace, a query, a path of the server, the name of an environment
   variable, a version, or an internal address. Do not publish source maps of production. If the error
   tool needs them, upload them only to that tool.
@@ -100,7 +101,7 @@ Read the complete change with `git diff`, as if another person had written it:
 3. **Search the dangerous words** listed in the references you read.
 4. **Check the failure.** What happens without a session, with an empty value, with a very long one, or when
    another service does not answer?
-5. **Try by hand the list called "Tests"** of the references you read, and check that it is also written as
+5. **Try by hand, from the terminal, the list called "Tests"** of the references you read, and check that it is also written as
    automatic tests, if the project has a tool. Those run after the user confirms, as `tracking` says.
 
 **Fix everything you find, in this same task,** and not only the serious problems. Then review again

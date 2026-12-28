@@ -41,7 +41,8 @@ Low: it is only visual or a small discomfort. -->
 [The answers of the user to the questions, and the decisions that this task must respect, with their ID]
 
 ## How will we correct it?
-[The cause, or how we will find it, and the correction]
+[The file and the line where it starts, the proof, the layers that it crosses, and the correction. If it is not proved, say
+"probable" and what is missing]
 
 ## When is it finished?
 - [ ] The steps that caused it now give the correct result
@@ -63,6 +64,12 @@ Low: it is only visual or a small discomfort. -->
 
 ## Which decisions did we make?
 [The IDs of `docs/DECISIONS.md`, with one line each, or "none"]
+
+## Which tests cover it?
+| Test file | Type | What it proves | Result |
+|---|---|---|---|
+
+[One row for each file, with its final result, as section 7 of `tests` says. Below, what has no test and why. Without a test tool, write "none"]
 
 ## What did the final audit find?
 [How many findings it corrected, and what stays pending and why, or "nothing"]

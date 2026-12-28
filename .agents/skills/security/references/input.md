@@ -12,7 +12,7 @@
   as one of Zod, if the stack allows it. The database repeats only the ones that must never break.
 - Say what is accepted, instead of listing what is forbidden.
 - Put a maximum on everything: length of a text, number of elements, size of a file, and size of a page of
-  results.
+  results. The last two are in `performance`.
 - The price, the role, the owner, and the company never come from the browser. The server looks for them.
 - Validating does not replace showing the text safely. See `xss.md`.
 
@@ -34,6 +34,7 @@ arguments in a list, without a shell, such as `execFile`, and accept only values
 ## Files that people upload
 - Check who can upload, and put a limit of size and quantity. For a compressed file, also after opening it.
 - Accept a short list of types. Check the real content, because the name and the type can lie.
+- `performance` has the maximum size, the types, and the quantity of each kind of file, and how to convert the images.
 - Save it with a random name that you create, outside the folder of the code, in the storage of the stack.
 - Private files are delivered with a link that expires, after checking the permission.
 - Do not show SVG or HTML from your own domain. Convert the images again if the tool allows it, which also

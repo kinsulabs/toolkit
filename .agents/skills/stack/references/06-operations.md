@@ -11,6 +11,7 @@
   do not have one. If the user wants them anyway, tell them that they need a small server for
   this, or Grafana Cloud.
 - To send the logs to Loki, use Grafana Alloy. Promtail ended in March 2026.
+- This choice is only the service that receives the logs. `logging` says what the application writes, and when to connect it.
 - Other options: another one.
 
 ## 2. Frontend error tracking
@@ -28,7 +29,8 @@ Other options: the same tool as the backend, or another one.
 |---|---|---|
 | All | Vitest for the code, and Playwright for the main paths in the browser | Next.js documents both, and NestJS already creates its projects with Vitest |
 
-- Tell a beginner to start with few: signing in, paying, and the main action of the product.
+- Tell a beginner that the AI writes the tests together with each feature, so there is nothing to prepare before. `tests` says
+  which ones, and when they run.
 - If there are roles or several companies, include a test that one person cannot see the data
   of another.
 - Other options: another one, or none for now.

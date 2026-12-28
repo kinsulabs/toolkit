@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.3"
+  version: "2.4"
 ---
 
 # Tracking rules
@@ -39,7 +39,7 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
 | Document | Name | In Git |
 |---|---|---|
 | Instructions that the user must follow outside the project, such as verifying a domain or creating an account | `docs/pending/PENDING_<name>.md`, such as `PENDING_email-domain.md` | Yes, with the task |
-| Something that only you need to work, such as notes, a script to try something, or a screenshot | It starts with `TEMP_`, such as `TEMP_import-test.mjs` | Never |
+| Something that only you need to work, such as notes, or a script to try something | It starts with `TEMP_`, such as `TEMP_import-test.mjs` | Never |
 
 - Create a `PENDING_` document only when the steps do not fit in one line of the final message, and there is no issue for them.
   Start it with the ID of the task and what does not work until it is done. Write each step as `- [ ]`, with its
@@ -119,7 +119,8 @@ Read only what the task needs:
 4. The code of the module, and the code that uses it.
 5. The skills that apply. What a skill already defines is not a question.
 
-For a bug, find the cause now if you can do it without changing files.
+For a bug, find the cause now, as `debug` says. If it needs temporary logs, they need their own yes before the plan. The
+diagnosis is part of the plan, and one yes covers both: do not ask for plan mode again after it.
 
 ## 3. Ask everything before starting
 Ask until you can write the plan without supposing anything.
@@ -143,8 +144,8 @@ Fill the opening part of the template, and show it in the chat.
 
 - **Criteria:** each one is something you or the user can check, with yes or no.
 - **Tests:** if "Tests" in `PROJECT.md` names a tool, always add this criterion: "The tests pass,
-  including the new ones of this task". It is the last one that you check: see section 7. If that tool
-  is not installed yet, say so and ask.
+  including the new ones of this task". It is the last one that you check: see section 7. Say which tests you will write,
+  as section 3 of `tests` says. If that tool is not installed yet, say so and ask.
 - **Security:** if the task touches something in section 2 of `security`, add the criteria of the references
   that apply.
 - **Model:** end with the model you recommend to build, the reason in one line, and how to change
@@ -154,7 +155,8 @@ Ask for a clear yes. If the plan mode of your tool has its own button to approve
 approval is the yes, so do not ask twice. It covers this plan, its issue, its branch, and its plan file. It does not
 cover a push, a merge, or anything that another skill always asks.
 
-**Urgent fix:** answer the opening questions of `assets/bug.md` in one line each, and ask only what
+**Urgent fix:** the short plan includes the short diagnosis of `debug`. If the damage must stop before you know the cause, propose
+that first. Answer the opening questions of `assets/bug.md` in one line each, and ask only what
 you need to correct it safely.
 
 ## 5. After the yes
@@ -227,17 +229,31 @@ also confirm the work, and then the tests must pass. Not before.
 
 **The tests run only after the user confirms.** People often change something when they try it, and each
 change breaks tests that already ran. A test is what the test tool of the project runs, such as Vitest or
-Playwright. Opening the application, calling the server by hand with invented data, and applying a
-migration in a temporary database are not tests: do them while you build.
+Playwright. Calling the server from the terminal with invented data, and applying a migration in a temporary
+database are not tests: do them while you build.
+
+**The user looks at the page, not you.** Do not open the application in a browser, take screenshots of it, or click through it,
+before or after the confirmation.
+- Check what does not need eyes: the types, the lint, the build, and the answer of an address from the terminal, such as with
+  `curl`.
+- What can only be seen goes in "Try it yourself", with what they should see, and in "Not checked". Never say that it
+  looks right.
+- If something looks wrong, ask the user for a screenshot, or for the text of the browser console.
+- If the user asks you to look at something in the browser, do only that.
+- The browser tests of the project, such as the ones of Playwright, are tests: they follow the rule above.
+- If your tool verifies the page by itself, do not follow it, and tell the user once how to turn it off. In the desktop app of
+  Claude Code, it is "Auto-verify changes", in the menu of the Browser pane. In VS Code, it is the setting
+  `workbench.browser.enableChatTools`.
 
 ### Before the user confirms
-1. **Write the tests** with the code, and do not run them.
+1. **Write the tests** with the code, as `tests` says, and do not run them. The only exception is the test of a bug.
 2. **Run the other checks:** types, lint, and build, if the project has them. If one command also runs the
    tests, run its other parts one by one.
 3. **If the task has criteria of security,** do the review of `security`, and correct everything it finds.
 4. **Do the audit of `final-audit`,** if the task changed code, and correct what it finds. Only what needs the user
    stays pending.
-5. **Send the final message** of section 8, and wait. If the user asks for a change, make it, update its tests
+5. **Send the final message** of section 8, and wait. If the user says that something fails, follow `debug`: show the cause
+   before you correct it. If the user asks for a change, make it, update its tests
    without running them, and ask them to try only that part.
 
 The user confirms when they say, after that message, that the work does what they wanted. The yes to the plan
@@ -246,12 +262,12 @@ is not that confirmation. If they ask you to run the tests before, do it.
 - **If the project has no tests,** nothing has to wait: do "The records" before the final message, and ask in it
   for the push or the merge.
 - **What has nothing new to try,** such as preparing a version, moving finished changes, or updating the toolkit,
-  does not need this confirmation. Its checks can include the tests.
+  does not need this confirmation. Its checks leave out the tests: the pull request runs them, or you do if the user asks.
 - **If you cannot talk with the user,** do not run them. Say that they are written and waiting.
 
 ### After the user confirms
-Update the branch from its starting branch, as `workflow` says. Then run the new tests, and at the end all of them,
-once and without a mode that stays watching, such as `npx vitest run`. If one fails, find the cause:
+Update the branch from its starting branch, as `workflow` says. Then run the tests in the order of section 2 of `tests`,
+once and without a mode that stays watching. If one fails, find the cause, and then run again only that one:
 
 | Cause | What to do |
 |---|---|
@@ -260,17 +276,18 @@ once and without a mode that stays watching, such as `npx vitest run`. If one fa
 | The correction changes what the user tried, a criterion, the data, or the permissions | Stop the tests. Explain it, follow "If something changes", and ask them to try only that part. Run the tests after they confirm it |
 | It also fails in the starting branch, without your change | Say so, and propose a task for it |
 
-- Never delete, skip, or weaken a test to make it pass.
+- Never delete, skip, or weaken a test to make it pass. If it fails only sometimes, follow section 5 of `tests`.
 - After two attempts with the same failure, stop and explain it.
-- If the code changes after the tests, for example because of a review comment, use the same table and run them again.
+- If the code changes after the tests, for example because of a review comment, update its tests, and ask before you run them
+  again on the computer. The pull request runs them by itself.
 - When they pass, follow section 4 of `final-audit`: look at what changed in the tests. Do not close or delete anything:
   the cleanup waits until the user says "clean project".
 
 ### Tests that run by themselves
 Look for them before you show the plan, and ask there if something must change:
-- **In a Git hook:** do not add them to one. If the project already has it, propose moving them to the pull request. Never
+- **In a Git hook:** do not add them to one. Format and lint can be there. If the project already has tests in it, propose moving them to the pull request. Never
   skip a hook with `--no-verify`.
-- **In GitHub:** they run in the pull request, which is opened after the confirmation, and not in each push.
+- **In GitHub:** they run in each push to a pull request, which is opened after the confirmation, and not in the other pushes.
   `setup/github.md` says how.
 - **In the editor or the terminal:** do not leave a mode that stays watching.
 
@@ -344,12 +361,19 @@ works for one hour.
 | 🟡 Warning | `lib/email/send.ts:12` | I could not send a real email | **Waiting for you:** add the key `EMAIL_API_KEY` |
 
 - **What I checked:** the types and the build
-- **Tests:** 14 written. I will run them when you confirm
+- **Tests:** 14 in 3 files, below. I will run them when you confirm
 - **Security:** I reviewed the access, the limits, and the injected scripts. I corrected one link that accepted
   any address. To review it again, open a new conversation and write "security audit"
-- **Not checked:** how the email looks in Outlook
+- **Not checked:** how the pages look, and how the email looks in Outlook
+- **Performance:** `/reset` gives its first answer in 0.04 s, and weighs 142 KB. When the user sees it: not measured, it needs Lighthouse
 - **Decisions:** D-12-1, the link expires after one hour. Partial: the text of the email is missing
 - **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md`
+
+| Test file | Type | What it proves | Result |
+|---|---|---|---|
+| `lib/auth/reset.test.ts` | Unit | The link expires after one hour, and works only once | Not run |
+| `lib/auth/reset.security.test.ts` | Security | Nobody can use the link of another person | Not run |
+| `e2e/password-reset.spec.ts` | E2E | A person recovers their account, from the email to the sign in | Not run |
 
 Does it do what you wanted? If you would change something, tell me now. If it is right, I will run the tests and,
 if they pass, upload the branch and open the pull request.
@@ -376,11 +400,15 @@ port 3000 and remove the worktree.
 - The questions follow `workflow` and `PROJECT.md`. If a push or a pull request needs a yes, the confirmation
   covers it only when the final message asked for it. If someone else approves, say who when you ask for the
   merge. Without GitHub, follow `references/without-github.md` of `workflow`.
+- **If the task changed a screen, a list, an endpoint, a query, an upload, or a cache,** say how fast it is, as section 6 of
+  `performance` says. One line is enough if everything is good. If not, use its table.
 - The closing reports of `workflow`, `git`, `docker`, `secrets`, and `terminal` go inside this message. Do not send
   them apart.
 - `stack-install` has its own final message. Use that one, and add only the "Saved in" line.
 - The table of the final audit follows section 3 of `final-audit`. If the task left something open, the
   closing ends with the reminder of "clean project". Without a closing, put it after the merge.
+- **The table of the tests** has one row for each file, as section 7 of `tests` says, also when there are many. The closing only
+  says the result and what changed in the table.
 - For a minimal change, two or three lines are enough.
 
 ## If the user asks what was done or why

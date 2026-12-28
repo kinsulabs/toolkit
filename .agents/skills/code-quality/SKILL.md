@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language and any AI agent. The included configuration needs ESLint 9.35 or later, and Prettier 3.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Code quality rules
@@ -33,8 +33,10 @@ for what they cannot see: the rules below.
    principle. `references/principles.md` has the question that each principle asks.
 3. **DRY: each rule lives in one place.** A price, a limit, a validation, or a permission written twice will be
    different one day, so join it now. If two pieces only look alike, wait for the third one.
-4. **The simplest thing that works.** Build what the plan asks, not what it might need later. No options,
-   parameters, or layers that nobody uses.
+4. **The simplest thing that works.** If one or two lines solve it, write one or two lines. Follow the patterns that the
+   project already has, and do not add options, layers, files, or packages for a future that nobody asked for. Simple
+   does not mean incomplete: it never leaves out something of the plan, a validation, a permission, or an error. It does not mean a
+   patch either: correct the cause. `references/principles.md` has the steps and examples.
 5. **Fail fast.** Check the data where it enters, and stop with a clear error. Never hide one: no empty `catch`,
    no invented value to continue, and no success message when something failed. When you add information to an
    error, keep its original cause.
@@ -66,7 +68,8 @@ they are written, and `database` owns the tables.
 2. **Never silence a rule to finish.** If one is wrong in a special case, disable it only in that line, with the
    reason, and say it in the final message: `// eslint-disable-next-line <rule> -- <reason>`. Changing the
    configuration needs a yes from the user.
-3. Read your complete change once, as if another person wrote it. Look for the rules above. When the task is complete,
+3. Read your complete change once, as if another person wrote it. Look for the rules above, and remove each new file, function,
+   option, or package that the task does not need. When the task is complete,
    `final-audit` reviews it again.
 
 If a JavaScript or TypeScript project has no linter, do not install it in the middle of another task. Offer
@@ -78,6 +81,6 @@ Open one only when you need it:
 
 | File | When |
 |---|---|
-| `references/principles.md` | You are dividing or joining code, or not sure if something needs its own function, file, class, or interface |
+| `references/principles.md` | You are dividing or joining code, not sure if something needs its own function, file, class, or interface, or your solution is bigger than the problem |
 | `references/names.md` | You are naming files, or writing in a language other than JavaScript or TypeScript |
 | `references/linter.md` | You are installing, changing, or correcting ESLint or Prettier |

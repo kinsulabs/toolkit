@@ -76,10 +76,10 @@ with `--yes`, and finishes without an error and without installing anything.
 | `npx --no -- shadcn info` | It shows the base, the style, and the component. For `apps/web`, add `-c apps/web` |
 | `components.json`, `lib/utils.ts`, and `components/ui/button.tsx` exist | Yes. A finished command is not enough |
 | The build, the types, and the linter, as in the Next.js guide | No errors |
-| A temporary page `app/ui-check/page.tsx` that shows the button | It answers with code 200, and the button has its style |
+| A temporary page `app/ui-check/page.tsx` that shows the button | It answers with code 200, and its HTML has the button with its classes. Request it from the terminal |
 
 ## The user tries it
-You already saw the button in `app/ui-check/`. Delete that folder when its check passes, before the
+You already checked the button in `app/ui-check/`. Delete that folder when its check passes, before the
 commit. If the user wants a button in a real page, that is a new task.
 
 In the final message, add to the steps of Next.js: the sample page now uses the font of the chosen

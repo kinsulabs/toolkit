@@ -92,7 +92,24 @@ The files are in the `assets/` folder of this skill:
    | `format:check` | `prettier --check .` |
    | `lint`, only if there are several applications | `npm run lint --workspaces --if-present` |
 
-Do not add a Git hook for them. The agent runs them before it shows each change.
+The agent runs them before it shows each change.
+
+### Before each commit
+Offer it once, if the project uses Husky. It checks only the files of the commit, takes a few seconds, and stops the commit if something is
+wrong. **Never add the tests, the types, or the build to it.**
+1. Install `lint-staged` in the root. Look first at the version of Node.js that it needs, with `npm view lint-staged engines`.
+2. Create `.husky/pre-commit` with this line: `npx --no -- lint-staged`
+3. Add this to the `package.json` of the root:
+   ```json
+   "lint-staged": {
+     "*.{js,jsx,mjs,ts,tsx,mts}": ["prettier --check", "eslint"],
+     "*.{css,json,yml,yaml,html}": "prettier --check"
+   }
+   ```
+   With several applications, ESLint is in each one: put this block also in the `package.json` of each application, and leave only
+   `prettier --check` in the root.
+4. It checks and does not correct, so it never mixes with changes that are not in the commit. If it fails, run `npm run format`, correct what ESLint
+   says, and add the files again. Never use `--no-verify`.
 
 ## Check
 | Check | Expected |
