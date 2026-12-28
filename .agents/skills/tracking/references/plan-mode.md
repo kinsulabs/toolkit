@@ -16,6 +16,8 @@ user sees, open the official page and tell the user.
 
 In plan mode, some tools still allow commands that change files. Do not use them until the yes.
 
+Some tools also suggest subagents in plan mode. Use one only for research, as `AGENTS.md` says. Write the plan yourself.
+
 **Claude Code, terminal, 2.1.346 or later:** in full screen and with 110 columns or more,
 `/plan` can open the plan in a sidebar without turning on plan mode, and `Shift+Tab` skips it. Then
 the agent can still change files, so do not change anything until the yes. To use plan mode, they can start with

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.2"
+  version: "2.3"
 ---
 
 # Tracking rules
@@ -15,7 +15,7 @@ what was done, how, and why.
 
 ```
 plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> build -> final audit
-          -> final message -> the user tries it and confirms -> tests -> cleanup -> records -> closing
+          -> final message -> the user tries it and confirms -> tests -> records -> closing
 ```
 
 ## The files
@@ -25,6 +25,7 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
 | `docs/PROGRESS.md` | The last 10 finished tasks, the newest first |
 | `docs/PROGRESS_ARCHIVE.md` | The older ones. Do not read it completely: search it by ID, module, or word |
 | `docs/DECISIONS.md` | The decisions, by section, and how far each one is applied |
+| `docs/pending/` | The steps that only the user can do. The folder appears with the first one |
 
 - **Language:** the "Documentation" answer in `PROJECT.md`, as the `language` skill says. The
   first time you write in one of these files, translate its titles and its introduction too.
@@ -33,12 +34,28 @@ plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> 
   variable, not its value.
 - If one of the three files is missing, create it with the format of this skill.
 
+**Other documents that you create.** The name says what they are, so "clean project" can find them:
+
+| Document | Name | In Git |
+|---|---|---|
+| Instructions that the user must follow outside the project, such as verifying a domain or creating an account | `docs/pending/PENDING_<name>.md`, such as `PENDING_email-domain.md` | Yes, with the task |
+| Something that only you need to work, such as notes, a script to try something, or a screenshot | It starts with `TEMP_`, such as `TEMP_import-test.mjs` | Never |
+
+- Create a `PENDING_` document only when the steps do not fit in one line of the final message, and there is no issue for them.
+  Start it with the ID of the task and what does not work until it is done. Write each step as `- [ ]`, with its
+  official link, and end with how to check that it works. Name it in the final message.
+- Mark a step only when you checked it or the user says that it is done. Never delete the document yourself: "clean project"
+  asks first.
+- Do not create a document that nobody asked for to explain your work. That goes in the final message and in the plan.
+
 ## Which path to follow
 | Task | Plan mode | Plan file | Progress entry |
 |---|---|---|---|
 | New module, improvement, bug, or maintenance | Yes | Yes | Yes |
 | Urgent fix | Yes, with a short plan | Yes, written after the correction | Yes |
 | Correcting what a "security audit" of `security` found | No. The audit changes no files, shows its list, and waits for a yes | Yes, one for all of them, as a bug | Yes |
+| Removing the code left over that "clean project" found | No. The search changes no files, shows its list, and waits for a yes | Yes, one for all of it, as maintenance | Yes |
+| Deleting finished `PENDING_` documents | No. The user confirms each one | No | No |
 | Minimal change | No | No | Yes |
 | Installing a technology with `stack-install` | No. That skill shows its own plan and waits for a yes | Yes, as maintenance | Yes |
 | Updating the toolkit with `toolkit-update` | No. That skill shows its own list and waits for a yes | No | Yes |
@@ -58,7 +75,7 @@ because of it. There are two kinds:
 |---|---|
 | Changing a color, a text, an icon, a space, or the order of the elements | Changing a shared component in a way that makes other screens change their code |
 | Changing one chart for another that uses the same data | The new chart needs other data from the backend, or a new library |
-| A password of 15 characters instead of 10, when the number is in one place | The same change, when the service, the database, or another validation must change too |
+| A password of 12 characters instead of 10, when the number is in one place | The same change, when the service, the database, or another validation must change too |
 
 Before you start, search who uses what you will change. If something else must change, or you
 doubt, it is not minimal. The translations of a text, and the tests or documents that only repeat
@@ -91,9 +108,8 @@ Do not write code, and do not create the issue or the branch, until the user app
 Do not ask for it again when you continue a task that already has an approved plan. Do ask when
 the plan changes: see "If something changes".
 
-**If you cannot talk with the user:** a subagent works only with an approved plan that another
-agent gave it, and returns the information for the records. Without an approved plan, do not
-start. Say what is missing.
+**If you cannot talk with the user,** such as in an automatic run: work only with a plan that they already
+approved. Without one, do not start. Say what is missing.
 
 ## 2. Look before asking
 Read only what the task needs:
@@ -247,8 +263,8 @@ once and without a mode that stays watching, such as `npx vitest run`. If one fa
 - Never delete, skip, or weaken a test to make it pass.
 - After two attempts with the same failure, stop and explain it.
 - If the code changes after the tests, for example because of a review comment, use the same table and run them again.
-- When they pass, follow sections 4 and 5 of `final-audit`: look at what changed in the tests, and close the servers
-  and the temporary files of this task. Without tests, do it when the user confirms.
+- When they pass, follow section 4 of `final-audit`: look at what changed in the tests. Do not close or delete anything:
+  the cleanup waits until the user says "clean project".
 
 ### Tests that run by themselves
 Look for them before you show the plan, and ask there if something must change:
@@ -344,9 +360,10 @@ repeat the final message. Without tests, there is no closing:
 
 <example>
 **Password reset is finished.** The 14 new tests and the 112 that already existed pass. I corrected one, which
-expected the old text of the button. I closed the server of port 3000. It is saved in P-12.
+expected the old text of the button. It is saved in P-12.
 
-Can I merge <link to the pull request> into `development`?
+Can I merge <link to the pull request> into `development`? After that, write "clean project" to close the server of
+port 3000 and remove the worktree.
 </example>
 
 - Include every scenario that changes for the user: the normal case, the errors, the limits, and each
@@ -362,8 +379,8 @@ Can I merge <link to the pull request> into `development`?
 - The closing reports of `workflow`, `git`, `docker`, `secrets`, and `terminal` go inside this message. Do not send
   them apart.
 - `stack-install` has its own final message. Use that one, and add only the "Saved in" line.
-- The table of the final audit follows section 3 of `final-audit`. After the merge, say in one line that you removed the
-  worktree, or why it stays.
+- The table of the final audit follows section 3 of `final-audit`. If the task left something open, the
+  closing ends with the reminder of "clean project". Without a closing, put it after the merge.
 - For a minimal change, two or three lines are enough.
 
 ## If the user asks what was done or why

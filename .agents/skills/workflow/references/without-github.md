@@ -30,8 +30,8 @@ not run. Change the state with the connector, or ask the user to do it.
    git merge --squash <branch>
    git commit -m "<type>(<scope>): <description>"
    ```
-7. Do not delete the work branch, and do not keep working on it. If it had a worktree, remove it as
-   `references/cleanup.md` of `final-audit` says.
+7. Do not delete the work branch, and do not keep working on it. If it had a worktree, it stays until
+   the user says "clean project".
 
 ## From `development` to `staging` or `main`
 Prepare the version first, as `references/environments.md` says. The tag stays on the computer.

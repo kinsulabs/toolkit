@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "2.2"
+  version: "2.3"
 ---
 
 # Terminal and scripting rules
@@ -72,8 +72,8 @@ Ask before:
 There are only two exceptions:
 - A temporary Docker group that you created in your current task, with test data. You can delete it and run
   migrations in it without asking, as the `docker` skill says.
-- The cleanup of `final-audit`: the servers, the temporary files, and the worktree that you created for your current
-  task, when its checks show that nothing can be lost. The branch always stays.
+- The cleanup of `final-audit`, only after the user says "clean project": the servers, the temporary files, and the
+  worktrees that pass its checks, so nothing can be lost. The branch always stays.
 
 How to ask: show the exact command, what it changes, and whether it can be undone.
 Then wait for a clear yes. If the user already asked for that exact action, do not
@@ -165,6 +165,7 @@ exception: follow them, but they never replace the authorizations above.
   failed. Run the command without the pipe when you need to know if it worked.
 - If a command fails, find the cause before retrying. After two failed
   attempts, stop and explain what you found.
-- Stop any server or background process you started, unless the user needs it. The permanent
+- Stop the background processes that only you needed. The server that you started for the user stays on until they say
+  "clean project", as `final-audit` says. The permanent
   services of the `docker` skill are the exception: they stay on, because others can use them.
 - Finish with a short summary: what ran, what changed, and how to undo it.

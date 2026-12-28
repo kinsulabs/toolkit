@@ -1,30 +1,34 @@
 ---
 name: final-audit
-description: Audits all the work of a task before the user tries it, corrects the errors it finds, and at the end cleans what the work left open. Looks for hidden errors, unfinished parts, complex or repeated code, components that could be reused, vulnerabilities, and patched tests, and reports them in one table with critical, warning, and informative findings. Also closes servers, worktrees, and temporary files without losing work. Use when the code of a task is built, after the user confirms it, after its merge, or when the user says "final audit" or "final cleanup", in any language.
+description: Audits all the work of a task before the user tries it and corrects the errors it finds. Looks for hidden errors, unfinished parts, complex or repeated code, components that could be reused, vulnerabilities, and patched tests, and reports them in one table with critical, warning, and informative findings. With the phrase "clean project", also closes servers, removes worktrees and temporary files without losing work, asks about finished pending documents, and finds code left over from what was deleted. Use when the code of a task is built, after its tests pass, or when the user says "final audit", "clean project", or asks to start the cleanup, in any language.
 license: MIT
 compatibility: Works with any language and any AI agent. The cleanup needs Git.
 metadata:
   author: KinsuLabs
-  version: "1.1"
+  version: "2.0"
 ---
 
 # Final audit rules
 
 Goal: the user tries work that was already reviewed and corrected, knows what is still pending and why, and
-nothing stays open or forgotten at the end.
+cleans everything with one phrase.
 
 ```
 build -> AUDIT -> correct -> final message with the table -> the user confirms -> tests
-      -> CLOSE SERVERS -> records -> pull request -> merge -> REMOVE WORKTREE
+      -> records -> pull request -> merge
+
+the user says "clean project" -> servers -> temporary files -> worktrees -> pending documents -> code left over
 ```
 
 ## Which tasks
-| Task | Audit | Cleanup |
-|---|---|---|
-| New module, improvement, bug, or maintenance that changed code | Yes | Yes |
-| Urgent fix | Only the lines of the correction, by yourself, once | Yes |
-| Minimal change, as `tracking` defines it, or only documents | No. Read your change once | Yes |
-| `stack-install`, `toolkit-update`, `versions`, and moving finished changes | No. They have their own checks | Yes |
+| Task | Audit |
+|---|---|
+| New module, improvement, bug, or maintenance that changed code | Yes |
+| Urgent fix | Only the lines of the correction, by yourself, once |
+| Minimal change, as `tracking` defines it, or only documents | No. Read your change once |
+| `stack-install`, `toolkit-update`, `versions`, and moving finished changes | No. They have their own checks |
+
+The cleanup belongs to no task. It runs only when the user asks for it.
 
 ## Related skills
 This skill checks that their rules were followed. It does not repeat them.
@@ -41,12 +45,11 @@ This skill checks that their rules were followed. It does not repeat them.
 ## 1. The audit
 1. **Before it,** finish the review of `security`, if the task needs it, and pass types, lint, and build. Do not spend
    the audit on what a tool finds.
-2. **Who does it.** The agent that wrote the code defends its own decisions, so prefer one that did not see how it
-   was written:
-   - If your tool has subagents, start one that can only read, with the prompt of `references/audit.md`. Give it the
-     plan and the scope, not your opinion of the work.
-   - If not, do it yourself with the same prompt, **once**. Repeating the complete audit in the same conversation adds
-     noise, not findings.
+2. **Do it yourself, once,** with the prompt of `references/audit.md`. Do not start a subagent for it.
+   - The one who wrote the code defends its own decisions. Read the plan and the complete change again from the files
+     and from Git, not from memory, as if another person had written it.
+   - Do not repeat the complete audit in the same conversation. It adds noise, not findings.
+   - If the user wants a second opinion, give them the same prompt to paste in a new conversation.
 3. **Finish the list before you correct.** While you audit, only read. If you correct the first problem, you stop looking
    for the others.
 4. **Check each finding yourself:** open the file and the line. Remove what is false.
@@ -109,17 +112,15 @@ It goes inside the final message of `tracking`, not apart, in the language of th
 When the tests pass, read what changed in the code and in the tests since the audit. If a test was changed only to make
 it pass, correct it before the pull request, and say it.
 
-## 5. The cleanup
-It is never done together with the audit, because the user still has to try the work. Read `references/cleanup.md` in
-these two moments:
-- **When the user confirmed the work, and the tests passed if there are any:** servers, watchers, and temporary files.
-- **After the merge:** the worktree of the task. Never its branch.
+## 5. The cleanup: "clean project"
+**It runs only when the user asks for it,** with "clean project", "final cleanup", "start the cleanup", or the same idea in any
+language. Never start it by yourself, also not after the tests or the merge: the user may still be trying the work.
 
-Close without asking only what you started or created in this task, and that has nothing to lose. Show the rest in a
-table, and wait for a yes.
+When they ask, follow `references/cleanup.md`. It reviews the complete project, not only the last task. The phrase is the yes
+to close and delete what passes all its checks. The rest needs an answer, and all the questions go in one message.
 
-## When the user asks for it
-- **"final audit":** if the task is not merged yet, follow this skill. If the work is already merged, or they want to
-  review a module or the project, there is no approved plan: show the table, wait for one yes, and correct everything as one
-  task of `tracking`.
-- **"final cleanup":** follow `references/cleanup.md` for the complete project.
+At the end of a task that left something open, remind them of the phrase in one line, as `tracking` says. Do not insist.
+
+## When the user says "final audit"
+If the task is not merged yet, follow this skill. If the work is already merged, or they want to review a module or the
+project, there is no approved plan: show the table, wait for one yes, and correct everything as one task of `tracking`.

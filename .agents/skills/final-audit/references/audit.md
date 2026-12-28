@@ -1,17 +1,17 @@
 # The audit prompt
 
-Fill the brackets. If the user will paste it in a new conversation, translate it:
+Fill the brackets, and follow it yourself. If the user will paste it in a new conversation, translate it:
 
 ```text
-Audit the work of this task. You did not write this code: look for what its author did not see. Act as an expert
+Audit the work of this task. Read it as if another person wrote it: look for what its author did not see. Act as an expert
 auditor with more than 10 years of experience in software.
 
 Task: [link, or the plan file in docs/plans/]
 Changes: every line added or changed since [development], with the commits, the changes without a commit, and the new files.
 
 Rules
-- Only read. Do not correct, format, delete, or install anything. Do not run the tests. The one who wrote the code will
-  correct it with your list, so do not leave out anything, not even something "not important".
+- Only read. Do not correct, format, delete, or install anything. Do not run the tests. The corrections come after, with
+  your list, so do not leave out anything, not even something "not important".
 - Read AGENTS.md, PROJECT.md, RULES.md, the plan, and the skills code-quality and security.
 - Read every changed line, and the code that uses it or that it uses. List the files first, and mark each one when you
   finish it. If you could not read one, say so.
@@ -60,8 +60,8 @@ The last two include the commits and the changes without a commit, but **not the
 ## Sources
 - https://arxiv.org/abs/2603.12123: a second review in the same conversation did worse than the first one; one in a new
   conversation did better than that second review. It is a small study: 30 pieces of work.
-- https://code.claude.com/docs/en/best-practices: a reviewer that did not write the code, and the warning that a reviewer
-  always finds something.
+- https://code.claude.com/docs/en/best-practices: the warning that a reviewer always finds something. It also recommends a
+  subagent as the reviewer. This skill does not use one, because of its cost.
 - https://www.coderabbit.ai/blog/state-of-ai-vs-human-code-generation-report: 470 pull requests, with more errors of
   logic, error handling, readability, and speed when AI took part. The company sells reviews.
 - https://arxiv.org/abs/2601.21276: agents repeat more code, and reviewers do not notice. One Python project.

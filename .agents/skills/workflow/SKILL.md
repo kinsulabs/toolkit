@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.7"
+  version: "2.8"
 ---
 
 # Workflow rules
@@ -47,7 +47,7 @@ but not merge. Show the change, ask, and wait for the answer.
 |---|---|---|
 | Plan mode, questions, text of the task, records, and the final message | `tracking` | Show a short plan and wait for a yes before writing code |
 | Number of the version, list of changes, tag, and GitHub Release | `versions` | Ask the user which number to use before moving changes to `main` |
-| Audit before the final message, and cleanup after the merge | `final-audit` | Read the complete change once, and remove the worktree only if it has no work |
+| Audit before the final message, and cleanup when the user says "clean project" | `final-audit` | Read the complete change once, and remove a worktree only if the user asks and it has no work |
 | Commits, authorization to delete, Git and GitHub setup | `git` | One purpose per commit, and ask before anything that loses work |
 | Running commands and installing tools | `terminal` | Ask before installing or changing anything |
 | Language of tasks, branches, commits, and pull requests | `language` | Follow the language of the recent ones |
@@ -218,8 +218,7 @@ Merge only when all of this is true:
 | `chore/sync-main`, after an urgent fix | `development` | `gh pr merge <number> --merge` | A squash would lose the connection with `main` and repeat the conflicts |
 
 - Never add `--delete-branch`.
-- After the merge of a work branch, remove its worktree, if it had one, as `references/cleanup.md` of `final-audit`
-  says. The branch stays.
+- After the merge of a work branch, its worktree stays until the user says "clean project". The branch always stays.
 - Do not keep working on a branch that was squashed. Start a new one.
 - Move changes to the next environment only when the user asks. Read
   `references/environments.md` first.
@@ -231,7 +230,7 @@ Read the file only when it applies. Each one is in the folder of this skill:
 |---|---|
 | Changes move to `staging` or `main` | `references/environments.md` |
 | Something published is broken and cannot wait for `development` | `references/urgent-fixes.md` |
-| Several agents work at the same time, you use a worktree, or you will start the server of the application | `references/parallel-agents.md` |
+| The user has several agents working at the same time, you use a worktree, or you will start the server of the application | `references/parallel-agents.md` |
 | The project has no repository on GitHub | `references/without-github.md` |
 | You create or change the automatic checks of GitHub, or they are slow or expensive | `references/automatic-checks.md` |
 
