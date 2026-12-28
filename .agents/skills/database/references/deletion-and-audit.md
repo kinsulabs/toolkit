@@ -69,7 +69,7 @@ Ask the user which others they want to follow. The accounts tool records the sig
 | `action` | What, such as `invoices.delete` |
 | `record_type`, `record_id` | On what |
 | `changes` | The fields that changed. Old and new values only if they are not personal or secret |
-| `request_id`, `source` | From where: the web, the API, or a job |
+| `request_id`, `source` | The `trace_id` of `logging`, to find the logs of that request, and from where: the web, the API, or a job |
 
 ```sql
 GRANT INSERT ON audit_log TO app_user;  -- never UPDATE, DELETE, or TRUNCATE

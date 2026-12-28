@@ -30,6 +30,7 @@ Starting values. Change them when the law of a country says another thing, and w
 | Account that the person asks to delete | Deleted in 5 business days | What a law asks to keep, blocked for other uses |
 | Backups | They expire in 35 days | After restoring one, repeat the deletions made since that day |
 | Security and audit logs | 12 months | Peru: 24 months. France recommends between 6 and 12 |
+| The other logs of the application, as `logging` defines them | 30 days | |
 | Identifiers of devices, and the "known device" cookie | Until the person removes the device or deletes the account, and at most 12 months after its last use | See section 5 |
 | Record of incidents | 5 years | |
 | Proof of consent | While it is used, plus the time to answer a claim. Ask a lawyer | |

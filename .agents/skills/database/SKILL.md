@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. The SQL examples are for PostgreSQL 15 or later, also in Supabase. Other databases follow the same rules with their own tools.
 metadata:
   author: KinsuLabs
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Database rules
