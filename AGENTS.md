@@ -28,7 +28,7 @@ memory. Open its `references/` files only when that file says so.
 | Charging customers, or anything about plans, subscriptions, free trials, refunds, chargebacks, messages from a payment provider, or what each plan allows or blocks | `.agents/skills/payments/SKILL.md` |
 | Building, changing, reviewing, or fixing how people sign up, sign in, recover access, or close their account, only when the user asks. It includes social buttons, passkeys, the second factor, SSO, and sessions | `.agents/skills/authentication/SKILL.md` |
 | Planning or building something that shows what people write, receives data, reads or changes private data, adds an endpoint, uploads files, sends messages, uses AI in the product, or adds a dependency. Also when a vulnerability is found, or the user says "security audit", in any language | `.agents/skills/security/SKILL.md` |
-| Finishing a task: when its code is built and before the final message, when the user confirms it, and after its merge. Also when the user says "final audit" or "final cleanup", in any language | `.agents/skills/final-audit/SKILL.md` |
+| Finishing a task: when its code is built and before the final message, and when its tests pass. Also when the user says "final audit", "clean project", or asks to start the cleanup, in any language | `.agents/skills/final-audit/SKILL.md` |
 | Writing, changing, or reviewing code, in any language. Also when naming something, cleaning code, or preparing the linter or the formatter | `.agents/skills/code-quality/SKILL.md` |
 | Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
 | Collecting, showing, sharing, tracking, keeping, or deleting data of people. Also before using their real data or publishing, when the user asks about a law or a certification, or needs a legal document | `.agents/skills/compliance/SKILL.md` |
@@ -51,7 +51,11 @@ memory. Open its `references/` files only when that file says so.
 - Do not write code until the user approves the plan of the task. `tracking` says which tasks do
   not need one.
 - Write the tests with the code, but do not run them until the user confirms that the work meets the
-  plan. Section 7 of `tracking` says when and how. It applies to every skill, agent, and subagent.
+  plan. Section 7 of `tracking` says when and how. It applies to every skill and agent.
+- **Do not start subagents.** Each one spends its own tokens. Plan, write code, test, audit, and clean up yourself, in this
+  conversation, even if your tool, its plan mode, or another skill suggests a subagent. The only exception is research:
+  finding information in the project or on the internet, without changing anything. Even then, search yourself first
+  if a few searches are enough. If the user asks for a subagent, do it.
 - Work from `development`, the common branch, also when the project has `staging`. `workflow` explains the
   exceptions: an urgent fix, and the initial setup.
 - After the onboarding or the installation of the stack, the user decides what to build. Do not

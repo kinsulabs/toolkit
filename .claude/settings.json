@@ -29,6 +29,7 @@
       "PowerShell(Get-ChildItem *Env:)"
     ],
     "ask": [
+      "Agent",
       "Edit(/.claude/**)",
       "Edit(/.vscode/**)",
       "Edit(/.husky/**)",
