@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any language and any AI agent. The cleanup needs Git.
 metadata:
   author: KinsuLabs
-  version: "1.0"
+  version: "1.1"
 ---
 
 # Final audit rules

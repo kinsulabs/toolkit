@@ -46,7 +46,7 @@ Answer with
 ```
 
 ## How to see every change
-Use the starting branch of the task:
+Use the starting branch of the task. It is `development`, or `main` in an urgent fix:
 
 ```
 git status --short
