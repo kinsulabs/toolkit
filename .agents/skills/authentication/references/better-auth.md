@@ -6,7 +6,8 @@ documentation before you use them. Where the accounts are stored is in the `data
 ## 1. Options that this skill needs
 | Rule | Option | By default |
 |---|---|---|
-| Password of 15 characters | `emailAndPassword.minPasswordLength: 15` | 8 |
+| Password of 10 characters | `emailAndPassword.minPasswordLength: 10` | 8 |
+| One number and one special character | It has no option. Use the code below | Not checked |
 | Verify the email, and same answer for an existing one | `emailAndPassword.requireEmailVerification: true` | Off. An existing email gets an error that reveals it |
 | Notice to the person who already had an account | `emailAndPassword.onExistingUserSignUp` | None |
 | Close the sessions after a new password | `emailAndPassword.revokeSessionsOnPasswordReset: true` | Off |
@@ -27,6 +28,31 @@ documentation before you use them. Where the accounts are stored is in the `data
   `security` skill says how to configure it.
 - `twoFactor` with `otpOptions.sendOTP` offers that channel to everyone with 2FA. Send it to the
   verified phone, never to the email.
+
+### The number and the special character
+Put the function in a file that the form can use too, and the check at the **start** of `hooks.before`. If you also use the
+code of section 2, it is the same hook: write it before its first line.
+
+```ts
+export const hasNumberAndSymbol = (password: string) =>
+  /\d/.test(password) && /[^\p{L}\p{N}\s]/u.test(password)
+
+// In these, the new password comes in `password`. In all the others, it comes in `newPassword`.
+const NEW_PASSWORD_PATHS = ['/sign-up/email', '/email-otp/reset-password', '/admin/create-user']
+
+hooks: {
+  before: createAuthMiddleware(async (ctx) => {
+    const password = ctx.body?.newPassword
+      ?? (NEW_PASSWORD_PATHS.includes(ctx.path) ? ctx.body?.password : undefined)
+    if (password !== undefined && !hasNumberAndSymbol(String(password))) {
+      throw new APIError('BAD_REQUEST', { code: 'PASSWORD_NEEDS_NUMBER_AND_SYMBOL' })
+    }
+  }),
+},
+```
+
+Do not check `password` in every path: signing in and turning on 2FA send the current one, and an older password would
+stop working. If you add a plugin that creates passwords, look at its paths, and add a test.
 
 ## 2. The second factor at every door
 **The plugin only asks for 2FA when the person signs in with a password.** Tested: with a social
@@ -180,6 +206,9 @@ People who entered only with a social button have no password. For them to turn 
 On 2026-12-27, with version 1.7.32, SQLite, and the exact code of section 2, without an AI agent:
 password, authenticator app, recovery codes, an email code, a simulated social provider, a remembered device,
 an administrator, and the ends of the session with changed dates. A passkey, in Chrome with a virtual device.
+
+On 2026-12-28, with the same version, the code of the number and the special character: signing up, changing, recovering by
+link and by code, an administrator that creates an account, and an older password that still signs in.
 
 Not tested: real providers, SMS, WhatsApp, SSO, and several servers at the same time.
 

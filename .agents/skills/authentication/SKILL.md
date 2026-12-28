@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent and stack. It has guides for Better Auth and Supabase Auth.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Authentication rules
@@ -61,10 +61,20 @@ create a passkey.
 - Ask each provider only for the name and the email, unless the task needs more.
 
 **Passwords**
-- At least 15 characters. 8 are enough only when every account must use a second factor.
+- At least 10 characters, with at least one number and one special character. Do not require capital letters.
+- That is our rule, not a law. Use another one only when it really applies to the product, as `compliance` says, and
+  record it as a decision:
+
+  | It applies to | Rule |
+  |---|---|
+  | A product for the federal government of the United States (NIST SP 800-63B-4) | 15 characters, or 8 if every account must use a second factor. It forbids requiring numbers or symbols, so do not require them there |
+  | The staff that can reach card data (PCI DSS 8.3.6) | 12 characters, with letters and numbers. Keep our special character too |
+  | A client or a certification with its own rule in writing | The strictest one of the two |
+
 - Allow up to 64 or more, spaces, any symbol, pasting, and password managers.
-- Reject common and leaked ones. Do not require symbols or capital letters, and do not force
-  periodic changes. Ask for a change only if it was exposed.
+- Show the rule before the person writes. Check it in the form, and always on the server too.
+- It applies when a password is created or changed. Never block the people who already have an older one.
+- Reject common and leaked ones. Do not force periodic changes. Ask for a change only if it was exposed.
 - No secret questions and no hints.
 
 **Passkeys**
@@ -156,6 +166,8 @@ message, and write their tests, which run when `tracking` says:
       method. Try each one.
 - [ ] With only the first step, they cannot change or delete their account either.
 - [ ] A recovery link and a recovery code fail the second time.
+- [ ] The server rejects a password without a number, without a symbol, or too short, when signing up, changing it, and
+      recovering it. An older password still signs in.
 - [ ] A new password closes the other sessions and does not skip the second factor.
 - [ ] A social account with an email that is not verified does not enter an existing account.
 - [ ] After signing out or losing access, the old session no longer works.
@@ -166,7 +178,9 @@ Say what you could not test, such as real messages or a real provider. In the fi
 the user must configure in each environment, such as the return addresses of each provider.
 
 ## Sources
-- https://pages.nist.gov/800-63-4/sp800-63b.html
+- https://pages.nist.gov/800-63-4/sp800-63b.html: for systems of the United States government. It recommends length, and not
+  requiring numbers or symbols. Our rule is different by a decision of the team.
+- https://withpci.pages.dev/requirements/8/8.3/8.3.6: the text of that requirement of PCI DSS 4.0.1
 - https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x15-V6-Authentication.md
 - https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x16-V7-Session-Management.md
 - https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html

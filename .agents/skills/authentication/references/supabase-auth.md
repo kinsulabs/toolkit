@@ -10,7 +10,7 @@ use Better Auth with its own database, or an external service.
 ## 1. What to configure
 | Rule | In Supabase |
 |---|---|
-| Passwords | Set the minimum length. The check of leaked passwords needs a paid plan |
+| Passwords | Minimum length of 10, and the required characters with digits and symbols. That option also asks for lowercase and uppercase letters, so say it in the form. An older password still signs in, with a `WeakPasswordError` notice. The check of leaked passwords needs a paid plan |
 | Codes | They expire after 1 hour by default. Lower it to 10 minutes |
 | Passkeys | Experimental, and the API can change. They need an existing and confirmed user. Say it, and let the user decide |
 | Authenticator app | Included as second factor |
