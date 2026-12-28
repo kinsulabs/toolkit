@@ -1,6 +1,6 @@
 name: Cache
 
-# After a merge, saves what the next pull requests will read. It is not a required check.
+# After a merge, saves what the next pull requests will read, and tests the joined code. It is not a required check.
 on:
   push:
     branches: [development]
@@ -39,3 +39,12 @@ jobs:
 
       - name: Build
         run: npm run build
+
+      # Two pull requests can pass alone and fail together. Remove the ones that the project does not have.
+      - name: Tests
+        run: npx vitest run --passWithNoTests
+
+      - name: Critical E2E tests
+        run: |
+          npx playwright install --with-deps --only-shell chromium
+          npx playwright test --grep @critical --pass-with-no-tests

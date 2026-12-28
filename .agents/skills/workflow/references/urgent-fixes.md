@@ -1,6 +1,6 @@
 # Urgent fixes
 When something published is broken and cannot wait for `development`:
-1. Ask for plan mode and show the short plan of a bug, as `tracking` says. After the user's yes, create
+1. Ask for plan mode and show the short plan of a bug, with its diagnosis, as `tracking` and `debug` say. After the user's yes, create
    the task and a `fix/` branch from `main`, with only the correction and its records. Correct first.
    If the project has tests, run them when the user confirms that it works. Then write the plan file and the
    records, before the pull request.

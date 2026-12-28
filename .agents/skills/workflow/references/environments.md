@@ -29,6 +29,6 @@ To move changes to the next environment, wait until the user asks. Then:
      `gh pr merge <number> --merge --body "ABC-123 ABC-124 #done"`. Use the name of the
      transition in that Jira project.
 4. Before `main`, confirm that the user tested it in the previous environment, and say
-   how to go back.
+   how to go back. If the project has `smoke.yml`, its last run in `staging` must have passed.
 5. If the changes include a migration of the database, read `references/migrations.md` of the
    `database` skill before you ask for the merge.

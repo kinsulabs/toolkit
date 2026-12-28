@@ -2,19 +2,22 @@
 
 Goal: each pull request is checked in a few minutes, on the cheapest machine that works. The files run in GitHub Actions.
 
+Which tests run in each moment, and the files for each night and for after publishing, are in `references/setup-and-github.md` of the
+`tests` skill.
+
 ## When to create them
 Propose it once, after the base of the stack is installed, if the project has a repository on GitHub and at least one
 of these: lint, format, tests, or build. It is its own task, with a `chore/` branch. If the user says no, write it in
 `docs/DECISIONS.md`, as `tracking` says, and do not offer it again.
 
 1. Copy `setup/templates/checks.yml` and `setup/templates/cache.yml` to `.github/workflows/`. The first one checks each
-   pull request. The second one runs after each merge into `development`, and saves the cache.
+   pull request. The second one runs after each merge into `development`, saves the cache, and tests the joined code.
 2. Leave only what the project has:
    - The steps whose command exists. Remove the others, such as the tests when the project has no test tool. Write the
      command of its tool. It must also pass while there are no tests yet, as the template does with Vitest.
    - The long-lived branches of `PROJECT.md`, and the version of Node.js and the package manager of the project.
    - The build cache is for Next.js. Without Next.js, remove its step in both files. If the project does not build
-     anything, do not create `cache.yml`.
+     anything and has no tests, do not create `cache.yml`.
 3. If the build needs variables, write invented values in the file. Never a real key.
 4. In the first pull request, check with `gh pr checks` that everything ran, and look at the times with
    `gh run view <id>`. The first runs are slower, because there is no cache until the first merge.
@@ -70,9 +73,10 @@ slowest step, in this order:
 1. **Check the cache.** The log of the run says if it was found. If not, look at the last run of `cache.yml`.
 2. **Use the same machine better.** Playwright recommends one browser at a time (`workers: 1`) for stable tests. Try `2`. If tests start to
    fail only sometimes, go back to `1`.
-3. **Divide the slowest part** in two machines, and then in more only if it helps. Show the user the time and the
+3. **If the tests are the slowest part,** follow "If they are slow" in `setup-and-github.md` of `tests` before you pay for more machines.
+4. **Divide the slowest part** in two machines, and then in more only if it helps. Show the user the time and the
    minutes of each option first.
-4. **A larger machine** is the last option, and needs a yes.
+5. **A larger machine** is the last option, and needs a yes.
 
 To divide it, `checks.yml` has three jobs. The last one keeps the name "Checks", so the protection does not change:
 
@@ -80,7 +84,7 @@ To divide it, `checks.yml` has three jobs. The last one keeps the name "Checks",
 jobs:
   code:
     name: Code
-    # Everything that the job `checks` had: the same condition, machine, time limit, and steps.
+    # Everything that the job `checks` had, without the E2E tests: the same condition, machine, time limit, and steps.
 
   browser:
     name: Browser ${{ matrix.part }} of 2
@@ -93,8 +97,7 @@ jobs:
     steps:
       # The same steps as `code`, up to the build cache. Then, with the same `if`:
       - run: npm run build
-      - run: npx playwright install --with-deps --only-shell chromium
-      - run: npx playwright test --shard=${{ matrix.part }}/2
+      # The step "E2E tests" of `checks`, with `--shard=${{ matrix.part }}/2` in each `npx playwright test`.
 
   checks:
     name: Checks

@@ -23,7 +23,7 @@ When the user has several agents, they work like a team where each person has th
 ## One application server for the same code
 - Before you start the server of the application, check if there is one already running and which
   folder it uses. If it shows the code you need, use it.
-- Start another one only to see the changes of a different worktree. Use another port, set only
+- Start another one only so the user can see the changes of a different worktree. Use another port, set only
   in the command that starts it, and tell the user the address and the branch it shows.
 - The servers that you started for the user stay on until they say "clean project". Then follow `references/cleanup.md` of
   `final-audit`.

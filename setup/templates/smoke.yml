@@ -1,0 +1,63 @@
+name: Smoke
+
+# After each publication, checks that it is alive. This event is the one of Vercel, and the file must be in the
+# default branch. With another hosting, start it at the end of the publication with `gh workflow run`.
+on:
+  repository_dispatch:
+    types: ["vercel.deployment.success"]
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: What was published
+        type: choice
+        options: [staging, production]
+        required: true
+      url:
+        description: Its address
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: smoke-${{ inputs.environment || github.event.client_payload.environment }}-${{ github.event.client_payload.git.ref }}
+
+jobs:
+  smoke:
+    name: Smoke
+    # Only production and `staging`. The branches of each task are not checked here.
+    if: >-
+      ${{ github.event_name == 'workflow_dispatch'
+      || github.event.client_payload.environment == 'production'
+      || github.event.client_payload.git.ref == 'staging' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      BASE_URL: ${{ inputs.url || github.event.client_payload.url }}
+      IS_PRODUCTION: ${{ inputs.environment == 'production' || github.event.client_payload.environment == 'production' }}
+      # Only if Vercel protects its addresses. It is created in the panel of Vercel.
+      VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
+    steps:
+      # The tests of the same version that was published.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.client_payload.git.sha || github.ref }}
+          persist-credentials: false
+
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 22 # The same as in `checks.yml`
+          cache: npm
+
+      - name: Install
+        run: |
+          npm ci
+          npx playwright install --with-deps --only-shell chromium
+
+      # In production, only the tests that read. In `staging`, these first, and then all of them.
+      - name: Smoke tests
+        run: npx playwright test --grep @smoke
+
+      - name: The other E2E tests
+        if: ${{ env.IS_PRODUCTION != 'true' }}
+        run: npx playwright test --grep-invert @smoke --pass-with-no-tests

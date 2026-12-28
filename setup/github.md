@@ -170,6 +170,7 @@ When the project has checks, such as lint, tests, or build, propose running them
 making them required. Read `.agents/skills/workflow/references/automatic-checks.md`. The pull request is opened
 after the user confirms the work, so the tests never run before.
 
+- `setup/templates/` also has `nightly.yml` and `smoke.yml`. The `tests` skill says when to offer them.
 - Do not add `push` to `checks.yml`, because it would run the tests with unfinished work. A draft does not run
   them until it is marked as ready.
 - Do not filter it by `paths`. If GitHub skips a complete workflow, its required check stays pending and

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.8"
+  version: "2.9"
 ---
 
 # Workflow rules
@@ -193,7 +193,7 @@ tests, that means that the user confirmed the work and the tests passed.
    `gh pr edit <number> --add-reviewer <username or organization/team>`. GitHub already asks
    the people in `CODEOWNERS`.
 9. Check the automatic tests with `gh pr checks`. If one fails, read its log and follow the table of
-   section 7 of `tracking`. Never disable a test to make it pass.
+   section 7 of `tracking`. Never disable a test to make it pass, and never start the check again only to see if it passes now.
 10. Answer each review comment with a change or with a reason. If a comment asks for
    something outside the task, ask the user.
 
