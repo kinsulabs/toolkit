@@ -3,6 +3,25 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.5.0 - 2026-12-27
+One phrase to clean the project, a simpler rule for passwords, and an agent that spends less.
+- **New:** say "clean project" to close the servers, remove the finished worktrees and the temporary files, and find the code that
+  nothing uses any more. It asks before deleting code or anything that has unsaved work.
+- **New:** the steps that only you can do are saved in `docs/pending/`, with names that start with `PENDING_`. "clean project" asks if
+  you finished them, and deletes them only if you say yes.
+- **New:** the README has all the phrases that you can say to your agent.
+- **Changed:** nothing is cleaned by itself at the end of a task any more. The agent only reminds you of the phrase.
+- **Changed:** a password needs 10 characters, one number, and one special character. Before, it was 15 characters without other
+  requirements. A stricter rule stays where a regulation asks for it.
+- **Changed:** the agent does not start subagents, because they used more tokens than they should. The only exceptions are
+  research, or when you ask for one. In Claude Code, it always asks for your permission first.
+- **Changed:** `final-audit` is done by the same agent, once. If you want a second opinion, it gives you a prompt for a
+  new conversation.
+- **After updating:**
+  - If the project already has accounts with passwords, do not change their rule. Say what is different, and let the user
+    decide. Never block the people who already have a password.
+  - If there are old worktrees or servers open, tell the user about "clean project". Do not close anything during the update.
+
 ## 1.4.1 - 2026-12-27
 Two cases of `effective-dates` that were not clear.
 - **Fixed:** two changes that start the same day. The second one replaces the first one, and you see it before you say yes.
