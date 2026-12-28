@@ -3,6 +3,13 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.6.0 - 2026-12-28
+One new phrase, for the members of Gold Weights.
+- **New:** say "add gold weights" to add the paid skills of KinsuLabs to your project. It uses the GitHub session that you already have, shows
+  you the list, and waits for your yes. If you are not a member, nothing changes for you.
+- **Changed:** "update toolkit" also updates Gold Weights, if your project has it. If that part fails, the free part stays updated,
+  and nothing is deleted.
+
 ## 1.5.0 - 2026-12-27
 One phrase to clean the project, a simpler rule for passwords, and an agent that spends less.
 - **New:** say "clean project" to close the servers, remove the finished worktrees and the temporary files, and find the code that
