@@ -37,6 +37,9 @@ memory. Open its `references/` files only when that file says so.
 | Showing the summary of the project, the state of the setup, or how much it will cost | `.agents/skills/project-summary/SKILL.md` |
 | Changing the product, language, or workflow answers, only when the user asks | `.agents/skills/project-setup/SKILL.md` |
 | Updating the toolkit, only when the user asks. Also when the user says "update toolkit", in any language | `.agents/skills/toolkit-update/SKILL.md` |
+| Adding or updating Gold Weights, the paid skills of KinsuLabs, only when the user asks. Also when the user says "add gold weights", in any language | `.agents/skills/gold-weights/SKILL.md` |
+
+If `.agents/GOLD-WEIGHTS.md` exists, read its table too. It has more skills, and they apply in the same way.
 
 ## General rules
 - Reply in the language the user is writing in.

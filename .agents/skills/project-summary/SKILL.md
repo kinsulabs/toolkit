@@ -4,7 +4,7 @@ description: Shows the user a complete summary of the project, with what they ar
 license: MIT
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Project summary
@@ -91,7 +91,8 @@ The estimate of `references/costs.md`.
 - Never propose a module, such as authentication, and never ask the user to create an account in a
   service of the stack.
 - The phrases they can use: "continue the onboarding", "update stack", "install stack",
-  "final audit", "clean project", "security audit", "publish version", "update toolkit", and "project summary".
+  "final audit", "clean project", "security audit", "publish version", "update toolkit", and "project summary". Add
+  "add gold weights" only if the user has Gold Weights or asks about it.
 
 ## After you show it
 Offer once to save it in `docs/project-summary.md`, so the team can read it. If they accept,
