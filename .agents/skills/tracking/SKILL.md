@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.4"
+  version: "2.5"
 ---
 
 # Tracking rules
@@ -339,7 +339,7 @@ their email.
 
 | File | New or edited | What it is for |
 |---|---|---|
-| `app/reset/page.tsx` | New | The page that asks for the email |
+| `app/forgot-password/page.tsx` | New | The page that asks for the email |
 | `lib/auth/reset.ts` | New | Creates the link, and checks that it was not used and did not expire |
 | `app/login/page.tsx` | Edited | It has the link "I forgot my password" |
 
@@ -357,7 +357,7 @@ works for one hour.
 | Level | Where | What happened | State |
 |---|---|---|---|
 | 🔴 Critical | `lib/auth/reset.ts:42` | The link worked again after it was used | Corrected |
-| 🟡 Warning | `app/reset/page.tsx:18` | It repeated the email validation | Corrected: it uses `lib/validation.ts` |
+| 🟡 Warning | `app/forgot-password/page.tsx:18` | It repeated the email validation | Corrected: it uses `lib/validation.ts` |
 | 🟡 Warning | `lib/email/send.ts:12` | I could not send a real email | **Waiting for you:** add the key `EMAIL_API_KEY` |
 
 - **What I checked:** the types and the build
@@ -365,7 +365,7 @@ works for one hour.
 - **Security:** I reviewed the access, the limits, and the injected scripts. I corrected one link that accepted
   any address. To review it again, open a new conversation and write "security audit"
 - **Not checked:** how the pages look, and how the email looks in Outlook
-- **Performance:** `/reset` gives its first answer in 0.04 s, and weighs 142 KB. When the user sees it: not measured, it needs Lighthouse
+- **Performance:** `/forgot-password` gives its first answer in 0.04 s, and weighs 142 KB. When the user sees it: not measured, it needs Lighthouse
 - **Decisions:** D-12-1, the link expires after one hour. Partial: the text of the email is missing
 - **Saved in:** `docs/plans/12_PLAN_password-reset_2026-12-27_0959.md`
 

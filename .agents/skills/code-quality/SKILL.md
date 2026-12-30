@@ -5,7 +5,7 @@ license: MIT
 compatibility: The rules work with any language and any AI agent. The included configuration needs ESLint 9.35 or later, and Prettier 3.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Code quality rules
@@ -60,7 +60,7 @@ for what they cannot see: the rules below.
 | Constants with a fixed value, for the whole module | `UPPER_CASE` | `MAX_RETRIES` |
 
 For files and for other languages, read `references/names.md`. The `language` skill decides in which language
-they are written, and `database` owns the tables.
+they are written and how the addresses (URLs) are named, and `database` owns the tables.
 
 ## Before you show the change
 1. Run the linter and the formatter of the project, only on your files if you can, and correct what they find.

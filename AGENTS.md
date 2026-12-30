@@ -34,7 +34,7 @@ memory. Open its `references/` files only when that file says so.
 | Building something that runs on the server, calls another service, or can fail. Also when adding or reading a log, finding a request with its trace ID or the number that a user saw, creating an error page, or connecting the monitoring | `.agents/skills/logging/SKILL.md` |
 | Building or changing a screen, a list, an endpoint, a query, an upload, or a cache, and before the final message of that task. Also when something is slow, or the user shares a Lighthouse report | `.agents/skills/performance/SKILL.md` |
 | Writing, changing, or reviewing code, in any language. Also when naming something, cleaning code, or preparing the linter or the formatter | `.agents/skills/code-quality/SKILL.md` |
-| Writing code, comments, commits, documentation, or product text | `.agents/skills/language/SKILL.md` |
+| Writing code, comments, commits, documentation, or product text. Also when creating or naming a page, a route, or an endpoint: the addresses (URLs) are always in English | `.agents/skills/language/SKILL.md` |
 | Collecting, showing, sharing, tracking, keeping, or deleting data of people. Also before using their real data or publishing, when the user asks about a law or a certification, or needs a legal document | `.agents/skills/compliance/SKILL.md` |
 | Choosing or changing a technology, how people get access, or the roles. Also when the user says "update stack", in any language | `.agents/skills/stack/SKILL.md` |
 | Installing a technology of the stack, or continuing an installation. Also when the user says "install stack", in any language | `.agents/skills/stack-install/SKILL.md` |

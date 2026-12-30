@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any language and any AI agent. The cleanup needs Git.
 metadata:
   author: KinsuLabs
-  version: "2.1"
+  version: "2.2"
 ---
 
 # Final audit rules
@@ -98,7 +98,7 @@ It goes inside the final message of `tracking`, not apart, in the language of th
 | Level | Where | What happened | State |
 |---|---|---|---|
 | 🔴 Critical | `lib/auth/reset.ts:42` | The link worked again after it was used | Corrected: it is marked as used in the same query |
-| 🟡 Warning | `app/reset/page.tsx:18` | It repeated the email validation | Corrected: it uses `lib/validation.ts` |
+| 🟡 Warning | `app/forgot-password/page.tsx:18` | It repeated the email validation | Corrected: it uses `lib/validation.ts` |
 | 🟡 Warning | `lib/email/send.ts:12` | I could not send a real email | **Waiting for you:** add the key `EMAIL_API_KEY` |
 | 🔵 Informative | `lib/auth/reset.ts:10` | `data2` did not say what it holds | Corrected: `resetRequest` |
 </example>

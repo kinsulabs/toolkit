@@ -1,6 +1,6 @@
 ---
 name: language
-description: Defines which language to use for code names, comments, commits, pull requests, documentation, and the text people see in the product. Use before writing or translating any of them, when a project mixes languages, or when the user asks to change the language of something.
+description: Defines which language to use for code names, comments, commits, pull requests, documentation, the text people see in the product, and its addresses (URLs), which are always in English. Use before writing or translating any of them, when creating or naming a page, a route, or an endpoint, when a project mixes languages, or when the user asks to change the language of something.
 ---
 
 This file only points to the full skill, so its rules live in one place.

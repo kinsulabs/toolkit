@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent and stack. It has guides for Better Auth and Supabase Auth.
 metadata:
   author: KinsuLabs
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Authentication rules
@@ -23,6 +23,7 @@ the work of roles and permissions, in the `database` skill.
 | Attempts, sending codes, IP, device, and bots: every number | `security`, in `references/limits.md` and `references/visitor-signals.md` | Do not turn on SMS or WhatsApp until the user approves limits for each number, account, IP, country, and total cost |
 | How long a session lasts, how long a device is remembered, and what is kept after closing an account | `compliance` | With a second factor, sign in again every 24 hours, or after 1 hour without use. Without it, every 30 days |
 | Profiles, companies, roles, permissions, and where accounts are stored | `database` | Accounts and profiles go in different tables |
+| The addresses of the pages: `/login`, `/signup`, `/logout`, `/forgot-password`, `/reset-password` | `language` | Use these names, always in English. The ones of the tool, such as `/sign-in/email`, do not change |
 | Client secrets of Google and others, and `BETTER_AUTH_SECRET` | `secrets` | Never ask for them in the chat |
 
 ## 1. Before the plan
