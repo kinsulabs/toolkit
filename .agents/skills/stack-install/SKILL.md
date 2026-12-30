@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands. The current guides need Node.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Stack installation
@@ -219,6 +219,8 @@ The user receives it **only once**: when the last item is saved, or when they de
    - The automatic checks of the pull requests, if the project is on GitHub and does not have them. Read
      `references/automatic-checks.md` of `workflow`.
    - Leave out what already has a task.
+4. Look for MCP servers and other tools that the project does not use, as `references/unused-tools.md` of `terminal` says. If
+   there are any, add them at the end of the message. If the user already answered about them, leave them out.
 
 ### What it says
 Use the user's language. Take the files from `git diff --stat` against the starting branch, not

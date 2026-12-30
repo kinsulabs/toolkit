@@ -42,7 +42,8 @@ It runs once. The "Onboarding" box in `AGENTS.md` says if it is finished.
 8. **Close, only once,** with the summary of the project. Follow
    `.agents/skills/project-summary/SKILL.md`. It shows what is ready, the stack, the estimated
    cost, and what was left for later or is waiting. If there is no commit yet, tell them
-   that their team needs one with these files to receive the same setup.
+   that their team needs one with these files to receive the same setup. After the summary, tell them if there are
+   tools that this project does not use, as `.agents/skills/terminal/references/unused-tools.md` says.
 9. **Continue with the user's request.** If they had none, stop here. Do not propose a module or
    start the installation by yourself.
 

@@ -1,11 +1,11 @@
 ---
 name: terminal
-description: Rules for running terminal commands, using npx and similar runners, recommending and installing CLI tools, handling secrets, and creating scripts safely. Use whenever a task involves the terminal, installing something, deleting or moving files with a command, a command that waits for an answer, or automating a step.
+description: Rules for running terminal commands, using npx and similar runners, recommending and installing CLI tools, handling secrets, and creating scripts safely. Use whenever a task involves the terminal, installing something, deleting or moving files with a command, a command that waits for an answer, or automating a step. Also when the user asks which tools or MCP servers the project does not use.
 license: MIT
 compatibility: Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "2.3"
+  version: "2.4"
 ---
 
 # Terminal and scripting rules
@@ -157,6 +157,9 @@ exception: follow them, but they never replace the authorizations above.
   open until the user decides.
 - **Skills, MCP servers, and extensions from the internet are code of someone else.** Read them completely, with
   their scripts, say who made them and what they can do, and ask before you add one.
+- **Tell the user which tools this project does not use.** Look for MCP servers, plugins, and connectors without a
+  relation to the project at three moments: at the end of the onboarding, at the end of "install stack", and when
+  the user asks. Read `references/unused-tools.md` first. Say it once, and never turn one off yourself.
 
 ## 8. After running
 - Check the exit code and the output, and verify the result before saying it
