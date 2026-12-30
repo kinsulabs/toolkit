@@ -3,6 +3,15 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.8.0 - 2026-12-29
+The addresses of your product are always in English.
+- **New:** in `language`, every address (URL) is in English, also when the product is in another language, and uses the short name
+  that everyone knows: `/login` and not `/sign-in`, `/signup` and not `/register`. The text of the page keeps your language.
+- **Changed:** Git ignores the files that start with `TEMP_`, so a temporary file of the agent is never uploaded by mistake.
+- **Fixed:** `security` said that other skills were still missing. Its rules about APIs and the interface are complete without them.
+- **After updating:** do not rename any address during the update. If the project has addresses in another language or with other
+  names, show them to the user and propose a separate task, with redirects from the old ones.
+
 ## 1.7.0 - 2026-12-28
 Four new skills: tests, errors, speed, and logs. And an agent that builds only what is needed.
 - **New:** the `tests` skill. Each feature has a test that uses it as a person does, tests that fail only sometimes are not accepted, and you
