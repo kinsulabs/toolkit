@@ -47,7 +47,9 @@ Answer with
 - A table: number, how serious (critical, high, medium, low), file and line, what someone could do, and how to correct it.
 - What you could not check, and why.
 - What you reviewed and found correct, in three lines.
-- One question: "Do I correct all of them?"
+- Apart, the rules of security that are new in the skills and that I have not decided yet, as
+  .agents/skills/final-audit/references/new-in-skills.md says. They are recommendations, not problems.
+- Two questions: "Do I correct all the problems?" and, if there are new rules, "Which ones do you want?"
 ```
 
 ## After the audit

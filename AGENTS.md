@@ -14,7 +14,7 @@ memory. Open its `references/` files only when that file says so.
 
 | Read it before | File |
 |---|---|
-| Running commands, installing tools, or creating scripts | `.agents/skills/terminal/SKILL.md` |
+| Running commands, installing tools, or creating scripts. Also when the user asks which tools or MCP servers the project does not use | `.agents/skills/terminal/SKILL.md` |
 | Using Git, making commits, or checking the Git setup | `.agents/skills/git/SKILL.md` |
 | Starting any task that changes files, before writing code. Also when a decision is made or changed, when a task is finished, or when the user asks what was done or why | `.agents/skills/tracking/SKILL.md` |
 | Starting a change, or using tasks, branches, pushes, pull requests, or merges. Also before starting the server of the application | `.agents/skills/workflow/SKILL.md` |
@@ -57,6 +57,8 @@ If `.agents/GOLD-WEIGHTS.md` exists, read its table too. It has more skills, and
 - An action that needs authorization in any skill always needs it.
 - Do not write code until the user approves the plan of the task. `tracking` says which tasks do
   not need one.
+- If the plan has several stages, stop at the end of each one. Say what you did and what comes next, and wait for a yes before
+  you continue. `tracking` has the details.
 - Do not correct an error before the user sees where it starts and says yes. `debug` says how, and which errors of your own
   unfinished work are the exception.
 - Write the tests with the code, but do not run them until the user confirms that the work meets the

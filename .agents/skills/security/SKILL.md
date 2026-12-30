@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any stack and any AI agent. Some examples use Next.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.4"
+  version: "1.5"
 ---
 
 # Security rules

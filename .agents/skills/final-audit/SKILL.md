@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any language and any AI agent. The cleanup needs Git.
 metadata:
   author: KinsuLabs
-  version: "2.2"
+  version: "2.3"
 ---
 
 # Final audit rules
@@ -124,3 +124,6 @@ At the end of a task that left something open, remind them of the phrase in one 
 ## When the user says "final audit"
 If the task is not merged yet, follow this skill. If the work is already merged, or they want to review a module or the
 project, there is no approved plan: show the table, wait for one yes, and correct everything as one task of `tracking`.
+
+In both cases, follow `references/new-in-skills.md` too: it finds what is new in the skills that the user has not decided yet, and
+recommends it by category. The audit at the end of each task does not do it.
