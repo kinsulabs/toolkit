@@ -81,6 +81,9 @@ folder, such as `.husky/_/`.
    # Logs
    *.log
 
+   # Temporary files of the agent
+   TEMP_*
+
    # Worktrees
    .worktrees/
    .claude/worktrees/
