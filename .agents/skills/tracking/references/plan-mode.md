@@ -16,6 +16,9 @@ user sees, open the official page and tell the user.
 
 In plan mode, some tools still allow commands that change files. Do not use them until the yes.
 
+When the user approves the plan, some tools start to build all of it. Build only the first stage, and stop, as section 5 of
+`tracking` says.
+
 Some tools also suggest subagents in plan mode. Use one only for research, as `AGENTS.md` says. Write the plan yourself.
 
 **Claude Code, terminal, 2.1.346 or later:** in full screen and with 110 columns or more,

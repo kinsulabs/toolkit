@@ -43,6 +43,7 @@ Low: it is only visual or a small discomfort. -->
 ## How will we correct it?
 [The file and the line where it starts, the proof, the layers that it crosses, and the correction. If it is not proved, say
 "probable" and what is missing]
+[Only if the correction has more than one stage, a list: `- [ ] 1. What will be ready`. After each one, the work stops until the user says yes]
 
 ## When is it finished?
 - [ ] The steps that caused it now give the correct result

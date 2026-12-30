@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any AI agent. Plan mode is used where the tool has it.
 metadata:
   author: KinsuLabs
-  version: "2.5"
+  version: "2.6"
 ---
 
 # Tracking rules
@@ -14,8 +14,9 @@ Goal: understand the whole task before writing code, and leave a record that let
 what was done, how, and why.
 
 ```
-plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file -> build -> final audit
-          -> final message -> the user tries it and confirms -> tests -> records -> closing
+plan mode -> questions -> plan -> user's yes -> issue, branch, and plan file
+          -> build one stage, stop, user's yes, next stage -> final audit -> final message
+          -> the user tries it and confirms -> tests -> records -> closing
 ```
 
 ## The files
@@ -146,17 +147,21 @@ Fill the opening part of the template, and show it in the chat.
 - **Tests:** if "Tests" in `PROJECT.md` names a tool, always add this criterion: "The tests pass,
   including the new ones of this task". It is the last one that you check: see section 7. Say which tests you will write,
   as section 3 of `tests` says. If that tool is not installed yet, say so and ask.
+- **Stages:** name all the parts that the task needs, such as the data, the server, and the screen, or the layers that the
+  architecture of the project has. Decide them now, because adding one later means moving code that already works. Then divide the
+  work into stages, in order. Each stage is one part that the user can understand and review, and it says what will be ready at its
+  end. If the task has only one part, it has one stage: do not divide it to have more.
 - **Security:** if the task touches something in section 2 of `security`, add the criteria of the references
   that apply.
 - **Model:** end with the model you recommend to build, the reason in one line, and how to change
   it. Follow `references/plan-mode.md`. The user decides, so do not wait for the change.
 
 Ask for a clear yes. If the plan mode of your tool has its own button to approve the plan, that
-approval is the yes, so do not ask twice. It covers this plan, its issue, its branch, and its plan file. It does not
-cover a push, a merge, or anything that another skill always asks.
+approval is the yes, so do not ask twice. It covers this plan, its issue, its branch, its plan file, and the first
+stage. It does not cover the next stages, a push, a merge, or anything that another skill always asks.
 
 **Urgent fix:** the short plan includes the short diagnosis of `debug`. If the damage must stop before you know the cause, propose
-that first. Answer the opening questions of `assets/bug.md` in one line each, and ask only what
+that first. The correction is one stage. Answer the opening questions of `assets/bug.md` in one line each, and ask only what
 you need to correct it safely.
 
 ## 5. After the yes
@@ -179,6 +184,32 @@ you need to correct it safely.
 - **Public repository:** if a bug lets someone enter or see data without permission, do not write
   how to do it in the issue, the plan, the progress, the decisions, the commits, or the pull request
   until the correction is published. Tell the user.
+
+### Build one stage at a time
+**When a stage is ready, stop, and wait for the user's yes before the next one,** even if everything went well.
+
+1. Build only that stage. Check the types and the lint, and save its commits as the `git` skill says.
+2. Send a short message: what you did, what the user can look at, and what the next stage does.
+3. Stop. Do not start the next stage, or prepare its files, while you wait. Silence is not an answer.
+4. If they ask for a change, make it, and ask again. If something fails, follow `debug`.
+5. With the yes, mark the stage in the plan file, so that another conversation knows where to continue.
+
+<example>
+**Stage 1 of 3 is ready: the data.** The links to change a password are saved with their expiry.
+
+- **Files:** `db/schema/reset-links.ts` and its migration, which works in a temporary database
+- **Look at:** the link expires after one hour, and is deleted with the account
+- **Next, stage 2, the server:** it creates the link, sends the email, and checks that the link was not used
+
+Do I continue with stage 2?
+</example>
+
+- **The last stage has no message of its own:** it continues with section 7, and ends in the final message. The final audit is
+  also only there, once, with the complete change.
+- **The yes to a stage only opens the next one.** It does not authorize the tests, a push, or a merge.
+- **There is no stop** in a plan of one stage or in a minimal change. `stack-install` already waits for a yes before each item.
+- **If the user says that you do not have to stop,** continue to the end, only in this task, and write it in the plan.
+- **If you cannot talk with the user,** finish the stage that is approved, leave the message, and stop.
 
 ### If something changes
 Stop and ask when you find something that the plan does not answer. If the answer changes a
@@ -257,7 +288,7 @@ before or after the confirmation.
    without running them, and ask them to try only that part.
 
 The user confirms when they say, after that message, that the work does what they wanted. The yes to the plan
-is not that confirmation. If they ask you to run the tests before, do it.
+or to a stage is not that confirmation. If they ask you to run the tests before, do it.
 
 - **If the project has no tests,** nothing has to wait: do "The records" before the final message, and ask in it
   for the push or the merge.
@@ -331,7 +362,7 @@ the plan and the same progress entry. After the merge, it is a new bug.
 
 ## 8. The final message
 Send it only once, when everything is built and only the confirmation and the tests are missing. During the
-work, write only short lines, or a question. Use the language of the user and simple words:
+work, write only the message of each stage, short lines, or a question. Use the language of the user and simple words:
 
 <example>
 **Password reset is ready for your review.** People can change a forgotten password with a link in

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later. Pull requests need GitHub CLI (gh). Creating tasks in Jira or Linear needs a connector.
 metadata:
   author: KinsuLabs
-  version: "2.9"
+  version: "2.10"
 ---
 
 # Workflow rules
@@ -153,7 +153,8 @@ If a task needs several branches, propose dividing it into smaller tasks, one fo
    `git switch development`, then `git pull --ff-only`. Skip the pull if the project has no remote.
    If Git says that the branches diverged, stop and tell the user.
 3. Create the branch: `git switch -c <name>`.
-4. Create the plan file as `tracking` says. Then work and commit with the `git` skill.
+4. Create the plan file as `tracking` says. Then work and commit with the `git` skill, one stage at a time: `tracking` says when to
+   stop and wait for a yes.
 5. Keep it small. About 100 changed lines are easy to review, and 1,000 are usually too
    many. If it grows, propose splitting the task. Put a large refactor in its own branch.
 6. Finish soon, ideally within a day. To update a long branch, run `git fetch`, then:

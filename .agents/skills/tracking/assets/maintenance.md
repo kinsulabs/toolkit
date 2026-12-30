@@ -25,6 +25,10 @@ the issue. Remove the comments and the instructions in brackets. -->
 ## What could break?
 [The parts that depend on it, and how to go back]
 
+## In which stages will we do it?
+[Only with more than one. After each one, the work stops until the user says yes. Remove this part if there is only one]
+- [ ] [1. What will be ready]
+
 ## What did we agree before starting?
 [The answers of the user to the questions, and the decisions that this task must respect, with their ID]
 

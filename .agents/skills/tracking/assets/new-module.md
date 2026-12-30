@@ -31,6 +31,10 @@ the issue. Remove the comments and the instructions in brackets. -->
 ## How will we build it?
 [The parts in order, the data it needs, who can see or change it, and what happens when it fails]
 
+**Stages.** After each one, the work stops until the user says yes:
+- [ ] [1. The data: what will be ready]
+- [ ] [2. The next part. With only one part, remove this list]
+
 ## When is it finished?
 - [ ] [Something that can be checked with yes or no]
 - [ ] The tests pass, including the new ones of this task [only if the project has tests. They run last, after the user confirms the rest]
