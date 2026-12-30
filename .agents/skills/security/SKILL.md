@@ -5,7 +5,7 @@ license: MIT
 compatibility: Works with any stack and any AI agent. Some examples use Next.js and npm.
 metadata:
   author: KinsuLabs
-  version: "1.3"
+  version: "1.4"
 ---
 
 # Security rules
@@ -38,8 +38,7 @@ wrote is never minimal the first time.
 | Fields and levels of the logs, the number of an error, and the alerts | `logging` | Write who, what, when, and the result, without private data |
 | Laws, notices, consent, how long data is kept | `compliance` | Ask the user, and do not turn on what needs it |
 
-There is no skill for APIs or for the interface yet. Until they exist, the limits of the API and the
-rules about what the interface shows live here.
+The limits of the API, and the rules about what the interface can show, live in this skill.
 
 ## 1. What never changes
 1. **Closed by default.** If a check fails, is missing, or gives an error, the answer is no.
