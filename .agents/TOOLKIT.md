@@ -3,6 +3,24 @@
 The versions of the toolkit, the newest first. The first one is the version of this project. The
 `toolkit-update` skill reads this file, so do not edit it. To update, tell your agent "update toolkit".
 
+## 1.9.0 - 2026-12-29
+Your agent stops after each stage, and the audits recommend what is new in the skills.
+- **New:** a plan with several parts, such as the data, the server, and the screen, is built in stages. At the end of each one, the agent
+  says what it did and what comes next, and waits for your yes. The parts are decided in the plan, before writing code. A small change
+  does not stop. If you do not want the stops in a task, say it.
+- **New:** "final audit" also looks for what changed in the skills since you made your decisions, and recommends it by category, such as
+  security, database, or tests. "security audit" does it only with security. You choose, and nothing changes without your yes. What you
+  already decided or rejected does not appear again.
+- **New:** at the end of the onboarding, at the end of "install stack", and when you ask, the agent looks at the MCP servers,
+  plugins, and connectors that are on, and tells you which ones have no relation to your project. It explains how to turn them off
+  only there. It never turns them off itself, and it does not mention again the ones that you want to keep.
+- **Fixed:** "update toolkit" asked you to choose between your new row and ours in the same place of a table, if your Git uses the
+  conflict style `diff3` or `zdiff3`. Now it keeps both.
+- **After updating:**
+  - If the onboarding is finished, look once for the tools that the project does not use, after the final message of the update.
+  - Tell the user that "final audit" shows what is new in the versions that they received before. Do not start it.
+  - A task that is already open continues with the plan that the user approved. The stages start with the next plan.
+
 ## 1.8.0 - 2026-12-29
 The addresses of your product are always in English.
 - **New:** in `language`, every address (URL) is in English, also when the product is in another language, and uses the short name
