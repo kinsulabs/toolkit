@@ -24,7 +24,9 @@ function mergeWithGit(gitDir, base, ours, theirs, options = []) {
       return path;
     });
     const labels = ['-L', 'yours', '-L', 'before', '-L', 'toolkit'];
-    const result = spawnSync('git', ['merge-file', '-p', ...options, ...labels, ...paths], {
+    // The own style of the user, such as zdiff3, would add the old text, and the new rows would not be recognized.
+    const style = ['-c', 'merge.conflictStyle=merge'];
+    const result = spawnSync('git', [...style, 'merge-file', '-p', ...options, ...labels, ...paths], {
       maxBuffer: 2 ** 28,
     });
     if (result.error || result.status === null || result.status > 127) {

@@ -5,7 +5,7 @@ license: MIT
 compatibility: Requires Git 2.36 or later, Node.js 22.12 or later, and internet access to GitHub. Works on Windows, macOS, Linux, and WSL, with any AI agent that can run commands.
 metadata:
   author: KinsuLabs
-  version: "1.2"
+  version: "1.3"
 ---
 
 # Toolkit update
